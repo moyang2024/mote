@@ -39,7 +39,8 @@ mote笔记使用java语言编写, 采用Jetpack组件 + MVVM架构搭建,结合�
 2. 笔记的代码设计很简洁: 
 
 > app模块:  两个活动/两个Fragment + 他们的Jetpack组件配套管理 + 自定义View组件实现 + 各种工具类
-modao模块: 采用room完成数据库操作统一封装定义
+
+> modao模块: 采用room完成数据库操作统一封装定义
 
 - MoteHomeActivity(笔记首页活动) 之所以没叫...ListActivity,是因为展示的不仅仅是笔记列表,
 还要能容纳多个Fragment,支持分栏查看
