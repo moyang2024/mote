@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle" android:padding="10dp">
+    <solid android:color="@color/search_edittext_background" />
+    <corners android:bottomRightRadius="@dimen/search_radius_dimen"
+        android:bottomLeftRadius="@dimen/search_radius_dimen"
+        android:topLeftRadius="@dimen/search_radius_dimen"
+        android:topRightRadius="@dimen/search_radius_dimen" />
+</shape>

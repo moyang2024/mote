@@ -1,0 +1,38 @@
+package com.moyang.mote.edit;
+
+import androidx.lifecycle.ViewModelProvider;
+
+import android.os.Bundle;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+import com.moyang.mote.R;
+
+public class MoteEditFragment extends Fragment {
+
+    private MoteEditViewModel mViewModel;
+
+    public static MoteEditFragment newInstance() {
+        return new MoteEditFragment();
+    }
+
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
+        return inflater.inflate(R.layout.fragment_mote_edit, container, false);
+    }
+
+    @Override
+    public void onActivityCreated(@Nullable Bundle savedInstanceState) {
+        super.onActivityCreated(savedInstanceState);
+        mViewModel = new ViewModelProvider(this).get(MoteEditViewModel.class);
+        // TODO: Use the ViewModel
+    }
+
+}
