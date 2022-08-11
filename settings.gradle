@@ -10,3 +10,4 @@ dependencyResolutionManagement {
 rootProject.name = "mote"
 include ':app'
 include ':modao'
+include ':commons'
