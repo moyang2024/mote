@@ -1,7 +1,60 @@
 package com.moyang.mote.home;
 
-import androidx.lifecycle.ViewModel;
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
 
-public class MoteHomeViewModel extends ViewModel {
-    // TODO: Implement the ViewModel
+import com.moyang.commons.ThreadManager;
+import com.moyang.mote.db.modao.bean.NoteBean;
+import com.moyang.mote.base.BaseViewModel;
+import com.moyang.mote.db.repository.NoteRepository;
+
+import java.util.List;
+
+/**
+ * @author moyang
+ */
+public class MoteHomeViewModel extends BaseViewModel {
+
+    private MutableLiveData<String> mSearchText;
+
+    private MutableLiveData<Long> mFolderId;
+
+    private MutableLiveData<List<NoteBean>> mHomeNoteList;
+
+    private final NoteRepository mNoteRepository;
+
+    public MoteHomeViewModel() {
+        mHomeNoteList = new MutableLiveData<>();
+        mNoteRepository = new NoteRepository();
+    }
+
+    /**
+     * 设置数据
+     * @param list 列表
+     */
+    public void setDataList(List<NoteBean> list) {
+        mHomeNoteList.setValue(list);
+    }
+
+    /**
+     * 获取笔记列表数据
+     * @return 笔记列表数据
+     */
+    public LiveData<List<NoteBean>> getNoteList() {
+        return mHomeNoteList;
+    }
+
+    /**
+     * 查询数据
+     */
+    public void loadData() {
+        ThreadManager.getInstance().execute(new Runnable() {
+            @Override
+            public void run() {
+                List<NoteBean> list = mNoteRepository.getNoteListByFolderId(1);
+                mHomeNoteList.postValue(list);
+            }
+        });
+    }
+
 }

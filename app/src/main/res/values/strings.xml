@@ -1,4 +1,6 @@
 <resources>
     <string name="app_name">mote</string>
     <string name="search_note">搜索笔记</string>
+    <string name="load_error">加载错误</string>
+    <string name="add_new_note">新建笔记</string>
 </resources>

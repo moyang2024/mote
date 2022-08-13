@@ -2,4 +2,6 @@
 <resources>
     <dimen name="search_radius_dimen">16dp</dimen>
     <dimen name="default_margin_dimen">24dp</dimen>
+    <dimen name="dimen_16">16dp</dimen>
+    <dimen name="dimen_12">12dp</dimen>
 </resources>

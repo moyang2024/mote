@@ -1,0 +1,35 @@
+package com.moyang.mote.db.modao.bean;
+
+import com.moyang.mote.db.modao.entity.EntityNote;
+
+/**
+ * @Description: 笔记信息
+ * @author: moyang
+ * @date: 2022/8/13 20:46
+ */
+public class NoteBean extends EntityNote {
+
+    /**
+     * bean 转化
+     * @param entityNote 数据库表信息
+     */
+    public void syncNote(EntityNote entityNote) {
+        if (entityNote != null) {
+            this.id = entityNote.id;
+            this.title = entityNote.title;
+            this.htmlContent = entityNote.htmlContent;
+            this.foldId = entityNote.foldId;
+            this.foldName = entityNote.foldName;
+            this.noteType = entityNote.noteType;
+            this.sortIndex = entityNote.sortIndex;
+            this.checkListCount = entityNote.checkListCount;
+            this.plaintextCount = entityNote.plaintextCount;
+            this.imageCount = entityNote.imageCount;
+            this.tableCount = entityNote.tableCount;
+            this.hasFavorite = entityNote.hasFavorite;
+            this.createTime = entityNote.createTime;
+            this.updateTime = entityNote.updateTime;
+            this.deleted = entityNote.deleted;
+        }
+    }
+}

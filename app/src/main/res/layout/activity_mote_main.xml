@@ -7,52 +7,10 @@
     android:orientation="vertical"
     tools:context=".home.MoteHomeActivity">
 
-    <include
-        layout="@layout/mo_toolbar"
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/fragment_container"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/default_margin_dimen"
-        android:layout_marginEnd="@dimen/default_margin_dimen">
-    </include>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/default_margin_dimen"
-        android:layout_marginEnd="@dimen/default_margin_dimen"
-        android:layout_marginBottom="48dp">
-        <Spinner
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:entries="@array/folder_spinner">
-        </Spinner>
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/default_margin_dimen"
-        android:layout_marginEnd="@dimen/default_margin_dimen"
-        android:orientation="vertical">
-
-        <com.moyang.mote.ui.MoSearchEditText
-            android:layout_width="match_parent"
-            android:layout_height="32dp"
-            android:id="@+id/mo_search_edittext"
-            android:background="@drawable/rounded_search_edittext"
-            android:textSize="14sp"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:drawableStart="@drawable/ic_baseline_search_24"
-            android:drawablePadding="5dp"
-            android:hint="@string/search_note">
-        </com.moyang.mote.ui.MoSearchEditText>
-
-        <com.moyang.mote.ui.MoNoteListView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-        </com.moyang.mote.ui.MoNoteListView>
-
-    </LinearLayout>
+        android:layout_height="match_parent">
+    </androidx.fragment.app.FragmentContainerView>
 
 </LinearLayout>

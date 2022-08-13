@@ -2,6 +2,7 @@ package com.moyang.mote;
 
 import android.app.Application;
 import android.content.ContentProvider;
+import android.content.Context;
 import android.os.Build;
 
 /**
@@ -10,6 +11,8 @@ import android.os.Build;
  * @date: 2022/7/21 0:28
  */
 public class MoteApplication extends Application {
+
+    private static Context mContext;
 
     /**
      * Called when the application is starting, before any activity, service,
@@ -33,6 +36,10 @@ public class MoteApplication extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        mContext = this;
+    }
 
+    public static Context getContext() {
+        return mContext;
     }
 }
