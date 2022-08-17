@@ -1,13 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".edit.MoteEditFragment">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <TextView
+    <data>
+        <variable
+            name="ViewModel"
+            type="com.moyang.mote.edit.MoteEditViewModel" />
+    </data>
+
+    <LinearLayout
+        android:id="@+id/root"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:text="Hello" />
+        android:orientation="vertical"
+        tools:context=".edit.MoteEditFragment">
 
-</FrameLayout>
+        <com.moyang.mote.ui.MoToolBar
+            android:id="@+id/mo_toolbar"
+            android:layout_height="?attr/actionBarSize"
+            android:layout_width="match_parent"
+            android:background="@color/colorAccent"/>
+
+        <com.moyang.mote.ui.MoNestedScrollView
+            android:id="@+id/mo_nested"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <LinearLayout
+                    android:id="@+id/header_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <com.moyang.mote.ui.MoTitleEditText
+                        android:id="@+id/mo_title"
+                        android:hint="@string/hint_input_title"
+                        android:background="@null"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+                    </com.moyang.mote.ui.MoTitleEditText>
+
+                </LinearLayout>
+
+                <com.moyang.mote.ui.MoWebView
+                    android:id="@+id/mo_web_view"
+                    android:layout_below="@+id/header_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+                </com.moyang.mote.ui.MoWebView>
+
+            </RelativeLayout>
+
+        </com.moyang.mote.ui.MoNestedScrollView>
+
+    </LinearLayout>
+</layout>

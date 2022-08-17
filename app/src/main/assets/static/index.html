@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        html,body {
+            height: 100vh
+        }
+        .mote-form, .mote-main{
+            height: 100vh;
+            width: 100%;
+        }
+    </style>
+    <script src='/js/tinymce.min.js'></script>
+    <script>
+      tinymce.init({
+        selector: '#mote-main',
+         plugins : 'autolink link image lists preview', //字符串方式
+         selector: '#mote-main',
+         toolbar: 'undo redo | bold italic | link image'
+      });
+  </script>
+</head>
+
+<body>
+<form method="post" class="mote-form">
+    <textarea id="mote-main" class="mote-main"></textarea>
+</form>
+</body>
+</html>

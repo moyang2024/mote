@@ -2,8 +2,8 @@ package com.moyang.mote.edit;
 
 import static com.moyang.commons.constant.Constants.IntentKey.EDIT_STATUS;
 import static com.moyang.commons.constant.Constants.IntentKey.NOTE_ID;
-import static com.moyang.commons.constant.Constants.NoteEditStatus.EDIT;
 import static com.moyang.commons.constant.Constants.NoteEditStatus.INSERT;
+import static com.moyang.commons.constant.Constants.NoteEditStatus.SHOW_DETAIL;
 
 import android.content.Context;
 import android.content.Intent;
@@ -41,7 +41,7 @@ public class MoteEditActivity extends BaseActivity {
         }
         Intent intent = new Intent(context, MoteEditActivity.class);
         intent.putExtra(NOTE_ID, noteId);
-        intent.putExtra(EDIT_STATUS, EDIT);
+        intent.putExtra(EDIT_STATUS, SHOW_DETAIL);
         context.startActivity(intent);
     }
 
@@ -57,7 +57,7 @@ public class MoteEditActivity extends BaseActivity {
             mEditFragment = MoteEditFragment.newInstance();
         }
         FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
-        transaction.add(R.id.edit_fragment_container, mEditFragment);
+        transaction.replace(R.id.edit_fragment_container, mEditFragment);
         transaction.commit();
     }
 }

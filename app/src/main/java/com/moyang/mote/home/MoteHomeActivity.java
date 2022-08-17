@@ -26,7 +26,7 @@ public class MoteHomeActivity extends BaseActivity {
             mHomeFragment = MoteHomeFragment.newInstance();
         }
         FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
-        transaction.add(R.id.fragment_container, mHomeFragment);
+        transaction.replace(R.id.fragment_container, mHomeFragment);
         transaction.commit();
     }
 }

@@ -6,7 +6,8 @@
     <com.moyang.mote.ui.MoToolBar
         android:id="@+id/mo_toolbar"
         android:layout_height="?attr/actionBarSize"
-        android:layout_width="match_parent">
+        android:layout_width="match_parent"
+        android:background="@color/colorAccent">
 
     </com.moyang.mote.ui.MoToolBar>
 </merge>
