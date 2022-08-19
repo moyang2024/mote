@@ -1,9 +1,13 @@
 package com.moyang.mote;
 
+import android.app.Activity;
 import android.app.Application;
 import android.content.ContentProvider;
 import android.content.Context;
 import android.os.Build;
+import android.os.Bundle;
+
+import com.moyang.mote.commons.manager.MoActivityManager;
 
 /**
  * @Description: 应用程序
@@ -37,9 +41,46 @@ public class MoteApplication extends Application {
     public void onCreate() {
         super.onCreate();
         mContext = this;
+        initActivityManager();
     }
 
     public static Context getContext() {
         return mContext;
+    }
+
+    /**
+     * 管理Activity
+     */
+    private void initActivityManager() {
+        registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
+            @Override
+            public void onActivityCreated(Activity activity, Bundle savedInstanceState) {
+            }
+
+            @Override
+            public void onActivityStarted(Activity activity) {
+            }
+
+            @Override
+            public void onActivityResumed(Activity activity) {
+                MoActivityManager.getInstance().setCurrentActivity(activity);
+            }
+
+            @Override
+            public void onActivityPaused(Activity activity) {
+            }
+
+            @Override
+            public void onActivityStopped(Activity activity) {
+            }
+
+            @Override
+            public void onActivitySaveInstanceState(Activity activity, Bundle outState) {
+            }
+
+            @Override
+            public void onActivityDestroyed(Activity activity) {
+            }
+        });
     }
 }

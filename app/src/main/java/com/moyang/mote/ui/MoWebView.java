@@ -36,6 +36,7 @@ public class MoWebView extends WebView {
 
     private void init() {
         Log.i(TAG, "MoWebView init ... ");
+        setHorizontalScrollBarEnabled(false);
         this.setWebViewClient(new WebViewClient(){
             @Override
             public void onPageStarted(WebView view, String url, Bitmap favicon) {

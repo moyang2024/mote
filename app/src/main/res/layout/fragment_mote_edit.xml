@@ -19,43 +19,13 @@
             android:id="@+id/mo_toolbar"
             android:layout_height="?attr/actionBarSize"
             android:layout_width="match_parent"
-            android:background="@color/colorAccent"/>
+            android:background="#FF9800"/>
 
-        <com.moyang.mote.ui.MoNestedScrollView
-            android:id="@+id/mo_nested"
+        <com.moyang.mote.ui.MoWebView
+            android:id="@+id/mo_web_view"
             android:layout_width="match_parent"
             android:layout_height="match_parent">
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent">
-
-                <LinearLayout
-                    android:id="@+id/header_title"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
-
-                    <com.moyang.mote.ui.MoTitleEditText
-                        android:id="@+id/mo_title"
-                        android:hint="@string/hint_input_title"
-                        android:background="@null"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
-                    </com.moyang.mote.ui.MoTitleEditText>
-
-                </LinearLayout>
-
-                <com.moyang.mote.ui.MoWebView
-                    android:id="@+id/mo_web_view"
-                    android:layout_below="@+id/header_title"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent">
-                </com.moyang.mote.ui.MoWebView>
-
-            </RelativeLayout>
-
-        </com.moyang.mote.ui.MoNestedScrollView>
+        </com.moyang.mote.ui.MoWebView>
 
     </LinearLayout>
 </layout>

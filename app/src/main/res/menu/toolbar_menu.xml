@@ -6,16 +6,17 @@
         android:id="@+id/menu_undo"
         android:icon="@drawable/ic_baseline_undo_24"
         android:title="@string/menu_undo"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
 
     <item
         android:id="@+id/menu_redo"
         android:icon="@drawable/ic_baseline_redo_24"
         android:title="@string/menu_redo"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
 
     <item
         android:id="@+id/menu_share"
+        android:icon="@drawable/ic_baseline_share_24"
         android:title="@string/menu_share"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="never" />
 </menu>

@@ -2,7 +2,8 @@ package com.moyang.mote.ui;
 
 import android.content.Context;
 import android.util.AttributeSet;
-import android.widget.Toolbar;
+
+import androidx.appcompat.widget.Toolbar;
 
 /**
  * @Description: 墨阳笔记自定义toolbar
@@ -22,7 +23,4 @@ public class MoToolBar extends Toolbar {
         super(context, attrs, defStyleAttr);
     }
 
-    public MoToolBar(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
 }
