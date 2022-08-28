@@ -18,5 +18,17 @@ public final class Constants {
         public static final String SHOW_DETAIL = "showDetail";
     }
 
+    /**
+     * 编辑页面 菜单按钮
+     */
+    public static final class NoteEditMenuIndex {
+        public static final int DEFAULT = -1;
+        public static final int TODO = 0;
+        public static final int FONT = 1;
+        public static final int PARAGRAPH = 2;
+        public static final int IMAGE = 3;
+        public static final int MORE = 4;
+    }
+
 
 }

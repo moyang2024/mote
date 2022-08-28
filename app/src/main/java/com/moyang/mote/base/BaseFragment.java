@@ -42,7 +42,6 @@ public abstract class BaseFragment<DB extends ViewDataBinding, VM extends BaseVi
         if (args != null) {
             handleArguments(args);
         }
-
         initViewModel();
 
         // ViewModel订阅生命周期事件

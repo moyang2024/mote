@@ -1,21 +1,22 @@
 package com.moyang.mote.edit;
 
-import android.view.Menu;
-import android.view.MenuInflater;
+import android.annotation.SuppressLint;
+import android.view.View;
+import android.widget.ImageButton;
 
-import androidx.annotation.NonNull;
-import androidx.appcompat.view.menu.MenuView;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.moyang.commons.constant.Constants;
 import com.moyang.mote.R;
 import com.moyang.mote.base.BaseFragment;
 import com.moyang.mote.commons.manager.MoActivityManager;
 import com.moyang.mote.databinding.FragmentMoteEditBinding;
+import com.moyang.mote.utils.MoUtils;
 
 /**
  * @author moyang
  */
-public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteEditViewModel> {
+public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteEditViewModel> implements View.OnClickListener {
 
     public static MoteEditFragment newInstance() {
         return new MoteEditFragment();
@@ -39,6 +40,20 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
     @Override
     protected void init() {
         initToolBar();
+        initListener();
+    }
+
+    private void initListener() {
+        ImageButton todoImgBtn = mDataBinding.moEditorMenu.findViewById(R.id.editor_todo_btn);
+        todoImgBtn.setOnClickListener(this);
+        ImageButton fontImgBtn = mDataBinding.moEditorMenu.findViewById(R.id.editor_font_btn);
+        fontImgBtn.setOnClickListener(this);
+        ImageButton ImageImgBtn = mDataBinding.moEditorMenu.findViewById(R.id.editor_image_btn);
+        ImageImgBtn.setOnClickListener(this);
+        ImageButton paragraphImgBtn = mDataBinding.moEditorMenu.findViewById(R.id.editor_paragraph_btn);
+        paragraphImgBtn.setOnClickListener(this);
+        ImageButton moreImgBtn = mDataBinding.moEditorMenu.findViewById(R.id.editor_more_btn);
+        moreImgBtn.setOnClickListener(this);
     }
 
     private void initToolBar() {
@@ -49,9 +64,31 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
         mDataBinding.moToolbar.inflateMenu(R.menu.toolbar_menu);
     }
 
+    @SuppressLint("NonConstantResourceId")
     @Override
-    public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
-        inflater.inflate(R.menu.toolbar_menu, menu);
-        super.onCreateOptionsMenu(menu, inflater);
+    public void onClick(View v) {
+        switch (v.getId()) {
+            case R.id.editor_font_btn:
+                mDataBinding.moWebView.requestFocus();
+                mDataBinding.moEditorPanel.openOrClose(Constants.NoteEditMenuIndex.FONT);
+                break;
+            case R.id.editor_paragraph_btn:
+                mDataBinding.moWebView.requestFocus();
+                mDataBinding.moEditorPanel.openOrClose(Constants.NoteEditMenuIndex.PARAGRAPH);
+                break;
+            case R.id.editor_image_btn:
+                mDataBinding.moWebView.requestFocus();
+                mDataBinding.moEditorPanel.openOrClose(Constants.NoteEditMenuIndex.IMAGE);
+                break;
+            case R.id.editor_more_btn:
+                mDataBinding.moWebView.requestFocus();
+                mDataBinding.moEditorPanel.openOrClose(Constants.NoteEditMenuIndex.MORE);
+                break;
+            default:
+                mDataBinding.moWebView.requestFocus();
+                mDataBinding.moEditorPanel.openOrClose(Constants.NoteEditMenuIndex.DEFAULT);
+                break;
+
+        }
     }
 }

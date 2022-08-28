@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageButton
+        android:id="@+id/editor_todo_btn"
+        android:src="@drawable/ic_baseline_check_circle_outline_24"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="?attr/actionBarSize"
+        android:contentDescription="@string/todo">
+    </ImageButton>
+
+    <ImageButton
+        android:id="@+id/editor_font_btn"
+        android:src="@drawable/ic_baseline_font_download_24"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="?attr/actionBarSize"
+        android:contentDescription="@string/font">
+    </ImageButton>
+
+    <ImageButton
+        android:id="@+id/editor_paragraph_btn"
+        android:src="@drawable/ic_baseline_text_snippet_24"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="?attr/actionBarSize"
+        android:contentDescription="@string/paragraph">
+    </ImageButton>
+
+    <ImageButton
+        android:id="@+id/editor_image_btn"
+        android:src="@drawable/ic_baseline_image_24"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="?attr/actionBarSize"
+        android:contentDescription="@string/image">
+    </ImageButton>
+
+    <ImageButton
+        android:id="@+id/editor_more_btn"
+        android:src="@drawable/ic_baseline_add_box_24"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="?attr/actionBarSize"
+        android:contentDescription="@string/more">
+    </ImageButton>
+
+
+</LinearLayout>

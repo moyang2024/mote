@@ -5,4 +5,8 @@
     <string name="add_new_note">新建笔记</string>
     <string name="menu_redo">恢复</string>
     <string name="menu_share">分享</string>
+    <string name="todo">清单</string>
+    <string name="font">字体</string>
+    <string name="paragraph">段落</string>
+    <string name="image">图片</string>
 </resources>
