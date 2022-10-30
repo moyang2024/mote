@@ -11,12 +11,14 @@ import com.moyang.mote.R;
 import com.moyang.mote.base.BaseFragment;
 import com.moyang.mote.commons.manager.MoActivityManager;
 import com.moyang.mote.databinding.FragmentMoteEditBinding;
-import com.moyang.mote.utils.MoUtils;
+import com.moyang.mote.edit.webview.WebViewBright;
 
 /**
  * @author moyang
  */
 public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteEditViewModel> implements View.OnClickListener {
+
+    private WebViewBright mWebViewBright;
 
     public static MoteEditFragment newInstance() {
         return new MoteEditFragment();
@@ -39,8 +41,16 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
 
     @Override
     protected void init() {
+        initWebBridge();
         initToolBar();
         initListener();
+    }
+
+    private void initWebBridge() {
+        mDataBinding.moWebView.setPageListener(() -> {
+            mWebViewBright.renderMote(false, "1111");
+        });
+        mWebViewBright = new WebViewBright(mDataBinding.moWebView);
     }
 
     private void initListener() {
@@ -70,6 +80,7 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
         switch (v.getId()) {
             case R.id.editor_font_btn:
                 mDataBinding.moWebView.requestFocus();
+                mWebViewBright.textBold();
                 mDataBinding.moEditorPanel.openOrClose(Constants.NoteEditMenuIndex.FONT);
                 break;
             case R.id.editor_paragraph_btn:

@@ -1,33 +1,21 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="">
+
 <head>
-    <style>
-        html,body {
-            margin: 0;
-            padding: 0;
-            height: 100%
-        }
-        .mote-form, .mote-main{
-            margin: 0;
-            padding: 0;
-            height: 100%;
-            width: 100%;
-        }
-    </style>
-    <script src='/js/tinymce.min.js'></script>
-    <script>
-      tinymce.init({
-        selector: '#mote-main',
-         plugins : 'autolink link image lists preview', //字符串方式
-         selector: '#mote-main',
-         toolbar: 'undo redo | bold italic | link image'
-      });
-  </script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <script src="file:///android_asset/static/js/tinymce/tinymce.min.js"></script>
+    <script defer="defer" src="file:///android_asset/static/js/mote.js"></script>
+    <link href="file:///android_asset/static/css/index.css" rel="stylesheet">
 </head>
 
 <body>
-<form method="post" class="mote-form">
-    <textarea id="mote-main" class="mote-main"></textarea>
-</form>
+    <div id="mote"></div>
 </body>
+
+<script>
+    console.log(1111);
+</script>
+
 </html>

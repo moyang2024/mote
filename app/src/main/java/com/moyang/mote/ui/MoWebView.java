@@ -1,9 +1,13 @@
 package com.moyang.mote.ui;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.util.AttributeSet;
 import android.util.Log;
+import android.webkit.ConsoleMessage;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -18,6 +22,8 @@ import androidx.annotation.Nullable;
  */
 public class MoWebView extends WebView {
     private static final String TAG = "MoWebView";
+
+    private PageFinishListener mListener;
 
     public MoWebView(@NonNull Context context) {
         super(context);
@@ -34,10 +40,11 @@ public class MoWebView extends WebView {
         init();
     }
 
+    @SuppressLint("SetJavaScriptEnabled")
     private void init() {
         Log.i(TAG, "MoWebView init ... ");
         setHorizontalScrollBarEnabled(false);
-        this.setWebViewClient(new WebViewClient(){
+        setWebViewClient(new WebViewClient(){
             @Override
             public void onPageStarted(WebView view, String url, Bitmap favicon) {
                 Log.i(TAG, "onPageStarted ... ");
@@ -47,6 +54,10 @@ public class MoWebView extends WebView {
             @Override
             public void onPageFinished(WebView view, String url) {
                 Log.i(TAG, "onPageFinished ... ");
+                if (mListener != null) {
+                    mListener.pageFinish();
+                    mListener = null;
+                }
                 super.onPageFinished(view, url);
             }
 
@@ -61,9 +72,45 @@ public class MoWebView extends WebView {
                 Log.i(TAG, "onPageCommitVisible ... ");
                 super.onPageCommitVisible(view, url);
             }
+
         });
-        WebSettings webSettings = this.getSettings();
+        setWebChromeClient(new WebChromeClient(){
+            @Override
+            public void onRequestFocus(WebView view) {
+                Log.i(TAG, "onRequestFocus ... ");
+                super.onRequestFocus(view);
+            }
+
+            @Override
+            public boolean onConsoleMessage(ConsoleMessage consoleMessage) {
+                Log.i(TAG, "onConsoleMessage "
+                        + "--- sourceId ---" + consoleMessage.sourceId()
+                        + " --- lineNumber --- " + consoleMessage.lineNumber()
+                        + " --- message --- " + consoleMessage.message());
+                return super.onConsoleMessage(consoleMessage);
+            }
+        });
+        WebSettings webSettings = getSettings();
         webSettings.setAllowFileAccess(true);
+        webSettings.setJavaScriptEnabled(true);
         loadUrl("file:///android_asset/static/index.html");
+    }
+
+    @Override
+    public void evaluateJavascript(@NonNull String script, @Nullable ValueCallback<String> resultCallback) {
+        Log.i(TAG, "evaluateJavascript " + " --- script --- " + script);
+        super.evaluateJavascript(script, resultCallback);
+    }
+
+    public void setPageListener(PageFinishListener pageListener) {
+        mListener = pageListener;
+        if (getProgress() == 100 && mListener != null) {
+            mListener.pageFinish();
+            mListener = null;
+        }
+    }
+    
+    public interface PageFinishListener {
+        void pageFinish();
     }
 }
