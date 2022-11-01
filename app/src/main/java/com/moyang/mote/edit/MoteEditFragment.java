@@ -48,7 +48,7 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
 
     private void initWebBridge() {
         mDataBinding.moWebView.setPageListener(() -> {
-            mWebViewBright.renderMote(false, "1111");
+            mWebViewBright.renderMote(false, "");
         });
         mWebViewBright = new WebViewBright(mDataBinding.moWebView);
     }
