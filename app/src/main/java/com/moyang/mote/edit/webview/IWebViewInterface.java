@@ -24,5 +24,8 @@ public interface IWebViewInterface {
     void getContent(ValueCallback<String> valueCallback);
 
 
+    /**
+     * 段落文字加粗
+     */
     void textBold();
 }
