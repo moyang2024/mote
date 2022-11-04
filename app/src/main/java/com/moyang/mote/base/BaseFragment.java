@@ -1,6 +1,7 @@
 package com.moyang.mote.base;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -16,6 +17,7 @@ import com.moyang.mote.R;
 import com.moyang.mote.databinding.FragmentBaseBinding;
 import com.moyang.mote.databinding.ViewLoadingBinding;
 import com.moyang.mote.databinding.ViewNoDataBinding;
+import com.moyang.mote.home.MoteHomeFragment;
 
 /**
  * @Description:
@@ -38,6 +40,8 @@ public abstract class BaseFragment<DB extends ViewDataBinding, VM extends BaseVi
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        Log.i("moyang99","1111  onCreate" + (this instanceof MoteHomeFragment));
+
         Bundle args = getArguments();
         if (args != null) {
             handleArguments(args);
@@ -53,6 +57,8 @@ public abstract class BaseFragment<DB extends ViewDataBinding, VM extends BaseVi
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        Log.i("moyang99","2222  onCreateView" + (this instanceof MoteHomeFragment));
+
         mFragmentBaseBinding = DataBindingUtil.inflate(inflater, R.layout.fragment_base, container, false);
         mDataBinding = DataBindingUtil.inflate(inflater, getLayoutResId(),
                 mFragmentBaseBinding.flContentContainer, true);

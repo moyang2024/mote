@@ -8,12 +8,12 @@ import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.BR;
 import com.moyang.mote.R;
 import com.moyang.mote.base.BaseFragment;
 import com.moyang.mote.commons.CommonAdapter;
 import com.moyang.mote.databinding.FragmentMoteHomeBinding;
+import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.edit.MoteEditActivity;
 
 import java.util.List;
@@ -75,6 +75,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
         mViewModel.getNoteList().observe(this, new Observer<List<NoteBean>>() {
             @Override
             public void onChanged(List<NoteBean> list) {
+                Log.i("moyang99", "getNoteList observe onChanged");
                 commonAdapter.onItemDataChanged(list);
             }
         });

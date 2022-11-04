@@ -30,5 +30,8 @@ public final class Constants {
         public static final int MORE = 4;
     }
 
+    public static final class DefaultValue {
+        public static final long DEFAULT_NOTE_ID = -1L;
+    }
 
 }

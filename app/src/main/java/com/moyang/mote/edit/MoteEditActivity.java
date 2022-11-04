@@ -14,6 +14,7 @@ import androidx.fragment.app.FragmentTransaction;
 
 import com.moyang.mote.R;
 import com.moyang.mote.base.BaseActivity;
+import com.moyang.mote.utils.MsonUtils;
 
 /**
  * @author moyang
@@ -56,6 +57,8 @@ public class MoteEditActivity extends BaseActivity {
         if (mEditFragment == null) {
             mEditFragment = MoteEditFragment.newInstance();
         }
+        Log.i("moyang99", "activityIntent == " + MsonUtils.getJson(getIntent()));
+
         FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
         transaction.replace(R.id.edit_fragment_container, mEditFragment);
         transaction.commit();

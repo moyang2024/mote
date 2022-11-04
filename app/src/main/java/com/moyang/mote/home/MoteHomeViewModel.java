@@ -3,7 +3,7 @@ package com.moyang.mote.home;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
-import com.moyang.commons.ThreadManager;
+import com.moyang.commons.async.ThreadManager;
 import com.moyang.mote.base.BaseViewModel;
 import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.db.repository.NoteRepository;

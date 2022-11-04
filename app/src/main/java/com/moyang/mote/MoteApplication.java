@@ -6,6 +6,7 @@ import android.content.ContentProvider;
 import android.content.Context;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 
 import com.moyang.mote.commons.manager.MoActivityManager;
 
@@ -55,31 +56,38 @@ public class MoteApplication extends Application {
         registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
             @Override
             public void onActivityCreated(Activity activity, Bundle savedInstanceState) {
+                Log.i("moyang99" ,"onActivityCreated setCurrentActivity == " + activity);
             }
 
             @Override
             public void onActivityStarted(Activity activity) {
+                MoActivityManager.getInstance().setCurrentActivity(activity);
+                Log.i("moyang99" ,"onActivityStarted setCurrentActivity == " + activity);
             }
 
             @Override
             public void onActivityResumed(Activity activity) {
-                MoActivityManager.getInstance().setCurrentActivity(activity);
+                Log.i("moyang99" ,"onActivityResumed setCurrentActivity == " + activity);
             }
 
             @Override
             public void onActivityPaused(Activity activity) {
+                Log.i("moyang99" ,"onActivityPaused setCurrentActivity == " + activity);
             }
 
             @Override
             public void onActivityStopped(Activity activity) {
+                Log.i("moyang99" ,"onActivityStopped setCurrentActivity == " + activity);
             }
 
             @Override
             public void onActivitySaveInstanceState(Activity activity, Bundle outState) {
+                Log.i("moyang99" ,"onActivitySaveInstanceState setCurrentActivity == " + activity);
             }
 
             @Override
             public void onActivityDestroyed(Activity activity) {
+                Log.i("moyang99" ,"onActivityDestroyed setCurrentActivity == " + activity);
             }
         });
     }

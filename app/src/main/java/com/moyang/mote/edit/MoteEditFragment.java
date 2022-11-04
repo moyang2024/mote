@@ -1,6 +1,12 @@
 package com.moyang.mote.edit;
 
+import static com.moyang.commons.constant.Constants.DefaultValue.DEFAULT_NOTE_ID;
+import static com.moyang.commons.constant.Constants.IntentKey.NOTE_ID;
+
 import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.content.Intent;
+import android.util.Log;
 import android.view.View;
 import android.widget.ImageButton;
 
@@ -44,13 +50,28 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
         initWebBridge();
         initToolBar();
         initListener();
+        initNote();
+        mViewModel.getNoteData().observe(this, note -> {
+            Log.i("moyang99" ,"getNoteHtmlContent change .... ");
+            mWebViewBright.renderMote(false, note.htmlContent);
+        });
+    }
+
+    private void initNote() {
+        Activity currentActivity = MoActivityManager.getInstance().getCurrentActivity();
+        Intent activityIntent = currentActivity.getIntent();
+        long noteId = activityIntent.getLongExtra(NOTE_ID, DEFAULT_NOTE_ID);
+        Log.i("moyang99", "activityIntent == " + (currentActivity instanceof MoteEditActivity));
+        if (noteId != DEFAULT_NOTE_ID) {
+            mViewModel.loadNoteById(noteId);
+        }
     }
 
     private void initWebBridge() {
-        mDataBinding.moWebView.setPageListener(() -> {
-            mWebViewBright.renderMote(false, "");
-        });
         mWebViewBright = new WebViewBright(mDataBinding.moWebView);
+        mDataBinding.moWebView.setPageListener(() -> {
+            mWebViewBright.renderMote(false, mViewModel.getNoteHtmlContent());
+        });
     }
 
     private void initListener() {
@@ -69,7 +90,10 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
     private void initToolBar() {
         mDataBinding.moToolbar.setNavigationIcon(R.drawable.ic_baseline_arrow_back_24);
         mDataBinding.moToolbar.setNavigationOnClickListener(v -> {
-            MoActivityManager.getInstance().getCurrentActivity().finish();
+            mWebViewBright.getContent(json -> {
+                mViewModel.saveNoteWithExit(json);
+            });
+
         });
         mDataBinding.moToolbar.inflateMenu(R.menu.toolbar_menu);
     }

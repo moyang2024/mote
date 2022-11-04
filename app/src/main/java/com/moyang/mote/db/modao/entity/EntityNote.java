@@ -12,6 +12,7 @@ import androidx.room.PrimaryKey;
 @Entity(tableName = "note")
 public class EntityNote {
     @PrimaryKey(autoGenerate = true)
+    @ColumnInfo(name = "id")
     public long id;
 
     @ColumnInfo(name = "title")
