@@ -3,7 +3,6 @@ package com.moyang.mote.home;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
-import com.moyang.commons.ThreadManager;
 import com.moyang.mote.base.BaseViewModel;
 import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.db.repository.NoteRepository;
@@ -48,13 +47,7 @@ public class MoteHomeViewModel extends BaseViewModel {
      * 查询数据
      */
     public void loadData() {
-        ThreadManager.getInstance().execute(new Runnable() {
-            @Override
-            public void run() {
-                List<NoteBean> list = mNoteRepository.getNoteListByFolderId(1);
-                mHomeNoteList.postValue(list);
-            }
-        });
+        mHomeNoteList = (MutableLiveData<List<NoteBean>>) mNoteRepository.getNoteListByFolderId(0);
     }
 
 }

@@ -4,25 +4,23 @@ import android.content.Context;
 import android.util.Log;
 import android.view.View;
 
-import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.BR;
 import com.moyang.mote.R;
 import com.moyang.mote.base.BaseFragment;
 import com.moyang.mote.commons.CommonAdapter;
 import com.moyang.mote.databinding.FragmentMoteHomeBinding;
+import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.edit.MoteEditActivity;
-
-import java.util.List;
 
 /**
  * @author moyang
  */
 public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, MoteHomeViewModel> {
 
+    private static final String TAG = "MoteHomeFragment";
     private ProxyClick mProxyClick;
 
     /**
@@ -61,22 +59,17 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
             @Override
             public void addListener(View root, NoteBean itemData, int position) {
                 super.addListener(root, itemData, position);
-                root.findViewById(R.id.note_item).setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        mProxyClick.showNote(itemData);
-                    }
+                root.findViewById(R.id.note_item).setOnClickListener(listener -> {
+                    mProxyClick.showNote(itemData);
                 });
             }
         };
         mDataBinding.recyclerNoteList.setAdapter(commonAdapter);
         mDataBinding.recyclerNoteList.setLayoutManager(new LinearLayoutManager(getContext()));
-
-        mViewModel.getNoteList().observe(this, new Observer<List<NoteBean>>() {
-            @Override
-            public void onChanged(List<NoteBean> list) {
-                commonAdapter.onItemDataChanged(list);
-            }
+        // 监听数据库变化,更新笔记列表
+        mViewModel.getNoteList().observe(this, list -> {
+            Log.i(TAG, "getNoteList observe onChanged");
+            commonAdapter.onItemDataChanged(list);
         });
     }
 
@@ -89,12 +82,12 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
         }
 
         public void addNewNote() {
+            Log.i(TAG, "addNewNote");
             MoteEditActivity.start(mContext);
-            Log.i("moyang99", "addNewNote");
         }
 
         public void showNote(NoteBean itemData) {
-            Log.i("moyang99", "showNote");
+            Log.i(TAG, "showNote");
             MoteEditActivity.start(mContext, itemData.id);
         }
 

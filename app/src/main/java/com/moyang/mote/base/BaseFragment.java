@@ -1,6 +1,7 @@
 package com.moyang.mote.base;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -25,6 +26,7 @@ import com.moyang.mote.databinding.ViewNoDataBinding;
 public abstract class BaseFragment<DB extends ViewDataBinding, VM extends BaseViewModel>
         extends Fragment {
 
+    private static final String TAG = "BaseFragment";
     protected DB mDataBinding;
 
     protected VM mViewModel;
@@ -37,6 +39,7 @@ public abstract class BaseFragment<DB extends ViewDataBinding, VM extends BaseVi
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
+        Log.i(TAG,"onCreate start ... this is " + this);
         super.onCreate(savedInstanceState);
         Bundle args = getArguments();
         if (args != null) {
@@ -48,11 +51,13 @@ public abstract class BaseFragment<DB extends ViewDataBinding, VM extends BaseVi
         if (mViewModel != null) {
             getLifecycle().addObserver(mViewModel);
         }
+        Log.i(TAG,"onCreate end ... this is " + this);
     }
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        Log.i(TAG,"onCreateView start ... this is " + this);
         mFragmentBaseBinding = DataBindingUtil.inflate(inflater, R.layout.fragment_base, container, false);
         mDataBinding = DataBindingUtil.inflate(inflater, getLayoutResId(),
                 mFragmentBaseBinding.flContentContainer, true);
@@ -61,18 +66,22 @@ public abstract class BaseFragment<DB extends ViewDataBinding, VM extends BaseVi
         initLoadState();
 
         init();
-
+        Log.i(TAG,"onCreateView end ... this is " + this);
         return mFragmentBaseBinding.getRoot();
     }
 
+
+
     @Override
     public void onDestroyView() {
+        Log.i(TAG,"onDestroyView start ... this is " + this);
         super.onDestroyView();
         // ViewModel订阅生命周期事件
         if (mViewModel != null) {
             getLifecycle().removeObserver(mViewModel);
         }
         removeLoadView();
+        Log.i(TAG,"onDestroyView end ... this is " + this);
     }
 
     private void initLoadState() {

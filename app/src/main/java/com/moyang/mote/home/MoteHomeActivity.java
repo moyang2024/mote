@@ -4,8 +4,8 @@ import android.os.Bundle;
 
 import androidx.fragment.app.FragmentTransaction;
 
-import com.moyang.mote.base.BaseActivity;
 import com.moyang.mote.R;
+import com.moyang.mote.base.BaseActivity;
 
 /**
  * @author moyang

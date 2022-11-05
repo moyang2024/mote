@@ -1,5 +1,7 @@
 package com.moyang.mote.db.modao.bean;
 
+import static com.moyang.commons.constant.DbConstant.NO;
+
 import com.moyang.mote.db.modao.entity.EntityNote;
 
 /**
@@ -31,5 +33,12 @@ public class NoteBean extends EntityNote {
             this.updateTime = entityNote.updateTime;
             this.deleted = entityNote.deleted;
         }
+    }
+
+    public void createNewNote() {
+        long now = System.currentTimeMillis();
+        this.createTime = now;
+        this.updateTime = now;
+        this.deleted = NO;
     }
 }

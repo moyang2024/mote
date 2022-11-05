@@ -1,6 +1,7 @@
 package com.moyang.mote.edit.webview;
 
 import android.annotation.SuppressLint;
+import android.text.TextUtils;
 import android.util.Log;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
@@ -31,10 +32,10 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
 
     @Override
     public void renderMote(boolean readonly, String content) {
-
+        String html = TextUtils.isEmpty(content) ? "" : content;
         JsSetting jsSetting = new JsSetting();
         jsSetting.setReadonly(readonly);
-        String method = "renderOneNote('" + MsonUtils.getJson(jsSetting) + "', '" + content + "')";
+        String method = "renderOneNote('" + MsonUtils.getJson(jsSetting) + "', " + html + ")";
         exeMoteScript(method, null);
     }
 
