@@ -1,5 +1,6 @@
 package com.moyang.mote.db.modao.dao;
 
+import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
@@ -46,8 +47,8 @@ public interface NoteDao {
      * 查询所有笔记信息
      * @return 笔记信息列表
      */
-    @Query("SELECT * FROM note")
-    List<EntityNote> loadAllNotes();
+    @Query("SELECT * FROM note where fold_id = :folderId order by update_time desc")
+    LiveData<List<EntityNote>> loadAllNotes(long folderId);
 
     /**
      * 根据ID查询一条笔记信息
@@ -55,5 +56,5 @@ public interface NoteDao {
      * @return 笔记信息
      */
     @Query("SELECT * FROM note where id = :noteId")
-    EntityNote loadNoteById(long noteId);
+    LiveData<EntityNote> loadNoteById(long noteId);
 }

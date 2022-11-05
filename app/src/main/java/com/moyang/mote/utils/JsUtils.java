@@ -4,6 +4,8 @@ import android.util.Log;
 
 import com.moyang.mote.db.modao.bean.NoteBean;
 
+import org.apache.commons.text.StringEscapeUtils;
+
 /**
  * @Description: Js接口处理
  * @author: moyang
@@ -15,8 +17,9 @@ public class JsUtils {
 
     public static NoteBean buildNoteData(String value) {
         Log.i(TAG, "buildNoteData value === " + value);
+        String content = StringEscapeUtils.unescapeEcmaScript(value);
         NoteBean noteBean = new NoteBean();
-        noteBean.htmlContent = value;
+        noteBean.htmlContent = content;
         return noteBean;
     }
 }

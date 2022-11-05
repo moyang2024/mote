@@ -24,6 +24,7 @@ import com.moyang.mote.edit.webview.WebViewBright;
  */
 public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteEditViewModel> implements View.OnClickListener {
 
+    private static final String TAG = "MoteEditFragment";
     private WebViewBright mWebViewBright;
 
     public static MoteEditFragment newInstance() {
@@ -51,8 +52,8 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
         initToolBar();
         initListener();
         initNote();
-        mViewModel.getNoteData().observe(this, note -> {
-            Log.i("moyang99" ,"getNoteHtmlContent change .... ");
+        mViewModel.getNoteLiveData().observe(this, note -> {
+            Log.i(TAG ,"getNoteLiveData observe change .... ");
             mWebViewBright.renderMote(false, note.htmlContent);
         });
     }
@@ -61,7 +62,6 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
         Activity currentActivity = MoActivityManager.getInstance().getCurrentActivity();
         Intent activityIntent = currentActivity.getIntent();
         long noteId = activityIntent.getLongExtra(NOTE_ID, DEFAULT_NOTE_ID);
-        Log.i("moyang99", "activityIntent == " + (currentActivity instanceof MoteEditActivity));
         if (noteId != DEFAULT_NOTE_ID) {
             mViewModel.loadNoteById(noteId);
         }

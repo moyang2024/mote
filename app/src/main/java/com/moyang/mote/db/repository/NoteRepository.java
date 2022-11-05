@@ -1,10 +1,15 @@
 package com.moyang.mote.db.repository;
 
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.Transformations;
+
 import com.moyang.mote.MoteApplication;
 import com.moyang.mote.db.modao.AppDataBase;
 import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.db.modao.dao.NoteDao;
 import com.moyang.mote.db.modao.entity.EntityNote;
+
+import org.apache.commons.collections4.CollectionUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,19 +26,20 @@ public class NoteRepository {
      * @param folderId 文件夹ID
      * @return 笔记列表展示信息
      */
-    public List<NoteBean> getNoteListByFolderId(long folderId) {
-
-        List<EntityNote> entityNoteList = AppDataBase.getInstance(MoteApplication.getContext())
-                .noteDao().loadAllNotes();
-        return entityNoteList2Bean(entityNoteList);
+    public LiveData<List<NoteBean>> getNoteListByFolderId(long folderId) {
+        LiveData<List<EntityNote>> entityNoteList = AppDataBase.getInstance(MoteApplication.getContext())
+                .noteDao().loadAllNotes(folderId);
+        return Transformations.map(entityNoteList, this::entityNoteList2Bean);
     }
 
-    public NoteBean getNoteById(long noteId) {
-        EntityNote entityNote = AppDataBase.getInstance(MoteApplication.getContext())
+    public LiveData<NoteBean> getNoteById(long noteId) {
+        LiveData<EntityNote> entityNote = AppDataBase.getInstance(MoteApplication.getContext())
                 .noteDao().loadNoteById(noteId);
-        NoteBean noteBean = new NoteBean();
-        noteBean.syncNote(entityNote);
-        return noteBean;
+        return Transformations.map(entityNote, note -> {
+            NoteBean noteBean = new NoteBean();
+            noteBean.syncNote(note);
+            return noteBean;
+        });
     }
 
     public long insertOrReplaceNote(NoteBean noteBean) {
@@ -43,6 +49,9 @@ public class NoteRepository {
 
     private List<NoteBean> entityNoteList2Bean(List<EntityNote> entityNoteList) {
         List<NoteBean> noteBeanList = new ArrayList<>();
+        if (CollectionUtils.isEmpty(entityNoteList)) {
+            return noteBeanList;
+        }
         for (EntityNote note : entityNoteList) {
             NoteBean noteBean = new NoteBean();
             noteBean.syncNote(note);

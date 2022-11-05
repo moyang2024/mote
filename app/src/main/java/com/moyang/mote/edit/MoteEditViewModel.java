@@ -20,13 +20,14 @@ import java.util.Optional;
  * @author moyang
  */
 public class MoteEditViewModel extends BaseViewModel {
-    
-    private MutableLiveData<NoteBean> noteData;
+
+    private static final String TAG = "MoteEditViewModel";
+    private MutableLiveData<NoteBean> noteLiveData;
 
     private final NoteRepository mNoteRepository;
 
     public MoteEditViewModel() {
-        noteData = new MutableLiveData<>();
+        noteLiveData = new MutableLiveData<>();
         mNoteRepository = new NoteRepository();
     }
 
@@ -34,16 +35,13 @@ public class MoteEditViewModel extends BaseViewModel {
      * 获取笔记列表数据
      * @return 笔记列表数据
      */
-    public LiveData<NoteBean> getNoteData() {
-        return noteData;
+    public LiveData<NoteBean> getNoteLiveData() {
+        return noteLiveData;
     }
 
     public void loadNoteById(long noteId) {
-        Log.i("moyang99", "loadNoteById");
-        ThreadManager.getInstance().execute(() -> {
-            NoteBean note = mNoteRepository.getNoteById(noteId);
-            noteData.postValue(note);
-        });
+        Log.i(TAG, "loadNoteById");
+        noteLiveData = (MutableLiveData<NoteBean>) mNoteRepository.getNoteById(noteId);
     }
 
     public void saveNoteWithExit(String json) {
@@ -71,7 +69,7 @@ public class MoteEditViewModel extends BaseViewModel {
     }
 
     public String getNoteHtmlContent() {
-        NoteBean value = noteData.getValue();
+        NoteBean value = noteLiveData.getValue();
         return Optional.ofNullable(value).isPresent() ? value.htmlContent : "";
     }
 }

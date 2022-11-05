@@ -12,6 +12,8 @@ import java.util.concurrent.FutureTask;
  */
 public class MoFutureTask<V> extends FutureTask<V> {
 
+    private static final String TAG = "MoFutureTask";
+
     private int priority;
 
     private int taskId;
@@ -30,7 +32,7 @@ public class MoFutureTask<V> extends FutureTask<V> {
 
     @Override
     protected void done() {
-        Log.i("moyang99", "done() ......");
+        Log.i(TAG, "done() ......");
         super.done();
     }
 }
