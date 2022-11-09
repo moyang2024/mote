@@ -1,5 +1,7 @@
 package com.moyang.mote.db.repository;
 
+import static com.moyang.commons.constant.DbConstant.YES;
+
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.Transformations;
 
@@ -58,5 +60,10 @@ public class NoteRepository {
             noteBeanList.add(noteBean);
         }
         return noteBeanList;
+    }
+
+    public void updateNoteDeletedById(long noteId) {
+        final NoteDao noteDao = AppDataBase.getInstance(MoteApplication.getContext()).noteDao();
+        noteDao.updateNoteDeletedOrNotById(YES, System.currentTimeMillis(), noteId);
     }
 }

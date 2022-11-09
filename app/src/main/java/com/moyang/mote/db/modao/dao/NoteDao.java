@@ -47,7 +47,7 @@ public interface NoteDao {
      * 查询所有笔记信息
      * @return 笔记信息列表
      */
-    @Query("SELECT * FROM note where fold_id = :folderId order by update_time desc")
+    @Query("SELECT * FROM note where fold_id = :folderId and deleted = 0 order by update_time desc")
     LiveData<List<EntityNote>> loadAllNotes(long folderId);
 
     /**
@@ -57,4 +57,13 @@ public interface NoteDao {
      */
     @Query("SELECT * FROM note where id = :noteId")
     LiveData<EntityNote> loadNoteById(long noteId);
+
+    /**
+     * 根据ID删除笔记信息
+     * @param deleted 是否删除
+     * @param now 更新时间
+     * @param noteIds 笔记Id
+     */
+    @Query("update note set deleted = :deleted, update_time = :now  where id in (:noteIds)  ")
+    void updateNoteDeletedOrNotById(int deleted, long now, long... noteIds);
 }

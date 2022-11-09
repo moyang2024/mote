@@ -1,14 +1,20 @@
 package com.moyang.mote.edit.webview;
 
+import static com.moyang.commons.constant.Constants.NoteEditStatus.EDIT;
+import static com.moyang.commons.constant.Constants.NoteEditStatus.SHOW_DETAIL;
+
 import android.annotation.SuppressLint;
 import android.text.TextUtils;
 import android.util.Log;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 
-import com.moyang.mote.commons.manager.MoActivityManager;
+import com.moyang.commons.async.ThreadManager;
+import com.moyang.mote.edit.IEditCallBack;
 import com.moyang.mote.ui.MoWebView;
 import com.moyang.mote.utils.MsonUtils;
+
+import org.apache.commons.text.StringEscapeUtils;
 
 /**
  * @Description: js接口函数实现
@@ -24,9 +30,12 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
 
     private final MoWebView mWebView;
 
+    private final IEditCallBack mEditCallBack;
+
     @SuppressLint("JavascriptInterface")
-    public WebViewBright(MoWebView webView) {
+    public WebViewBright(MoWebView webView, IEditCallBack editCallBack) {
         this.mWebView = webView;
+        this.mEditCallBack = editCallBack;
         this.mWebView.addJavascriptInterface(this, "moteAndroid");
     }
 
@@ -35,19 +44,107 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
         String html = TextUtils.isEmpty(content) ? "" : content;
         JsSetting jsSetting = new JsSetting();
         jsSetting.setReadonly(readonly);
-        String method = "renderOneNote('" + MsonUtils.getJson(jsSetting) + "', " + html + ")";
+        String method = "renderOneNote('" + MsonUtils.getJson(jsSetting) + "', '" + enUnicode(html) + "')";
         exeMoteScript(method, null);
     }
 
+    private String enUnicode(String content) {
+        return StringEscapeUtils.escapeEcmaScript(content);
+    }
+
     @Override
-    public void getContent(ValueCallback<String> valueCallback) {
-        String method = "getContent()";
+    public void getData(ValueCallback<String> valueCallback) {
+        String method = "getData()";
         exeMoteScript(method, valueCallback);
+    }
+
+    @Override
+    public void setEditStatus(boolean isEdit) {
+        String method = "setEditStatus(" + isEdit + ")";
+        exeMoteScript(method, null);
     }
 
     @Override
     public void textBold() {
         String method = "bold()";
+        exeMoteScript(method, null);
+    }
+
+    @Override
+    public void textItalic() {
+        String method = "italic()";
+        exeMoteScript(method, null);
+    }
+
+    @Override
+    public void textUnderline() {
+        String method = "underline()";
+        exeMoteScript(method, null);
+    }
+
+    @Override
+    public void textForeColor(String color) {
+        String method = "foreColor('" + color + "')";
+        exeMoteScript(method, null);
+    }
+
+    @Override
+    public void textBackColor(String color) {
+        String method = "backColor('" + color + "')";
+        exeMoteScript(method, null);
+    }
+
+    @Override
+    public void textFontSize(int size) {
+        String method = "fontSize('" + size + "px' )";
+        exeMoteScript(method, null);
+    }
+
+    @Override
+    public void justifyLeft() {
+        String method = "justifyLeft()";
+        exeMoteScript(method, null);
+    }
+
+    @Override
+    public void justifyCenter() {
+        String method = "justifyCenter()";
+        exeMoteScript(method, null);
+    }
+
+    @Override
+    public void justifyRight() {
+        String method = "justifyRight()";
+        exeMoteScript(method, null);
+    }
+
+    @Override
+    public void justifyFull() {
+        String method = "justifyFull()";
+        exeMoteScript(method, null);
+    }
+
+    @Override
+    public void indent() {
+        String method = "indent()";
+        exeMoteScript(method, null);
+    }
+
+    @Override
+    public void outdent() {
+        String method = "outdent()";
+        exeMoteScript(method, null);
+    }
+
+    @Override
+    public void undo() {
+        String method = "italic()";
+        exeMoteScript(method, null);
+    }
+
+    @Override
+    public void redo() {
+        String method = "italic()";
         exeMoteScript(method, null);
     }
 
@@ -59,15 +156,26 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
     }
 
     @Override
-    @JavascriptInterface
+    @JavascriptInterface()
     public void onContentChange(String text) {
         Log.i(TAG, "onContentChange text == " + text);
-        MoActivityManager.getInstance().getCurrentActivity().runOnUiThread(new Runnable() {
+    }
+
+    @Override
+    @JavascriptInterface()
+    public void onLoaded() {
+        Log.i(TAG, "onLoaded");
+    }
+
+    @Override
+    @JavascriptInterface()
+    public void onSwitchStatus(boolean isEdit) {
+        Log.i(TAG, "onSwitchStatus isEdit == " + isEdit);
+        ThreadManager.getInstance().runOnMain(new Runnable() {
             @Override
             public void run() {
-                getContent(value -> {
-                    Log.i(TAG, "getContent value == " + value);
-                });
+                int status = isEdit ? EDIT : SHOW_DETAIL;
+                mEditCallBack.changeEditMode(status);
             }
         });
     }

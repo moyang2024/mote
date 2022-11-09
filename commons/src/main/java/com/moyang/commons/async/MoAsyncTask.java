@@ -8,90 +8,30 @@ import android.os.Process;
 import android.util.Log;
 
 import androidx.annotation.MainThread;
-import androidx.annotation.Nullable;
 import androidx.annotation.WorkerThread;
 
-import java.util.ArrayDeque;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
-import java.util.concurrent.Executor;
 import java.util.concurrent.FutureTask;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.RejectedExecutionHandler;
-import java.util.concurrent.SynchronousQueue;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * @Description: 异步任务
  * @author: moyang
  * @date: 2022/8/14 0:38
  */
-public abstract class MoAsyncTask<Params, Progress, Result> {
+public abstract class MoAsyncTask<Param, Result> {
 
     private static final String LOG_TAG = "MoAsyncTask";
-
-    private static final int CORE_POOL_SIZE = 1;
-    private static final int MAXIMUM_POOL_SIZE = 20;
-    private static final int BACKUP_POOL_SIZE = 5;
-    private static final int KEEP_ALIVE_SECONDS = 3;
-
-    private static final ThreadFactory sThreadFactory = new ThreadFactory() {
-        private final AtomicInteger mCount = new AtomicInteger(1);
-
-        @Override
-        public Thread newThread(Runnable r) {
-            return new Thread(r, "MoAsyncTask #" + mCount.getAndIncrement());
-        }
-    };
-
-
-    private static ThreadPoolExecutor sBackupExecutor;
-    private static LinkedBlockingQueue<Runnable> sBackupExecutorQueue;
-
-    private static final RejectedExecutionHandler sRunOnSerialPolicy =
-            new RejectedExecutionHandler() {
-                @Override
-                public void rejectedExecution(Runnable r, ThreadPoolExecutor e) {
-                    Log.w(LOG_TAG, "Exceeded ThreadPoolExecutor pool size");
-                    synchronized (this) {
-                        if (sBackupExecutor == null) {
-                            sBackupExecutorQueue = new LinkedBlockingQueue<Runnable>();
-                            sBackupExecutor = new ThreadPoolExecutor(
-                                    BACKUP_POOL_SIZE, BACKUP_POOL_SIZE, KEEP_ALIVE_SECONDS,
-                                    TimeUnit.SECONDS, sBackupExecutorQueue, sThreadFactory);
-                            sBackupExecutor.allowCoreThreadTimeOut(true);
-                        }
-                    }
-                    sBackupExecutor.execute(r);
-                }
-            };
-
-    public static final Executor THREAD_POOL_EXECUTOR;
-
-    static {
-        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(
-                CORE_POOL_SIZE, MAXIMUM_POOL_SIZE, KEEP_ALIVE_SECONDS, TimeUnit.SECONDS,
-                new SynchronousQueue<Runnable>(), sThreadFactory);
-        threadPoolExecutor.setRejectedExecutionHandler(sRunOnSerialPolicy);
-        THREAD_POOL_EXECUTOR = threadPoolExecutor;
-    }
-
-
-    public static final Executor SERIAL_EXECUTOR = new SerialExecutor();
 
     private static final int MESSAGE_POST_RESULT = 0x1;
     private static final int MESSAGE_POST_PROGRESS = 0x2;
 
-    private static volatile Executor sDefaultExecutor = SERIAL_EXECUTOR;
-    private static InternalHandler sHandler;
+    private final WorkerRunnable<Param, Result> mWorker;
 
-    private final WorkerRunnable<Params, Result> mWorker;
     private final FutureTask<Result> mFuture;
 
     private volatile MoAsyncTask.Status mStatus = MoAsyncTask.Status.PENDING;
@@ -99,36 +39,18 @@ public abstract class MoAsyncTask<Params, Progress, Result> {
     private final AtomicBoolean mCancelled = new AtomicBoolean();
     private final AtomicBoolean mTaskInvoked = new AtomicBoolean();
 
-    private final Handler mHandler;
-
-    private static class SerialExecutor implements Executor {
-        final ArrayDeque<Runnable> mTasks = new ArrayDeque<Runnable>();
-        Runnable mActive;
-
+    private final Handler mHandler = new Handler(Looper.getMainLooper()) {
         @Override
-        public synchronized void execute(final Runnable r) {
-            mTasks.offer(new Runnable() {
-                @Override
-                public void run() {
-                    try {
-                        r.run();
-                    } finally {
-                        scheduleNext();
-                    }
-                }
-            });
-            if (mActive == null) {
-                scheduleNext();
+        public void handleMessage(Message msg) {
+            AsyncTaskResult<?> result = (AsyncTaskResult<?>) msg.obj;
+            switch (msg.what) {
+                case MESSAGE_POST_RESULT:
+                    // There is only one result
+                    result.mTask.finish(result.mData[0]);
+                    break;
             }
         }
-
-        protected synchronized void scheduleNext() {
-            if ((mActive = mTasks.poll()) != null) {
-                THREAD_POOL_EXECUTOR.execute(mActive);
-            }
-        }
-    }
-
+    };
 
     public enum Status {
         /**
@@ -145,40 +67,12 @@ public abstract class MoAsyncTask<Params, Progress, Result> {
         FINISHED,
     }
 
-    private static Handler getMainHandler() {
-        synchronized (MoAsyncTask.class) {
-            if (sHandler == null) {
-                sHandler = new InternalHandler(Looper.getMainLooper());
-            }
-            return sHandler;
-        }
-    }
-
-    private Handler getHandler() {
-        return mHandler;
-    }
-
-    public static void setDefaultExecutor(Executor exec) {
-        sDefaultExecutor = exec;
-    }
-
-
     public MoAsyncTask() {
-        this((Looper) null);
+        this((Param) null);
     }
 
-
-    public MoAsyncTask(@Nullable Handler handler) {
-        this(handler != null ? handler.getLooper() : null);
-    }
-
-
-    public MoAsyncTask(@Nullable Looper callbackLooper) {
-        mHandler = callbackLooper == null || callbackLooper == Looper.getMainLooper()
-                ? getMainHandler()
-                : new Handler(callbackLooper);
-
-        mWorker = new WorkerRunnable<Params, Result>() {
+    public MoAsyncTask(Param param) {
+        mWorker = new WorkerRunnable<Param, Result>() {
             @Override
             public Result call() throws Exception {
                 mTaskInvoked.set(true);
@@ -186,7 +80,7 @@ public abstract class MoAsyncTask<Params, Progress, Result> {
                 try {
                     Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND);
                     //noinspection unchecked
-                    result = doInBackground(mParams);
+                    result = doInBackground(mParam);
                     Binder.flushPendingCommands();
                 } catch (Throwable tr) {
                     mCancelled.set(true);
@@ -197,6 +91,7 @@ public abstract class MoAsyncTask<Params, Progress, Result> {
                 return result;
             }
         };
+        mWorker.mParam = param;
 
         mFuture = new FutureTask<Result>(mWorker) {
             @Override
@@ -224,34 +119,44 @@ public abstract class MoAsyncTask<Params, Progress, Result> {
 
     private Result postResult(Result result) {
         @SuppressWarnings("unchecked")
-        Message message = getHandler().obtainMessage(MESSAGE_POST_RESULT,
-                new AsyncTaskResult<Result>(this, result));
+        Message message = mHandler.obtainMessage(MESSAGE_POST_RESULT,
+                new AsyncTaskResult<>(this, result));
         message.sendToTarget();
         return result;
     }
 
-    public final MoAsyncTask.Status getStatus() {
-        return mStatus;
+    public void checkStatus() {
+        if (mStatus != Status.PENDING) {
+            switch (mStatus) {
+                case RUNNING:
+                    throw new IllegalStateException("Cannot execute task:"
+                            + " the task is already running.");
+                case FINISHED:
+                    throw new IllegalStateException("Cannot execute task:"
+                            + " the task has already been executed "
+                            + "(a task can be executed only once)");
+                default:
+                    Log.i("moyang", "线程在等在执行....");
+            }
+        }
+        mStatus = Status.RUNNING;
     }
 
-
-    @WorkerThread
-    protected abstract Result doInBackground(Params... params);
+    public FutureTask<Result> getFuture() {
+        return mFuture;
+    }
 
 
     @MainThread
     protected void onPreExecute() {
     }
 
+    @WorkerThread
+    protected abstract Result doInBackground(Param param);
 
     @MainThread
     protected void onPostExecute(Result result) {
     }
-
-    @MainThread
-    protected void onProgressUpdate(Progress... values) {
-    }
-
 
     @MainThread
     protected void onCancelled(Result result) {
@@ -284,54 +189,6 @@ public abstract class MoAsyncTask<Params, Progress, Result> {
         return mFuture.get(timeout, unit);
     }
 
-
-    @SafeVarargs
-    @MainThread
-    public final MoAsyncTask<Params, Progress, Result> execute(Params... params) {
-        return executeOnExecutor(sDefaultExecutor, params);
-    }
-
-    @SafeVarargs
-    @MainThread
-    public final MoAsyncTask<Params, Progress, Result> executeOnExecutor(Executor exec,
-                                                                       Params... params) {
-        if (mStatus != MoAsyncTask.Status.PENDING) {
-            switch (mStatus) {
-                case RUNNING:
-                    throw new IllegalStateException("Cannot execute task:"
-                            + " the task is already running.");
-                case FINISHED:
-                    throw new IllegalStateException("Cannot execute task:"
-                            + " the task has already been executed "
-                            + "(a task can be executed only once)");
-            }
-        }
-
-        mStatus = MoAsyncTask.Status.RUNNING;
-
-        onPreExecute();
-
-        mWorker.mParams = params;
-        exec.execute(mFuture);
-
-        return this;
-    }
-
-
-    @MainThread
-    public static void execute(Runnable runnable) {
-        sDefaultExecutor.execute(runnable);
-    }
-
-
-    @WorkerThread
-    protected final void publishProgress(Progress... values) {
-        if (!isCancelled()) {
-            getHandler().obtainMessage(MESSAGE_POST_PROGRESS,
-                    new AsyncTaskResult<Progress>(this, values)).sendToTarget();
-        }
-    }
-
     private void finish(Result result) {
         if (isCancelled()) {
             onCancelled(result);
@@ -341,29 +198,9 @@ public abstract class MoAsyncTask<Params, Progress, Result> {
         mStatus = MoAsyncTask.Status.FINISHED;
     }
 
-    private static class InternalHandler extends Handler {
-        public InternalHandler(Looper looper) {
-            super(looper);
-        }
 
-        @SuppressWarnings({"unchecked", "RawUseOfParameterizedType"})
-        @Override
-        public void handleMessage(Message msg) {
-            AsyncTaskResult<?> result = (AsyncTaskResult<?>) msg.obj;
-            switch (msg.what) {
-                case MESSAGE_POST_RESULT:
-                    // There is only one result
-                    result.mTask.finish(result.mData[0]);
-                    break;
-                case MESSAGE_POST_PROGRESS:
-                    result.mTask.onProgressUpdate(result.mData);
-                    break;
-            }
-        }
-    }
-
-    private static abstract class WorkerRunnable<Params, Result> implements Callable<Result> {
-        Params[] mParams;
+    private static abstract class WorkerRunnable<Param, Result> implements Callable<Result> {
+        Param mParam;
     }
 
     @SuppressWarnings({"RawUseOfParameterizedType"})

@@ -1,5 +1,7 @@
 package com.moyang.mote.base;
 
+import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -14,6 +16,7 @@ import androidx.fragment.app.Fragment;
 
 import com.moyang.commons.constant.LoadState;
 import com.moyang.mote.R;
+import com.moyang.mote.commons.manager.MoActivityManager;
 import com.moyang.mote.databinding.FragmentBaseBinding;
 import com.moyang.mote.databinding.ViewLoadingBinding;
 import com.moyang.mote.databinding.ViewNoDataBinding;
@@ -41,6 +44,11 @@ public abstract class BaseFragment<DB extends ViewDataBinding, VM extends BaseVi
     public void onCreate(@Nullable Bundle savedInstanceState) {
         Log.i(TAG,"onCreate start ... this is " + this);
         super.onCreate(savedInstanceState);
+        Activity currentActivity = MoActivityManager.getInstance().getCurrentActivity();
+        Intent activityIntent = currentActivity.getIntent();
+        if (activityIntent != null) {
+            handleIntent(activityIntent);
+        }
         Bundle args = getArguments();
         if (args != null) {
             handleArguments(args);
@@ -69,8 +77,6 @@ public abstract class BaseFragment<DB extends ViewDataBinding, VM extends BaseVi
         Log.i(TAG,"onCreateView end ... this is " + this);
         return mFragmentBaseBinding.getRoot();
     }
-
-
 
     @Override
     public void onDestroyView() {
@@ -123,6 +129,10 @@ public abstract class BaseFragment<DB extends ViewDataBinding, VM extends BaseVi
         if (childCount > 1) {
             mFragmentBaseBinding.flContentContainer.removeViews(1, childCount - 1);
         }
+    }
+
+    protected void handleIntent(Intent activityIntent) {
+
     }
 
 

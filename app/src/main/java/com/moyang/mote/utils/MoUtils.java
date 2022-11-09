@@ -36,6 +36,25 @@ public class MoUtils {
     }
 
     /**
+     * 隐藏键盘&&清理焦点
+     */
+    public static void hideSoftInputAndClearFocus() {
+        Log.i(TAG, "hideSoftInput");
+        Activity activity = MoActivityManager.getInstance().getCurrentActivity();
+        if (activity != null) {
+            InputMethodManager imm =
+                    (InputMethodManager)activity.getSystemService(Context.INPUT_METHOD_SERVICE);
+            View focusView = activity.getCurrentFocus();
+            if (focusView == null) {
+                Log.e(TAG, "hideSoftInput focusView is null.");
+                return;
+            }
+            focusView.clearFocus();
+            imm.hideSoftInputFromWindow(focusView.getWindowToken(), 0);
+        }
+    }
+
+    /**
      * 拉起键盘(立即)
      */
     public static void showSoftInput() {
@@ -45,11 +64,12 @@ public class MoUtils {
             InputMethodManager imm =
                     (InputMethodManager) activity.getSystemService(Context.INPUT_METHOD_SERVICE);
             View focusView = activity.getCurrentFocus();
+            Log.i(TAG, "showSoftInput focusView is " + focusView);
             if (focusView == null) {
                 Log.e(TAG, "showSoftInput focusView is null.");
                 return;
             }
-            imm.showSoftInput(activity.getCurrentFocus(), InputMethodManager.SHOW_FORCED);
+            imm.showSoftInput(focusView, InputMethodManager.SHOW_FORCED);
         }
 
     }

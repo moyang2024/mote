@@ -4,6 +4,7 @@ import android.content.Context;
 import android.util.Log;
 import android.view.View;
 
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
@@ -59,8 +60,13 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
             @Override
             public void addListener(View root, NoteBean itemData, int position) {
                 super.addListener(root, itemData, position);
-                root.findViewById(R.id.note_item).setOnClickListener(listener -> {
+                ConstraintLayout listItem = root.findViewById(R.id.note_item);
+                listItem.setOnClickListener(listener -> {
                     mProxyClick.showNote(itemData);
+                });
+                listItem.setOnLongClickListener(v -> {
+                    mViewModel.deleteNoteById(itemData.id);
+                    return true;
                 });
             }
         };

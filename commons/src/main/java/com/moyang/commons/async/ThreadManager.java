@@ -4,10 +4,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.ThreadPoolExecutor;
@@ -23,8 +19,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class ThreadManager {
 
     private static final String TAG = "ThreadManager";
-
-    private static final int MAX_REQUEST = 10;
 
     private volatile static ThreadManager sInstance;
 
@@ -51,10 +45,6 @@ public class ThreadManager {
     private final Handler mMainHandler = new Handler(Looper.getMainLooper());
 
     private final AtomicBoolean isInit = new AtomicBoolean(false);
-
-    private List<MoTask> readyTasks = new ArrayList<>();
-
-    private List<MoTask> runningTasks = new ArrayList<>();
 
     /**
      * 懒汉多线程单例
@@ -146,10 +136,7 @@ public class ThreadManager {
     public void execute(Runnable runnable) {
         checkIsInit();
         if (runnable != null) {
-            enqueue(new MoTask.Builder()
-                    .setRunnable(runnable)
-                    .setPriority(0)
-                    .build());
+            executor.execute(runnable);
         }
     }
 
@@ -194,59 +181,12 @@ public class ThreadManager {
      *
      * @param asyncTask 可运行线程
      */
-    public int enqueue(MoAsyncTask asyncTask) {
+    public void enqueue(MoAsyncTask<?, ?> asyncTask) {
         checkIsInit();
-        return enqueue(new MoTask.Builder()
-                .setMoAsyncTask(asyncTask)
-                .setPriority(0)
-                .build());
-    }
-
-    /**
-     * 执行任务
-     *
-     * @param moCall 可运行线程
-     */
-    public void enqueue(MoCall moCall) {
-        checkIsInit();
-        if (moCall != null) {
-            executor.submit(moCall);
-        }
-
-    }
-
-    private int enqueue(MoTask moTask) {
-        if (moTask == null) {
-            return 0;
-        }
-        synchronized (this) {
-            readyTasks.add(moTask);
-            if (moTask.getPriority() != 0) {
-                Collections.sort(readyTasks);
-            }
-        }
-        promoteAndExecute();
-        return moTask.getTaskId();
-    }
-
-    private void promoteAndExecute() {
-        List<MoTask> executableCalls = new ArrayList<>();
-        for (Iterator<MoTask> iterator = readyTasks.listIterator(); iterator.hasNext();) {
-            MoTask moTask = iterator.next();
-            if (runningTasks.size() >= MAX_REQUEST) {
-                break;
-            }
-            iterator.remove();
-            executableCalls.add(moTask);
-            runningTasks.add(moTask);
-        }
-        // Execute
-        for (MoTask moTask : executableCalls) {
-            if (moTask.getRunnable() != null) {
-                executor.execute(moTask.getRunnable());
-            } else if (moTask.getMoAsyncTask() != null){
-                moTask.getMoAsyncTask().executeOnExecutor(executor, null);
-            }
+        if (asyncTask != null) {
+            asyncTask.checkStatus();
+            asyncTask.onPreExecute();
+            executor.execute(asyncTask.getFuture());
         }
     }
 

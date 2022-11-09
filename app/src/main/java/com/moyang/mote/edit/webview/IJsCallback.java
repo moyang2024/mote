@@ -12,4 +12,15 @@ public interface IJsCallback {
      * @param text 正文内容
      */
     void onContentChange(String text);
+
+    /**
+     * 编辑器渲染完成
+     */
+    void onLoaded();
+
+    /**
+     * 编辑状态更改监听
+     * @param isEdit 是否编辑状态
+     */
+    void onSwitchStatus(boolean isEdit);
 }

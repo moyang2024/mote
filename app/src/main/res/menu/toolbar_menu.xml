@@ -4,19 +4,13 @@
 
     <item
         android:id="@+id/menu_undo"
-        android:icon="@drawable/ic_baseline_undo_24"
+        android:icon="@drawable/ic_undo"
         android:title="@string/menu_undo"
         app:showAsAction="ifRoom" />
 
     <item
         android:id="@+id/menu_redo"
-        android:icon="@drawable/ic_baseline_redo_24"
+        android:icon="@drawable/ic_redo"
         android:title="@string/menu_redo"
         app:showAsAction="ifRoom" />
-
-    <item
-        android:id="@+id/menu_share"
-        android:icon="@drawable/ic_baseline_share_24"
-        android:title="@string/menu_share"
-        app:showAsAction="never" />
 </menu>

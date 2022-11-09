@@ -5,6 +5,15 @@ plugins {
 android {
     compileSdk Integer.parseInt(COMPLIE_SDK_VERSION)
 
+    signingConfigs {
+        config {
+            keyAlias ALIAS_NAME
+            keyPassword KEY_PASS
+            storeFile file('./keystore.jks')
+            storePassword ALIAS_PASS
+        }
+    }
+
     defaultConfig {
         applicationId "com.moyang.mote"
         minSdk Integer.parseInt(MIN_SDK_VERSION)

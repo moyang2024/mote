@@ -97,6 +97,11 @@ public class MoWebView extends WebView {
     }
 
     @Override
+    public boolean onCheckIsTextEditor() {
+        return true;
+    }
+
+    @Override
     public void evaluateJavascript(@NonNull String script, @Nullable ValueCallback<String> resultCallback) {
         Log.i(TAG, "evaluateJavascript " + " --- script --- " + script);
         super.evaluateJavascript(script, resultCallback);
