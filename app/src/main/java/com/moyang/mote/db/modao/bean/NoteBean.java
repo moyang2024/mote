@@ -35,6 +35,11 @@ public class NoteBean extends EntityNote {
         }
     }
 
+    public void updateNote() {
+        this.updateTime = System.currentTimeMillis();
+        this.deleted = NO;
+    }
+
     public void createNewNote() {
         long now = System.currentTimeMillis();
         this.createTime = now;

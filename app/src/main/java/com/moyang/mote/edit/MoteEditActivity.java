@@ -1,8 +1,9 @@
 package com.moyang.mote.edit;
 
 import static com.moyang.commons.constant.Constants.IntentKey.EDIT_STATUS;
+import static com.moyang.commons.constant.Constants.IntentKey.NEW_NOTE;
 import static com.moyang.commons.constant.Constants.IntentKey.NOTE_ID;
-import static com.moyang.commons.constant.Constants.NoteEditStatus.INSERT;
+import static com.moyang.commons.constant.Constants.NoteEditStatus.EDIT;
 import static com.moyang.commons.constant.Constants.NoteEditStatus.SHOW_DETAIL;
 
 import android.content.Context;
@@ -30,7 +31,8 @@ public class MoteEditActivity extends BaseActivity {
             return;
         }
         Intent intent = new Intent(context, MoteEditActivity.class);
-        intent.putExtra(EDIT_STATUS, INSERT);
+        intent.putExtra(EDIT_STATUS, EDIT);
+        intent.putExtra(NEW_NOTE, true);
         context.startActivity(intent);
     }
 

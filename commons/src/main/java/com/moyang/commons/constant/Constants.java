@@ -10,12 +10,12 @@ public final class Constants {
     public static final class IntentKey {
         public static final String NOTE_ID = "noteId";
         public static final String EDIT_STATUS = "editStatus";
+        public static final String NEW_NOTE = "newNote";
     }
 
     public static final class NoteEditStatus {
-        public static final String EDIT = "edit";
-        public static final String INSERT = "insert";
-        public static final String SHOW_DETAIL = "showDetail";
+        public static final int SHOW_DETAIL = 0;
+        public static final int EDIT = 1;
     }
 
     /**

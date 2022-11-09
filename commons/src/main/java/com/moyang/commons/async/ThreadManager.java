@@ -202,19 +202,6 @@ public class ThreadManager {
                 .build());
     }
 
-    /**
-     * 执行任务
-     *
-     * @param moCall 可运行线程
-     */
-    public void enqueue(MoCall moCall) {
-        checkIsInit();
-        if (moCall != null) {
-            executor.submit(moCall);
-        }
-
-    }
-
     private int enqueue(MoTask moTask) {
         if (moTask == null) {
             return 0;
