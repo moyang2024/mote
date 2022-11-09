@@ -21,11 +21,88 @@ public interface IWebViewInterface {
      * 获取正文内容
      * @param valueCallback 返回值回调
      */
-    void getContent(ValueCallback<String> valueCallback);
+    void getData(ValueCallback<String> valueCallback);
 
+    /**
+     * 通知JS设置编辑状态,主要是设置查看状态
+     * @param isEdit true编辑状态,false查看状态
+     */
+    void setEditStatus(boolean isEdit);
 
     /**
      * 段落文字加粗
      */
     void textBold();
+
+    /**
+     * 段落文字斜体
+     */
+    void textItalic();
+
+    /**
+     * 段落文字下划线
+     */
+    void textUnderline();
+
+    /**
+     * 文字颜色
+     *
+     * @param color 颜色值
+     */
+    void textForeColor(String color);
+
+    /**
+     * 文字背景颜色
+     *
+     * @param color 颜色值
+     */
+    void textBackColor(String color);
+
+    /**
+     * 段落文字字号
+     *
+     * @param size 字号大小
+     */
+    void textFontSize(int size);
+
+    /**
+     * 段落居左对齐
+     */
+    void justifyLeft();
+
+    /**
+     * 段落居中对齐
+     */
+    void justifyCenter();
+
+    /**
+     * 段落居右对齐
+     */
+    void justifyRight();
+
+    /**
+     * 段落两端对齐
+     */
+    void justifyFull();
+
+    /**
+     * 段落缩进
+     */
+    void indent();
+
+    /**
+     * 段落取消缩进
+     */
+    void outdent();
+
+
+    /**
+     * 操作撤销
+     */
+    void undo();
+
+    /**
+     * 操作恢复
+     */
+    void redo();
 }
