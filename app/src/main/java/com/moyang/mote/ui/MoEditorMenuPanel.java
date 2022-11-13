@@ -2,6 +2,8 @@ package com.moyang.mote.ui;
 
 import android.content.Context;
 import android.util.AttributeSet;
+import android.util.Log;
+import android.view.View;
 import android.widget.FrameLayout;
 
 import androidx.annotation.NonNull;
@@ -18,6 +20,7 @@ import com.moyang.mote.utils.MoUtils;
  */
 public class MoEditorMenuPanel extends FrameLayout {
 
+    private static final String TAG = "MoEditorMenuPanel";
     private final Context mContext;
 
     private int mCurrentOpenIndex;
@@ -31,27 +34,32 @@ public class MoEditorMenuPanel extends FrameLayout {
      * 打开面板
      */
     public void openOrClose(int index) {
+        Log.i(TAG, "openOrClose index = " + index);
         switch (index) {
             case Constants.NoteEditMenuIndex.FONT:
-                inflate(mContext, R.layout.editor_panel_font, this);
+                removeAllViews();
                 setCurrentIndex(index);
+                inflate(mContext, R.layout.editor_panel_font, this);
                 break;
             case Constants.NoteEditMenuIndex.PARAGRAPH:
-                inflate(mContext, R.layout.editor_panel_paragraph, this);
+                removeAllViews();
                 setCurrentIndex(index);
+                inflate(mContext, R.layout.editor_panel_paragraph, this);
                 break;
             case Constants.NoteEditMenuIndex.IMAGE:
-                inflate(mContext, R.layout.editor_panel_image, this);
+                removeAllViews();
                 setCurrentIndex(index);
+                inflate(mContext, R.layout.editor_panel_image, this);
                 break;
             case Constants.NoteEditMenuIndex.MORE:
-                inflate(mContext, R.layout.editor_panel_more, this);
+                removeAllViews();
                 setCurrentIndex(index);
+                inflate(mContext, R.layout.editor_panel_more, this);
                 break;
             default:
                 setVisibility(GONE);
-                mCurrentOpenIndex = index;
                 MoUtils.showSoftInput();
+                mCurrentOpenIndex = index;
                 break;
         }
     }

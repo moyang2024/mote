@@ -13,4 +13,19 @@
     <string name="image">图片</string>
     <string name="more">更多</string>
     <string name="done">完成</string>
+    <string name="bold_desc">加粗</string>
+    <string name="italic_desc">斜体</string>
+    <string name="underline_desc">下划线</string>
+    <string name="strikethrough_desc">删除线</string>
+    <string name="h1_desc">一级标题</string>
+    <string name="h2_desc">二级标题</string>
+    <string name="h3_desc">三级标题</string>
+    <string name="h4_desc">四级标题</string>
+    <string name="text_normal">正文</string>
+    <string name="red_desc">红色</string>
+    <string name="orange_desc">橙色</string>
+    <string name="yellow_desc">黄色</string>
+    <string name="green_desc">绿色</string>
+    <string name="blue_desc">蓝色</string>
+    <string name="align_left_desc">左对齐</string>
 </resources>

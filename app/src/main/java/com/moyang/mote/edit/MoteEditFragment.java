@@ -7,6 +7,7 @@ import static com.moyang.commons.constant.Constants.NoteEditStatus.EDIT;
 import static com.moyang.commons.constant.Constants.NoteEditStatus.SHOW_DETAIL;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.content.Intent;
 import android.util.Log;
 import android.view.View;
@@ -18,18 +19,23 @@ import androidx.lifecycle.ViewModelProvider;
 import com.moyang.commons.constant.Constants;
 import com.moyang.mote.R;
 import com.moyang.mote.base.BaseFragment;
+import com.moyang.mote.commons.manager.KeyBoardListener;
+import com.moyang.mote.commons.manager.MoActivityManager;
 import com.moyang.mote.databinding.FragmentMoteEditBinding;
+import com.moyang.mote.edit.webview.IWebViewInterface;
 import com.moyang.mote.edit.webview.WebViewBright;
 import com.moyang.mote.utils.MoUtils;
 
 /**
  * @author moyang
  */
-public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteEditViewModel> implements View.OnClickListener, IEditCallBack {
+public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteEditViewModel> implements IEditCallBack,OnEditorMenuClick {
 
     private static final String TAG = "MoteEditFragment";
 
-    private WebViewBright mWebViewBright;
+    private IWebViewInterface mWebViewBright;
+
+    KeyBoardListener keyBoardListener;
 
     private int currentEditMode;
 
@@ -59,12 +65,13 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
         initNote();
         initWebBridge();
         initToolBar();
-        initListener();
+        initEditorMenu();
         mViewModel.getNoteLiveData().observe(this, note -> {
             Log.i(TAG ,"getNoteLiveData observe change .... ");
             mWebViewBright.renderMote(false, note.htmlContent);
         });
         initWebView();
+        registerKeyBoardListener();
     }
 
     @Override
@@ -122,21 +129,6 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
         });
     }
 
-    private void initListener() {
-        ImageButton todoImgBtn = mDataBinding.moEditorMenu.findViewById(R.id.editor_todo_btn);
-        todoImgBtn.setOnClickListener(this);
-        ImageButton fontImgBtn = mDataBinding.moEditorMenu.findViewById(R.id.editor_font_btn);
-        fontImgBtn.setOnClickListener(this);
-        ImageButton ImageImgBtn = mDataBinding.moEditorMenu.findViewById(R.id.editor_image_btn);
-        ImageImgBtn.setOnClickListener(this);
-        ImageButton paragraphImgBtn = mDataBinding.moEditorMenu.findViewById(R.id.editor_paragraph_btn);
-        paragraphImgBtn.setOnClickListener(this);
-        ImageButton moreImgBtn = mDataBinding.moEditorMenu.findViewById(R.id.editor_more_btn);
-        moreImgBtn.setOnClickListener(this);
-        ImageButton doneImgBtn = mDataBinding.moEditorMenu.findViewById(R.id.editor_done_btn);
-        doneImgBtn.setOnClickListener(this);
-    }
-
     private void initToolBar() {
         mDataBinding.moToolbar.setNavigationIcon(R.drawable.ic_baseline_arrow_back_24);
         mDataBinding.moToolbar.setNavigationOnClickListener(v -> {
@@ -147,35 +139,66 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
         mDataBinding.moToolbar.inflateMenu(R.menu.toolbar_menu);
     }
 
-    @SuppressLint("NonConstantResourceId")
-    @Override
-    public void onClick(View v) {
-        switch (v.getId()) {
-            case R.id.editor_todo_btn:
-                mDataBinding.moWebView.requestFocus();
-                mDataBinding.moEditorPanel.openOrClose(Constants.NoteEditMenuIndex.DEFAULT);
-            case R.id.editor_font_btn:
-                mDataBinding.moWebView.requestFocus();
-                mWebViewBright.textBold();
-                mDataBinding.moEditorPanel.openOrClose(Constants.NoteEditMenuIndex.FONT);
-                break;
-            case R.id.editor_paragraph_btn:
-                mDataBinding.moWebView.requestFocus();
-                mDataBinding.moEditorPanel.openOrClose(Constants.NoteEditMenuIndex.PARAGRAPH);
-                break;
-            case R.id.editor_image_btn:
-                mDataBinding.moWebView.requestFocus();
-                mDataBinding.moEditorPanel.openOrClose(Constants.NoteEditMenuIndex.IMAGE);
-                break;
-            case R.id.editor_more_btn:
-                mDataBinding.moWebView.requestFocus();
-                mDataBinding.moEditorPanel.openOrClose(Constants.NoteEditMenuIndex.MORE);
-                break;
-            default:
-                changeEditMode(SHOW_DETAIL);
-                mDataBinding.moEditorPanel.openOrClose(Constants.NoteEditMenuIndex.DEFAULT);
-                break;
 
+    private void initEditorMenu() {
+        mDataBinding.moEditorMenu.init(this);
+    }
+
+
+    private void registerKeyBoardListener() {
+        Activity currentActivity = MoActivityManager.getInstance().getCurrentActivity();
+        keyBoardListener = new KeyBoardListener(currentActivity);
+        keyBoardListener.setOnKeyBoardChangeListener((isShow, keyBoardHeight) -> {
+            Log.i(TAG, "isShow: " + isShow + " keyBoardHeight:" + keyBoardHeight);
+            if (isShow) {
+                mDataBinding.moEditorPanel.openOrClose(Constants.NoteEditMenuIndex.DEFAULT);
+                mDataBinding.moEditorMenu.reset();
+            }
+        });
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        super.onDestroy();
+        if (keyBoardListener != null) {
+            keyBoardListener.destroy();//避免内存泄漏，需要及时释放
         }
+    }
+
+    @Override
+    public void clickCheckList() {
+        mDataBinding.moWebView.requestFocus();
+        mDataBinding.moEditorPanel.openOrClose(Constants.NoteEditMenuIndex.TODO);
+    }
+
+    @Override
+    public void clickFont() {
+        mDataBinding.moWebView.requestFocus();
+        mDataBinding.moEditorPanel.openOrClose(Constants.NoteEditMenuIndex.FONT);
+    }
+
+    @Override
+    public void clickParagraph() {
+        mDataBinding.moWebView.requestFocus();
+        mDataBinding.moEditorPanel.openOrClose(Constants.NoteEditMenuIndex.PARAGRAPH);
+    }
+
+    @Override
+    public void clickAddImage() {
+        mDataBinding.moWebView.requestFocus();
+        mDataBinding.moEditorPanel.openOrClose(Constants.NoteEditMenuIndex.IMAGE);
+    }
+
+    @Override
+    public void clickMore() {
+        mDataBinding.moWebView.requestFocus();
+        mDataBinding.moEditorPanel.openOrClose(Constants.NoteEditMenuIndex.MORE);
+    }
+
+    @Override
+    public void clickDone() {
+        changeEditMode(SHOW_DETAIL);
+        mDataBinding.moEditorPanel.openOrClose(Constants.NoteEditMenuIndex.DEFAULT);
     }
 }

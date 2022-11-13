@@ -4,4 +4,8 @@
     <dimen name="default_margin_dimen">24dp</dimen>
     <dimen name="dimen_16">16dp</dimen>
     <dimen name="dimen_12">12dp</dimen>
+    <dimen name="editor_panel_height">240dp</dimen>
+    <dimen name="ic_menu_btn_size">24dp</dimen>
+    <dimen name="ic_font_btn_size">24dp</dimen>
+    <dimen name="ic_toolbar_btn_size">24dp</dimen>
 </resources>

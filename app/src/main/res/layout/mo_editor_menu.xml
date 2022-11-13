@@ -5,45 +5,50 @@
 
     <ImageButton
         android:id="@+id/editor_todo_btn"
-        android:src="@drawable/ic_baseline_check_circle_outline_24"
+        android:src="@drawable/select_checklist"
         android:layout_width="0dp"
         android:layout_weight="1"
         android:layout_height="?attr/actionBarSize"
+        android:background="@color/color_transparent"
         android:contentDescription="@string/todo">
     </ImageButton>
 
     <ImageButton
         android:id="@+id/editor_font_btn"
-        android:src="@drawable/ic_text"
+        android:src="@drawable/select_text"
         android:layout_width="0dp"
         android:layout_weight="1"
+        android:background="@color/color_transparent"
         android:layout_height="?attr/actionBarSize"
         android:contentDescription="@string/font">
     </ImageButton>
 
     <ImageButton
         android:id="@+id/editor_paragraph_btn"
-        android:src="@drawable/ic_paragraph"
+        android:src="@drawable/select_paragraph"
         android:layout_width="0dp"
         android:layout_weight="1"
+        android:background="@color/color_transparent"
         android:layout_height="?attr/actionBarSize"
         android:contentDescription="@string/paragraph">
     </ImageButton>
 
     <ImageButton
         android:id="@+id/editor_image_btn"
-        android:src="@drawable/ic_image"
+        android:src="@drawable/select_image"
         android:layout_width="0dp"
         android:layout_weight="1"
+        android:background="@color/color_transparent"
         android:layout_height="?attr/actionBarSize"
         android:contentDescription="@string/image">
     </ImageButton>
 
     <ImageButton
         android:id="@+id/editor_more_btn"
-        android:src="@drawable/ic_add_plus"
+        android:src="@drawable/select_more"
         android:layout_width="0dp"
         android:layout_weight="1"
+        android:background="@color/color_transparent"
         android:layout_height="?attr/actionBarSize"
         android:contentDescription="@string/more">
     </ImageButton>
@@ -51,9 +56,10 @@
 
     <ImageButton
         android:id="@+id/editor_done_btn"
-        android:src="@drawable/baseline_done_black_24dp"
+        android:src="@drawable/ic_baseline_done"
         android:layout_width="0dp"
         android:layout_weight="1"
+        android:background="@color/color_transparent"
         android:layout_height="?attr/actionBarSize"
         android:contentDescription="@string/done">
     </ImageButton>
