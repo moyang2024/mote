@@ -3,9 +3,11 @@ package com.moyang.mote.db.repository;
 import static com.moyang.commons.constant.DbConstant.YES;
 
 import androidx.lifecycle.LiveData;
+import androidx.lifecycle.Observer;
 import androidx.lifecycle.Transformations;
 
 import com.moyang.mote.MoteApplication;
+import com.moyang.mote.commons.manager.MoActivityManager;
 import com.moyang.mote.db.modao.AppDataBase;
 import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.db.modao.dao.NoteDao;

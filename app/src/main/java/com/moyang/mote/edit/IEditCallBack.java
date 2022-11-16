@@ -18,4 +18,9 @@ public interface IEditCallBack {
      * @return true编辑状态;false查看状态
      */
     boolean isEditStatus();
+
+    /**
+     * js页面渲染完成
+     */
+    void onLoaded();
 }

@@ -20,6 +20,7 @@ import com.moyang.mote.commons.manager.MoActivityManager;
 import com.moyang.mote.databinding.FragmentBaseBinding;
 import com.moyang.mote.databinding.ViewLoadingBinding;
 import com.moyang.mote.databinding.ViewNoDataBinding;
+import com.moyang.mote.utils.MoUtils;
 
 /**
  * @Description:

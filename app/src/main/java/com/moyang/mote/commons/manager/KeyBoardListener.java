@@ -89,8 +89,8 @@ public class KeyBoardListener {
 
         /**
          * 键盘状态变化
-         * @param isShow
-         * @param keyBoardHeight
+         * @param isShow 键盘是否弹起
+         * @param keyBoardHeight 键盘高度
          */
         void onKeyBoardStateChange(boolean isShow, int keyBoardHeight);
     }

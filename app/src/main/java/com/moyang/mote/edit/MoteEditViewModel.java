@@ -75,6 +75,35 @@ public class MoteEditViewModel extends BaseViewModel {
         });
     }
 
+    public void saveNoteWithDone(String json) {
+        final NoteBean noteBean = JsUtils.buildNoteData(json);
+        if (TextUtils.isEmpty(noteBean.htmlContent)) {
+            return;
+        }
+        ThreadManager.getInstance().enqueue(new MoAsyncTask<NoteBean, Void>(noteBean) {
+            @Override
+            protected Void doInBackground(NoteBean noteBean) {
+                NoteBean note = noteLiveData.getValue();
+                if (note != null) {
+                    noteBean.id = note.id;
+                    noteBean.updateNote();
+                } else {
+                    noteBean.createNewNote();
+                }
+                noteBean.foldId = 0;
+                noteBean.foldName = "全部笔记";
+                noteBean.noteType = "";
+
+                mNoteRepository.insertOrReplaceNote(noteBean);
+                return null;
+            }
+
+            @Override
+            protected void onPostExecute(Void unused) {
+            }
+        });
+    }
+
     public String getNoteHtmlContent() {
         NoteBean value = noteLiveData.getValue();
         return Optional.ofNullable(value).isPresent() ? value.htmlContent : "";

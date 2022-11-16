@@ -165,6 +165,12 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
     @JavascriptInterface()
     public void onLoaded() {
         Log.i(TAG, "onLoaded");
+        ThreadManager.getInstance().runOnMain(new Runnable() {
+            @Override
+            public void run() {
+                mEditCallBack.onLoaded();
+            }
+        });
     }
 
     @Override

@@ -28,4 +28,5 @@
     <string name="green_desc">绿色</string>
     <string name="blue_desc">蓝色</string>
     <string name="align_left_desc">左对齐</string>
+    <string name="bg_color_desc">背景颜色</string>
 </resources>

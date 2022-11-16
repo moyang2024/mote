@@ -25,6 +25,7 @@ import com.moyang.mote.databinding.FragmentMoteEditBinding;
 import com.moyang.mote.edit.webview.IWebViewInterface;
 import com.moyang.mote.edit.webview.WebViewBright;
 import com.moyang.mote.utils.MoUtils;
+import com.moyang.mote.utils.MsonUtils;
 
 /**
  * @author moyang
@@ -67,7 +68,7 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
         initToolBar();
         initEditorMenu();
         mViewModel.getNoteLiveData().observe(this, note -> {
-            Log.i(TAG ,"getNoteLiveData observe change .... ");
+            Log.i(TAG ,"getNoteLiveData observe change .... " + MsonUtils.getJson(note));
             mWebViewBright.renderMote(false, note.htmlContent);
         });
         initWebView();
@@ -107,7 +108,13 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
         return currentEditMode == EDIT;
     }
 
+    @Override
+    public void onLoaded() {
+
+    }
+
     private void initWebView() {
+        Log.i("moyang99", "initWebView " + mDataBinding.moWebView);
         mDataBinding.moWebView.setOnFocusChangeListener(new View.OnFocusChangeListener() {
             @Override
             public void onFocusChange(View v, boolean hasFocus) {
@@ -124,6 +131,7 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
 
     private void initWebBridge() {
         mWebViewBright = new WebViewBright(mDataBinding.moWebView, this);
+        mDataBinding.moEditorPanel.setWebViewBridge(mWebViewBright);
         mDataBinding.moWebView.setPageListener(() -> {
             mWebViewBright.renderMote(false, mViewModel.getNoteHtmlContent());
         });
@@ -159,11 +167,12 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
 
     @Override
     public void onDestroy() {
-        super.onDestroy();
-        super.onDestroy();
         if (keyBoardListener != null) {
-            keyBoardListener.destroy();//避免内存泄漏，需要及时释放
+            //避免内存泄漏，需要及时释放
+            keyBoardListener.destroy();
+            keyBoardListener = null;
         }
+        super.onDestroy();
     }
 
     @Override
@@ -200,5 +209,8 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
     public void clickDone() {
         changeEditMode(SHOW_DETAIL);
         mDataBinding.moEditorPanel.openOrClose(Constants.NoteEditMenuIndex.DEFAULT);
+        mWebViewBright.getData(json -> {
+            mViewModel.saveNoteWithDone(json);
+        });
     }
 }
