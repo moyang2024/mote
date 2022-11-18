@@ -7,11 +7,13 @@ package com.moyang.mote.edit;
  */
 public interface IEditCallBack {
 
+    void addNoteObserve();
+
     /**
      * 更改编辑状态
      * @param editMode 编辑状态
      */
-    void changeEditMode(int editMode);
+    void onEditorModeChange(int editMode);
 
     /**
      * 当前编辑状态是否是编辑状态

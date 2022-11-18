@@ -1,8 +1,14 @@
 package com.moyang.mote.edit;
 
+import static com.moyang.commons.constant.Constants.DefaultValue.DEFAULT_NOTE_ID;
+
 import android.text.TextUtils;
 import android.util.Log;
 
+import androidx.annotation.NonNull;
+import androidx.lifecycle.Lifecycle;
+import androidx.lifecycle.LifecycleOwner;
+import androidx.lifecycle.LifecycleRegistry;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
@@ -11,8 +17,10 @@ import com.moyang.commons.async.ThreadManager;
 import com.moyang.mote.base.BaseViewModel;
 import com.moyang.mote.commons.manager.MoActivityManager;
 import com.moyang.mote.db.modao.bean.NoteBean;
+import com.moyang.mote.db.modao.entity.EntityNote;
 import com.moyang.mote.db.repository.NoteRepository;
 import com.moyang.mote.utils.JsUtils;
+import com.moyang.mote.utils.MsonUtils;
 
 import java.util.Optional;
 
@@ -22,9 +30,14 @@ import java.util.Optional;
 public class MoteEditViewModel extends BaseViewModel {
 
     private static final String TAG = "MoteEditViewModel";
+
     private MutableLiveData<NoteBean> noteLiveData;
 
     private final NoteRepository mNoteRepository;
+
+    private IEditCallBack mEditCallBack;
+
+    private long mNoteId = DEFAULT_NOTE_ID;
 
     public MoteEditViewModel() {
         noteLiveData = new MutableLiveData<>();
@@ -39,9 +52,12 @@ public class MoteEditViewModel extends BaseViewModel {
         return noteLiveData;
     }
 
+
+
     public void loadNoteById(long noteId) {
-        Log.i(TAG, "loadNoteById");
-        noteLiveData = (MutableLiveData<NoteBean>) mNoteRepository.getNoteById(noteId);
+        Log.i(TAG, "loadNoteById noteId === " + noteId);
+        this.mNoteId = noteId;
+        noteLiveData = (MutableLiveData<NoteBean>) mNoteRepository.getNoteLiveDataById(mNoteId);
     }
 
     public void saveNoteWithExit(String json) {
@@ -50,26 +66,29 @@ public class MoteEditViewModel extends BaseViewModel {
             MoActivityManager.getInstance().getCurrentActivity().finish();
             return;
         }
-        ThreadManager.getInstance().enqueue(new MoAsyncTask<NoteBean, Void>(noteBean) {
+        ThreadManager.getInstance().enqueue(new MoAsyncTask<NoteBean, Long>(noteBean) {
             @Override
-            protected Void doInBackground(NoteBean noteBean) {
-                NoteBean note = noteLiveData.getValue();
-                if (note != null) {
-                    noteBean.id = note.id;
-                    noteBean.updateNote();
+            protected Long doInBackground(NoteBean noteBean) {
+                NoteBean note = new NoteBean();
+                if (mNoteId != DEFAULT_NOTE_ID) {
+                    // 更新笔记
+                    note = mNoteRepository.getNoteById(mNoteId);
+                    note.updateNote();
                 } else {
-                    noteBean.createNewNote();
+                    // 新建笔记
+                    note.createNewNote();
                 }
-                noteBean.foldId = 0;
-                noteBean.foldName = "全部笔记";
-                noteBean.noteType = "";
-
-                mNoteRepository.insertOrReplaceNote(noteBean);
-                return null;
+                note.foldId = 0;
+                note.foldName = "全部笔记";
+                note.noteType = "";
+                note.htmlContent = noteBean.htmlContent;
+                note.title = noteBean.title;
+                return mNoteRepository.insertOrReplaceNote(note);
             }
 
             @Override
-            protected void onPostExecute(Void unused) {
+            protected void onPostExecute(Long noteId) {
+                Log.i(TAG, "saveNoteWithExit finished noteId === "  + noteId);
                 MoActivityManager.getInstance().getCurrentActivity().finish();
             }
         });
@@ -80,32 +99,46 @@ public class MoteEditViewModel extends BaseViewModel {
         if (TextUtils.isEmpty(noteBean.htmlContent)) {
             return;
         }
-        ThreadManager.getInstance().enqueue(new MoAsyncTask<NoteBean, Void>(noteBean) {
+        ThreadManager.getInstance().enqueue(new MoAsyncTask<NoteBean, Long>(noteBean) {
             @Override
-            protected Void doInBackground(NoteBean noteBean) {
-                NoteBean note = noteLiveData.getValue();
-                if (note != null) {
-                    noteBean.id = note.id;
-                    noteBean.updateNote();
+            protected Long doInBackground(NoteBean noteBean) {
+                NoteBean note = new NoteBean();
+                if (mNoteId != DEFAULT_NOTE_ID) {
+                    // 更新笔记
+                    note = mNoteRepository.getNoteById(mNoteId);
+                    note.updateNote();
                 } else {
-                    noteBean.createNewNote();
+                    // 新建笔记
+                    note.createNewNote();
                 }
-                noteBean.foldId = 0;
-                noteBean.foldName = "全部笔记";
-                noteBean.noteType = "";
-
-                mNoteRepository.insertOrReplaceNote(noteBean);
-                return null;
+                note.foldId = 0;
+                note.foldName = "全部笔记";
+                note.noteType = "";
+                note.htmlContent = noteBean.htmlContent;
+                note.title = noteBean.title;
+                return mNoteRepository.insertOrReplaceNote(note);
             }
 
             @Override
-            protected void onPostExecute(Void unused) {
+            protected void onPostExecute(Long noteId) {
+                Log.i(TAG, "saveNoteWithDone finished noteId === "  + noteId);
+                if (mNoteId != noteId) {
+                    loadNoteById(noteId);
+                    // 新建笔记保存后第一次会刷新livedata监听
+                    if (mEditCallBack != null) {
+                        mEditCallBack.addNoteObserve();
+                    }
+                }
             }
         });
     }
 
     public String getNoteHtmlContent() {
-        NoteBean value = noteLiveData.getValue();
+        EntityNote value = noteLiveData.getValue();
         return Optional.ofNullable(value).isPresent() ? value.htmlContent : "";
+    }
+
+    public void setEditCallBack(IEditCallBack editCallBack) {
+        this.mEditCallBack = editCallBack;
     }
 }

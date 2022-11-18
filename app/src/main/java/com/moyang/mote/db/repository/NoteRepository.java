@@ -2,6 +2,8 @@ package com.moyang.mote.db.repository;
 
 import static com.moyang.commons.constant.DbConstant.YES;
 
+import android.util.Log;
+
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.Transformations;
@@ -36,7 +38,7 @@ public class NoteRepository {
         return Transformations.map(entityNoteList, this::entityNoteList2Bean);
     }
 
-    public LiveData<NoteBean> getNoteById(long noteId) {
+    public LiveData<NoteBean> getNoteLiveDataById(long noteId) {
         LiveData<EntityNote> entityNote = AppDataBase.getInstance(MoteApplication.getContext())
                 .noteDao().loadNoteById(noteId);
         return Transformations.map(entityNote, note -> {
@@ -44,6 +46,14 @@ public class NoteRepository {
             noteBean.syncNote(note);
             return noteBean;
         });
+    }
+
+    public NoteBean getNoteById(long noteId) {
+        EntityNote entityNote = AppDataBase.getInstance(MoteApplication.getContext())
+                .noteDao().getNoteById(noteId);
+        NoteBean noteBean = new NoteBean();
+        noteBean.syncNote(entityNote);
+        return noteBean;
     }
 
     public long insertOrReplaceNote(NoteBean noteBean) {

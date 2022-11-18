@@ -24,6 +24,7 @@ public class MoWebView extends WebView {
     private static final String TAG = "MoWebView";
 
     private PageFinishListener mListener;
+    private static final int PROGRESS_FINISHED = 100;
 
     public MoWebView(@NonNull Context context) {
         super(context);
@@ -109,7 +110,7 @@ public class MoWebView extends WebView {
 
     public void setPageListener(PageFinishListener pageListener) {
         mListener = pageListener;
-        if (getProgress() == 100 && mListener != null) {
+        if (getProgress() == PROGRESS_FINISHED && mListener != null) {
             mListener.pageFinish();
             mListener = null;
         }

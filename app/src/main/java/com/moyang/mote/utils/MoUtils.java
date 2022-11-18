@@ -39,14 +39,14 @@ public class MoUtils {
      * 隐藏键盘&&清理焦点
      */
     public static void hideSoftInputAndClearFocus() {
-        Log.i(TAG, "hideSoftInput");
+        Log.i(TAG, "hideSoftInputAndClearFocus");
         Activity activity = MoActivityManager.getInstance().getCurrentActivity();
         if (activity != null) {
             InputMethodManager imm =
                     (InputMethodManager)activity.getSystemService(Context.INPUT_METHOD_SERVICE);
             View focusView = activity.getCurrentFocus();
             if (focusView == null) {
-                Log.e(TAG, "hideSoftInput focusView is null.");
+                Log.e(TAG, "hideSoftInputAndClearFocus focusView is null.");
                 return;
             }
             focusView.clearFocus();
@@ -64,7 +64,6 @@ public class MoUtils {
             InputMethodManager imm =
                     (InputMethodManager) activity.getSystemService(Context.INPUT_METHOD_SERVICE);
             View focusView = activity.getCurrentFocus();
-            Log.i(TAG, "showSoftInput focusView is " + focusView);
             if (focusView == null) {
                 Log.e(TAG, "showSoftInput focusView is null.");
                 return;

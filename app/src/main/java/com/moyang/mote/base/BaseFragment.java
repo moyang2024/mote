@@ -46,9 +46,11 @@ public abstract class BaseFragment<DB extends ViewDataBinding, VM extends BaseVi
         Log.i(TAG,"onCreate start ... this is " + this);
         super.onCreate(savedInstanceState);
         Activity currentActivity = MoActivityManager.getInstance().getCurrentActivity();
-        Intent activityIntent = currentActivity.getIntent();
-        if (activityIntent != null) {
-            handleIntent(activityIntent);
+        if (currentActivity != null) {
+            Intent activityIntent = currentActivity.getIntent();
+            if (activityIntent != null) {
+                handleIntent(activityIntent);
+            }
         }
         Bundle args = getArguments();
         if (args != null) {
@@ -77,6 +79,18 @@ public abstract class BaseFragment<DB extends ViewDataBinding, VM extends BaseVi
         init();
         Log.i(TAG,"onCreateView end ... this is " + this);
         return mFragmentBaseBinding.getRoot();
+    }
+
+    @Override
+    public void onStart() {
+        Log.i(TAG,"onStart start ... this is " + this);
+        super.onStart();
+    }
+
+    @Override
+    public void onResume() {
+        Log.i(TAG,"onResume start ... this is " + this);
+        super.onResume();
     }
 
     @Override

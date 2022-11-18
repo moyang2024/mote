@@ -23,6 +23,7 @@ public interface NoteDao {
     /**
      * 插入笔记信息
      * @param note 笔记信息
+     * @return noteId 笔记ID
      */
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     long insertNote(EntityNote note);
@@ -57,6 +58,15 @@ public interface NoteDao {
      */
     @Query("SELECT * FROM note where id = :noteId")
     LiveData<EntityNote> loadNoteById(long noteId);
+
+
+    /**
+     * 根据ID查询一条笔记信息
+     * @param noteId 笔记ID
+     * @return 笔记信息
+     */
+    @Query("SELECT * FROM note where id = :noteId")
+    EntityNote getNoteById(long noteId);
 
     /**
      * 根据ID删除笔记信息

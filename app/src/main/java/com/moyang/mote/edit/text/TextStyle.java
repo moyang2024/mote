@@ -1,4 +1,4 @@
-package com.moyang.mote.text;
+package com.moyang.mote.edit.text;
 
 /**
  * @Description: 文本样式

@@ -6,16 +6,15 @@ import static com.moyang.commons.constant.Constants.IntentKey.NOTE_ID;
 import static com.moyang.commons.constant.Constants.NoteEditStatus.EDIT;
 import static com.moyang.commons.constant.Constants.NoteEditStatus.SHOW_DETAIL;
 
-import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
 import android.util.Log;
 import android.view.View;
-import android.widget.ImageButton;
 
 import androidx.annotation.MainThread;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.moyang.commons.async.ThreadManager;
 import com.moyang.commons.constant.Constants;
 import com.moyang.mote.R;
 import com.moyang.mote.base.BaseFragment;
@@ -38,9 +37,9 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
 
     KeyBoardListener keyBoardListener;
 
-    private int currentEditMode;
+    private int mCurrentEditMode;
 
-    private long noteId;
+    private long mNoteId;
 
     public static MoteEditFragment newInstance() {
         return new MoteEditFragment();
@@ -63,49 +62,53 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
 
     @Override
     protected void init() {
-        initNote();
-        initWebBridge();
         initToolBar();
-        initEditorMenu();
-        mViewModel.getNoteLiveData().observe(this, note -> {
-            Log.i(TAG ,"getNoteLiveData observe change .... " + MsonUtils.getJson(note));
-            mWebViewBright.renderMote(false, note.htmlContent);
-        });
         initWebView();
+        initEditorMenu();
+        initWebBridge();
+        mViewModel.setEditCallBack(this);
         registerKeyBoardListener();
     }
 
     @Override
     public void handleIntent(Intent activityIntent) {
-        noteId = activityIntent.getLongExtra(NOTE_ID, DEFAULT_NOTE_ID);
-        currentEditMode = activityIntent.getIntExtra(EDIT_STATUS, SHOW_DETAIL);
+        mNoteId = activityIntent.getLongExtra(NOTE_ID, DEFAULT_NOTE_ID);
+        mCurrentEditMode = activityIntent.getIntExtra(EDIT_STATUS, SHOW_DETAIL);
     }
 
     @Override
     public void onResume() {
         super.onResume();
-        changeEditMode(currentEditMode);
+        changeEditMode(mCurrentEditMode);
+        initEditor(mNoteId);
+    }
+
+    private void changeEditMode(int editMode) {
+        Log.i(TAG, "changeEditMode " + editMode);
+        mCurrentEditMode = editMode;
+        if (isEditStatus()) {
+            mDataBinding.moWebView.requestFocus();
+            mDataBinding.moEditorMenu.setVisibility(View.VISIBLE);
+            mWebViewBright.setEditStatus(true);
+        } else {
+            MoUtils.hideSoftInputAndClearFocus();
+            mDataBinding.moEditorMenu.setVisibility(View.GONE);
+            mWebViewBright.setEditStatus(false);
+        }
     }
 
     @Override
     @MainThread
-    public void changeEditMode(int editMode) {
-        Log.i(TAG, "changeEditMode " + editMode);
-        currentEditMode = editMode;
-        if (isEditStatus()) {
-            mWebViewBright.setEditStatus(true);
-            mDataBinding.moWebView.requestFocus();
-            mDataBinding.moEditorMenu.setVisibility(View.VISIBLE);
-        } else {
-            mWebViewBright.setEditStatus(false);
-            MoUtils.hideSoftInputAndClearFocus();
-            mDataBinding.moEditorMenu.setVisibility(View.GONE);
+    public void onEditorModeChange(int editMode) {
+        Log.i(TAG, "onEditorModeChange " + editMode);
+        if (mCurrentEditMode != editMode) {
+            changeEditMode(editMode);
         }
     }
 
     @Override
     public boolean isEditStatus() {
-        return currentEditMode == EDIT;
+        return mCurrentEditMode == EDIT;
     }
 
     @Override
@@ -114,32 +117,50 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
     }
 
     private void initWebView() {
-        Log.i("moyang99", "initWebView " + mDataBinding.moWebView);
-        mDataBinding.moWebView.setOnFocusChangeListener(new View.OnFocusChangeListener() {
-            @Override
-            public void onFocusChange(View v, boolean hasFocus) {
-                Log.i("moyang99", "onFocusChange " + hasFocus);
-            }
+    }
+
+    private void initEditor(long noteId) {
+        if (noteId != DEFAULT_NOTE_ID) {
+            // 打开一篇笔记
+            openNote(noteId);
+        } else {
+            // 新建一篇笔记
+            createNote();
+        }
+    }
+
+    private void openNote(long noteId) {
+        mViewModel.loadNoteById(noteId);
+        addNoteObserve();
+    }
+
+    private void createNote() {
+        mDataBinding.moWebView.setPageListener(() -> {
+            mWebViewBright.renderMote(false, "");
         });
     }
 
-    private void initNote() {
-        if (noteId != DEFAULT_NOTE_ID) {
-            mViewModel.loadNoteById(noteId);
-        }
+    @Override
+    public void addNoteObserve() {
+        mViewModel.getNoteLiveData().observe(this, note -> {
+            // 笔记内容变化更新UI
+            Log.i(TAG ,"getNoteLiveData observe change note === " + MsonUtils.getJson(note));
+            mDataBinding.moWebView.setPageListener(() -> {
+                mWebViewBright.renderMote(false, note.htmlContent);
+            });
+        });
     }
 
     private void initWebBridge() {
         mWebViewBright = new WebViewBright(mDataBinding.moWebView, this);
         mDataBinding.moEditorPanel.setWebViewBridge(mWebViewBright);
-        mDataBinding.moWebView.setPageListener(() -> {
-            mWebViewBright.renderMote(false, mViewModel.getNoteHtmlContent());
-        });
     }
 
     private void initToolBar() {
         mDataBinding.moToolbar.setNavigationIcon(R.drawable.ic_baseline_arrow_back_24);
         mDataBinding.moToolbar.setNavigationOnClickListener(v -> {
+            // 退出笔记界面要关闭键盘
+            changeEditMode(SHOW_DETAIL);
             mWebViewBright.getData(json -> {
                 mViewModel.saveNoteWithExit(json);
             });

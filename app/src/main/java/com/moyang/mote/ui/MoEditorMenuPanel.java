@@ -5,24 +5,19 @@ import android.content.Context;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.LayoutInflater;
-import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageButton;
-import android.widget.ImageView;
 
-import androidx.annotation.LayoutRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.databinding.DataBindingUtil;
-import androidx.databinding.ViewDataBinding;
 
 import com.moyang.commons.constant.Constants;
 import com.moyang.mote.R;
 import com.moyang.mote.commons.manager.MoActivityManager;
 import com.moyang.mote.databinding.EditorPanelFontBinding;
 import com.moyang.mote.edit.webview.IWebViewInterface;
-import com.moyang.mote.text.OnEditorTextClick;
-import com.moyang.mote.text.TextEditorViewModel;
+import com.moyang.mote.edit.text.OnEditorTextClick;
+import com.moyang.mote.edit.text.TextEditorViewModel;
 import com.moyang.mote.utils.MoUtils;
 
 /**

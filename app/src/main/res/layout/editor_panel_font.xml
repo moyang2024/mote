@@ -4,11 +4,11 @@
     <data>
         <variable
             name="ViewModel"
-            type="com.moyang.mote.text.TextEditorViewModel" />
+            type="com.moyang.mote.edit.text.TextEditorViewModel" />
 
         <variable
             name="click"
-            type="com.moyang.mote.text.OnEditorTextClick" />
+            type="com.moyang.mote.edit.text.OnEditorTextClick" />
     </data>
 
     <LinearLayout

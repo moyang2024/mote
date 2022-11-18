@@ -32,6 +32,8 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
 
     private final IEditCallBack mEditCallBack;
 
+    private boolean editorCreated;
+
     @SuppressLint("JavascriptInterface")
     public WebViewBright(MoWebView webView, IEditCallBack editCallBack) {
         this.mWebView = webView;
@@ -45,7 +47,7 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
         JsSetting jsSetting = new JsSetting();
         jsSetting.setReadonly(readonly);
         String method = "renderOneNote('" + MsonUtils.getJson(jsSetting) + "', '" + enUnicode(html) + "')";
-        exeMoteScript(method, null);
+        exeMoteScriptNoCheck(method, null);
     }
 
     private String enUnicode(String content) {
@@ -149,6 +151,13 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
     }
 
     private void exeMoteScript(String method, ValueCallback<String> valueCallback) {
+        if (mWebView == null || !editorCreated) {
+            return;
+        }
+        mWebView.evaluateJavascript(PRE_JAVASCRIPT + MOTE_BRIDGE + method, valueCallback);
+    }
+
+    private void exeMoteScriptNoCheck(String method, ValueCallback<String> valueCallback) {
         if (mWebView == null) {
             return;
         }
@@ -168,6 +177,7 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
         ThreadManager.getInstance().runOnMain(new Runnable() {
             @Override
             public void run() {
+                editorCreated  = true;
                 mEditCallBack.onLoaded();
             }
         });
@@ -181,7 +191,7 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
             @Override
             public void run() {
                 int status = isEdit ? EDIT : SHOW_DETAIL;
-                mEditCallBack.changeEditMode(status);
+                mEditCallBack.onEditorModeChange(status);
             }
         });
     }
