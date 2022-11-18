@@ -7,6 +7,9 @@ package com.moyang.mote.edit;
  */
 public interface IEditCallBack {
 
+    /**
+     * 添加笔记数据变化监听
+     */
     void addNoteObserve();
 
     /**
