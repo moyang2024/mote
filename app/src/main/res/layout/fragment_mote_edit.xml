@@ -30,13 +30,17 @@
         <com.moyang.mote.ui.MoEditorMenu
             android:id="@+id/mo_editor_menu"
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"/>
+            android:layout_height="?attr/actionBarSize"
+            android:clickable="true"
+            android:focusable="false"/>
 
         <com.moyang.mote.ui.MoEditorMenuPanel
             android:id="@+id/mo_editor_panel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:visibility="gone">
+            android:visibility="gone"
+            android:clickable="true"
+            android:focusable="false">
         </com.moyang.mote.ui.MoEditorMenuPanel>
     </LinearLayout>
 </layout>

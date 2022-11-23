@@ -9,12 +9,12 @@ import static com.moyang.commons.constant.Constants.NoteEditStatus.SHOW_DETAIL;
 import android.app.Activity;
 import android.content.Intent;
 import android.util.Log;
+import android.view.DragEvent;
 import android.view.View;
 
 import androidx.annotation.MainThread;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.moyang.commons.async.ThreadManager;
 import com.moyang.commons.constant.Constants;
 import com.moyang.mote.R;
 import com.moyang.mote.base.BaseFragment;
@@ -62,6 +62,7 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
 
     @Override
     protected void init() {
+        initEditor(mNoteId);
         initToolBar();
         initWebView();
         initEditorMenu();
@@ -80,7 +81,6 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
     public void onResume() {
         super.onResume();
         changeEditMode(mCurrentEditMode);
-        initEditor(mNoteId);
     }
 
     private void changeEditMode(int editMode) {
@@ -116,7 +116,18 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
 
     }
 
+    @Override
+    public void onTextStyleChange(String textStyle) {
+
+    }
+
     private void initWebView() {
+        mDataBinding.moWebView.setOnDragListener(new View.OnDragListener() {
+            @Override
+            public boolean onDrag(View v, DragEvent event) {
+                return false;
+            }
+        });
     }
 
     private void initEditor(long noteId) {
@@ -142,7 +153,7 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
 
     @Override
     public void addNoteObserve() {
-        mViewModel.getNoteLiveData().observe(this, note -> {
+        mViewModel.getNoteLiveData().observe(getViewLifecycleOwner(), note -> {
             // 笔记内容变化更新UI
             Log.i(TAG ,"getNoteLiveData observe change note === " + MsonUtils.getJson(note));
             mDataBinding.moWebView.setPageListener(() -> {
@@ -153,7 +164,7 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
 
     private void initWebBridge() {
         mWebViewBright = new WebViewBright(mDataBinding.moWebView, this);
-        mDataBinding.moEditorPanel.setWebViewBridge(mWebViewBright);
+        mDataBinding.moEditorPanel.init(mWebViewBright, getViewLifecycleOwner());
     }
 
     private void initToolBar() {
@@ -199,6 +210,7 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
     @Override
     public void clickCheckList() {
         mDataBinding.moWebView.requestFocus();
+        mWebViewBright.todoList(false);
         mDataBinding.moEditorPanel.openOrClose(Constants.NoteEditMenuIndex.TODO);
     }
 

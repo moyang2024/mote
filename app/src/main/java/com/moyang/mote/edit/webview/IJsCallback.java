@@ -23,4 +23,10 @@ public interface IJsCallback {
      * @param isEdit 是否编辑状态
      */
     void onSwitchStatus(boolean isEdit);
+
+    /**
+     * 选区文本样式更改
+     * @param textStyle 文本样式
+     */
+    void onTextStyleChange(String textStyle);
 }

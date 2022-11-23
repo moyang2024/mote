@@ -62,6 +62,7 @@ public abstract class BaseFragment<DB extends ViewDataBinding, VM extends BaseVi
         if (mViewModel != null) {
             getLifecycle().addObserver(mViewModel);
         }
+        onLoadData();
         Log.i(TAG,"onCreate end ... this is " + this);
     }
 
@@ -79,6 +80,12 @@ public abstract class BaseFragment<DB extends ViewDataBinding, VM extends BaseVi
         init();
         Log.i(TAG,"onCreateView end ... this is " + this);
         return mFragmentBaseBinding.getRoot();
+    }
+
+    @Override
+    public void onActivityCreated(@Nullable Bundle savedInstanceState) {
+        Log.i(TAG,"onActivityCreated end ... this is " + this);
+        super.onActivityCreated(savedInstanceState);
     }
 
     @Override
@@ -158,6 +165,12 @@ public abstract class BaseFragment<DB extends ViewDataBinding, VM extends BaseVi
      */
     protected void handleArguments(Bundle args) {
 
+    }
+
+    /**
+     * 处理页面数据
+     */
+    protected void onLoadData() {
     }
 
 

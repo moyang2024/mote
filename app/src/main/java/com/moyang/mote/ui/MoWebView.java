@@ -14,6 +14,7 @@ import android.webkit.WebViewClient;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.lifecycle.LifecycleObserver;
 
 /**
  * @Description: 自定义WebView
@@ -94,6 +95,7 @@ public class MoWebView extends WebView {
         WebSettings webSettings = getSettings();
         webSettings.setAllowFileAccess(true);
         webSettings.setJavaScriptEnabled(true);
+        setWebContentsDebuggingEnabled(true);
         loadUrl("file:///android_asset/static/index.html");
     }
 
@@ -117,6 +119,9 @@ public class MoWebView extends WebView {
     }
     
     public interface PageFinishListener {
+        /**
+         * 页面加载完
+         */
         void pageFinish();
     }
 }

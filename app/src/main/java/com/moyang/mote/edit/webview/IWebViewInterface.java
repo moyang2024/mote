@@ -30,6 +30,12 @@ public interface IWebViewInterface {
     void setEditStatus(boolean isEdit);
 
     /**
+     * 添加清单/勾选清单
+     * @param isCheck 是否勾选
+     */
+    void todoList(boolean isCheck);
+
+    /**
      * 段落文字加粗
      */
     void textBold();

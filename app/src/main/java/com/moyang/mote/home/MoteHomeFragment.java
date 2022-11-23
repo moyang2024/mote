@@ -73,7 +73,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
         mDataBinding.recyclerNoteList.setAdapter(commonAdapter);
         mDataBinding.recyclerNoteList.setLayoutManager(new LinearLayoutManager(getContext()));
         // 监听数据库变化,更新笔记列表
-        mViewModel.getNoteList().observe(this, list -> {
+        mViewModel.getNoteList().observe(getViewLifecycleOwner(), list -> {
             Log.i(TAG, "getNoteList observe onChanged");
             commonAdapter.onItemDataChanged(list);
         });

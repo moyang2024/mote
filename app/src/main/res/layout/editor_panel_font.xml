@@ -26,17 +26,17 @@
                 android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_weight="1"
-                android:onClick="@{() -> click.clickTextBold()}"
                 android:contentDescription="@string/bold_desc"
-                android:src="@drawable/ic_bold" />
+                android:onClick="@{() -> click.clickTextBold()}"
+                android:src="@drawable/select_bold" />
 
             <ImageView
                 android:id="@+id/text_italic"
                 android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_weight="1"
-                android:onClick="@{() -> click.clickTextItalic()}"
                 android:contentDescription="@string/italic_desc"
+                android:onClick="@{() -> click.clickTextItalic()}"
                 android:src="@drawable/ic_italic" />
 
             <ImageView
@@ -44,8 +44,8 @@
                 android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_weight="1"
-                android:onClick="@{() -> click.clickTextUnderline()}"
                 android:contentDescription="@string/underline_desc"
+                android:onClick="@{() -> click.clickTextUnderline()}"
                 android:src="@drawable/ic_underline" />
 
             <ImageView
@@ -53,8 +53,8 @@
                 android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_weight="1"
-                android:onClick="@{() -> click.clickTextStrikethrough()}"
                 android:contentDescription="@string/strikethrough_desc"
+                android:onClick="@{() -> click.clickTextStrikethrough()}"
                 android:src="@drawable/ic_strikethrough" />
 
             <ImageView

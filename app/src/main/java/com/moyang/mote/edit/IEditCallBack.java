@@ -28,4 +28,10 @@ public interface IEditCallBack {
      * js页面渲染完成
      */
     void onLoaded();
+
+    /**
+     * 选区文本样式更改
+     * @param textStyle 文本样式
+     */
+    void onTextStyleChange(String textStyle);
 }

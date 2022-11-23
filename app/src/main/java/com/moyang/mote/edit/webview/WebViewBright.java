@@ -34,6 +34,8 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
 
     private boolean editorCreated;
 
+    private String currentHtml;
+
     @SuppressLint("JavascriptInterface")
     public WebViewBright(MoWebView webView, IEditCallBack editCallBack) {
         this.mWebView = webView;
@@ -44,10 +46,15 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
     @Override
     public void renderMote(boolean readonly, String content) {
         String html = TextUtils.isEmpty(content) ? "" : content;
+        if (TextUtils.equals(currentHtml, html)) {
+            Log.i(TAG, "renderMote lastRenderHtml == html");
+            return;
+        }
         JsSetting jsSetting = new JsSetting();
         jsSetting.setReadonly(readonly);
-        String method = "renderOneNote('" + MsonUtils.getJson(jsSetting) + "', '" + enUnicode(html) + "')";
+        String method = "renderOneNote(" + MsonUtils.getJson(jsSetting) + ", '" + enUnicode(html) + "')";
         exeMoteScriptNoCheck(method, null);
+        currentHtml = html;
     }
 
     private String enUnicode(String content) {
@@ -63,6 +70,12 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
     @Override
     public void setEditStatus(boolean isEdit) {
         String method = "setEditStatus(" + isEdit + ")";
+        exeMoteScript(method, null);
+    }
+
+    @Override
+    public void todoList(boolean isCheck) {
+        String method = isCheck ? "checkTodoList": "todoList()";
         exeMoteScript(method, null);
     }
 
@@ -168,6 +181,7 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
     @JavascriptInterface()
     public void onContentChange(String text) {
         Log.i(TAG, "onContentChange text == " + text);
+        currentHtml = text;
     }
 
     @Override
@@ -194,5 +208,11 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
                 mEditCallBack.onEditorModeChange(status);
             }
         });
+    }
+
+    @Override
+    @JavascriptInterface()
+    public void onTextStyleChange(String textStyle) {
+        Log.i(TAG, "onTextStyleChange textStyle == " + textStyle);
     }
 }
