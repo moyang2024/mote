@@ -19,6 +19,7 @@ import com.moyang.mote.commons.manager.MoActivityManager;
 import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.db.modao.entity.EntityNote;
 import com.moyang.mote.db.repository.NoteRepository;
+import com.moyang.mote.edit.text.TextEditorViewModel;
 import com.moyang.mote.utils.JsUtils;
 import com.moyang.mote.utils.MsonUtils;
 
@@ -39,9 +40,12 @@ public class MoteEditViewModel extends BaseViewModel {
 
     private long mNoteId = DEFAULT_NOTE_ID;
 
+    private TextEditorViewModel mTextEditorViewModel;
+
     public MoteEditViewModel() {
         noteLiveData = new MutableLiveData<>();
         mNoteRepository = new NoteRepository();
+        mTextEditorViewModel = new TextEditorViewModel();
     }
 
     /**
@@ -140,5 +144,9 @@ public class MoteEditViewModel extends BaseViewModel {
 
     public void setEditCallBack(IEditCallBack editCallBack) {
         this.mEditCallBack = editCallBack;
+    }
+
+    public TextEditorViewModel getTextEditorViewModel() {
+        return mTextEditorViewModel;
     }
 }

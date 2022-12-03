@@ -35,7 +35,7 @@ public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick 
     private static final String TAG = "MoEditorMenuPanel";
     private final Context mContext;
     private final LayoutInflater layoutInflater;
-    private final TextEditorViewModel mTextEditorViewModel;
+    private TextEditorViewModel mTextEditorViewModel;
 
     private int mCurrentOpenIndex;
 
@@ -48,11 +48,11 @@ public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick 
         mContext = context;
         Activity currentActivity = MoActivityManager.getInstance().getCurrentActivity();
         layoutInflater = currentActivity.getLayoutInflater();
-        mTextEditorViewModel = new TextEditorViewModel();
     }
 
-    public void init(IWebViewInterface webViewInterface, LifecycleOwner viewLifecycleOwner) {
+    public void init(IWebViewInterface webViewInterface, TextEditorViewModel textEditorViewModel, LifecycleOwner viewLifecycleOwner) {
         webViewBridge = webViewInterface;
+        mTextEditorViewModel = textEditorViewModel;
         mTextEditorViewModel.getTextStyleLiveData().observe(viewLifecycleOwner, new Observer<TextStyle>() {
             @Override
             public void onChanged(TextStyle textStyle) {
@@ -72,8 +72,14 @@ public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick 
     }
 
     private void updateFontByTextStyle(TextStyle textStyle) {
+        if (textStyle == null) {
+            return;
+        }
         Log.i("moyang99", "updateFontByTextStyle");
         mFontDataBinding.textBold.setSelected(textStyle.isBold());
+        mFontDataBinding.textItalic.setSelected(textStyle.isItalic());
+        mFontDataBinding.textUnderline.setSelected(textStyle.isUnderline());
+        mFontDataBinding.textStrikethrough.setSelected(textStyle.isStrikethrough());
     }
 
     private void updateParagraphByTextStyle(TextStyle textStyle) {
@@ -92,6 +98,7 @@ public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick 
                 mFontDataBinding = DataBindingUtil.inflate(layoutInflater, R.layout.editor_panel_font,this, true);
                 mFontDataBinding.setViewModel(mTextEditorViewModel);
                 mFontDataBinding.setClick(this);
+                updateFontByTextStyle(mTextEditorViewModel.getTextStyleLiveData().getValue());
                 break;
             case Constants.NoteEditMenuIndex.PARAGRAPH:
                 removeAllViews();
@@ -136,7 +143,7 @@ public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick 
             return;
         }
         Log.i("moyang99","clickTextBold 2");
-        mTextEditorViewModel.clickBold();
+//        mTextEditorViewModel.clickBold();
         Log.i("moyang99","clickTextBold 3");
         webViewBridge.textBold();
     }

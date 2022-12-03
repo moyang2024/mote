@@ -13,6 +13,7 @@ import android.view.DragEvent;
 import android.view.View;
 
 import androidx.annotation.MainThread;
+import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.moyang.commons.constant.Constants;
@@ -21,6 +22,7 @@ import com.moyang.mote.base.BaseFragment;
 import com.moyang.mote.commons.manager.KeyBoardListener;
 import com.moyang.mote.commons.manager.MoActivityManager;
 import com.moyang.mote.databinding.FragmentMoteEditBinding;
+import com.moyang.mote.edit.text.TextStyle;
 import com.moyang.mote.edit.webview.IWebViewInterface;
 import com.moyang.mote.edit.webview.WebViewBright;
 import com.moyang.mote.utils.MoUtils;
@@ -117,8 +119,9 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
     }
 
     @Override
-    public void onTextStyleChange(String textStyle) {
-
+    public void onTextStyleChange(String textStyleStr) {
+        TextStyle textStyle = MsonUtils.getObjectFromJson(textStyleStr, TextStyle.class);
+        mViewModel.getTextEditorViewModel().getTextStyleLiveData().postValue(textStyle);
     }
 
     private void initWebView() {
@@ -164,7 +167,7 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
 
     private void initWebBridge() {
         mWebViewBright = new WebViewBright(mDataBinding.moWebView, this);
-        mDataBinding.moEditorPanel.init(mWebViewBright, getViewLifecycleOwner());
+        mDataBinding.moEditorPanel.init(mWebViewBright, mViewModel.getTextEditorViewModel(), getViewLifecycleOwner());
     }
 
     private void initToolBar() {

@@ -214,5 +214,6 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
     @JavascriptInterface()
     public void onTextStyleChange(String textStyle) {
         Log.i(TAG, "onTextStyleChange textStyle == " + textStyle);
+        mEditCallBack.onTextStyleChange(textStyle);
     }
 }

@@ -17,6 +17,8 @@ public class TextStyle {
 
     private boolean strikethrough;
 
+    private int heading;
+
     private String fontColor;
 
     private String backgroundColor;
@@ -39,4 +41,101 @@ public class TextStyle {
     public void setBold(boolean bold) {
         this.bold = bold;
     }
+
+    public boolean isItalic() {
+        return italic;
+    }
+
+    public boolean isUnderline() {
+        return underline;
+    }
+
+    public boolean isStrikethrough() {
+        return strikethrough;
+    }
+
+    public void setItalic(boolean italic) {
+        this.italic = italic;
+    }
+
+    public void setUnderline(boolean underline) {
+        this.underline = underline;
+    }
+
+    public void setStrikethrough(boolean strikethrough) {
+        this.strikethrough = strikethrough;
+    }
+
+    public boolean isTodo() {
+        return todo;
+    }
+
+    public void setTodo(boolean todo) {
+        this.todo = todo;
+    }
+
+    public int getHeading() {
+        return heading;
+    }
+
+    public void setHeading(int heading) {
+        this.heading = heading;
+    }
+
+    public String getFontColor() {
+        return fontColor;
+    }
+
+    public void setFontColor(String fontColor) {
+        this.fontColor = fontColor;
+    }
+
+    public String getBackgroundColor() {
+        return backgroundColor;
+    }
+
+    public void setBackgroundColor(String backgroundColor) {
+        this.backgroundColor = backgroundColor;
+    }
+
+    public int getFontSize() {
+        return fontSize;
+    }
+
+    public void setFontSize(int fontSize) {
+        this.fontSize = fontSize;
+    }
+
+    public int getIntent() {
+        return intent;
+    }
+
+    public void setIntent(int intent) {
+        this.intent = intent;
+    }
+
+    public String getAlign() {
+        return align;
+    }
+
+    public void setAlign(String align) {
+        this.align = align;
+    }
+
+    public String getParagraph() {
+        return paragraph;
+    }
+
+    public void setParagraph(String paragraph) {
+        this.paragraph = paragraph;
+    }
+
+    public String getList() {
+        return list;
+    }
+
+    public void setList(String list) {
+        this.list = list;
+    }
+
 }
