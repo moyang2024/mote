@@ -95,6 +95,7 @@ public class MoWebView extends WebView {
         WebSettings webSettings = getSettings();
         webSettings.setAllowFileAccess(true);
         webSettings.setJavaScriptEnabled(true);
+        webSettings.setDefaultTextEncodingName("utf-8");
         setWebContentsDebuggingEnabled(true);
         loadUrl("file:///android_asset/static/index.html");
     }

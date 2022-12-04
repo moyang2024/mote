@@ -26,10 +26,16 @@ public class JsNoteData {
         if (TextUtils.isEmpty(text)) {
             return title;
         }
-        String[] paras = text.split("\n");
+        String[] paras = text.split("\n\n+");
         if (paras.length == 0) {
             return title;
         }
-        return paras[0];
+        if (!TextUtils.isEmpty(paras[0])) {
+            return paras[0];
+        }
+        if (paras.length == 1) {
+            return title;
+        }
+        return paras[1];
     }
 }

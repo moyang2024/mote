@@ -40,7 +40,7 @@ public class MoteEditViewModel extends BaseViewModel {
 
     private long mNoteId = DEFAULT_NOTE_ID;
 
-    private TextEditorViewModel mTextEditorViewModel;
+    private final TextEditorViewModel mTextEditorViewModel;
 
     public MoteEditViewModel() {
         noteLiveData = new MutableLiveData<>();

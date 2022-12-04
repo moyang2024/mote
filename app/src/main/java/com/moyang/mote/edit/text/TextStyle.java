@@ -25,13 +25,19 @@ public class TextStyle {
 
     private int fontSize;
 
-    private int intent;
+    private int indent;
 
     private String align;
 
-    private String paragraph;
+    private String highlight;
 
-    private String list;
+    private String blockName;
+
+    private int listIntent;
+
+    private String listType;
+
+    private String listStyle;
 
 
     public boolean isBold() {
@@ -106,14 +112,6 @@ public class TextStyle {
         this.fontSize = fontSize;
     }
 
-    public int getIntent() {
-        return intent;
-    }
-
-    public void setIntent(int intent) {
-        this.intent = intent;
-    }
-
     public String getAlign() {
         return align;
     }
@@ -122,20 +120,53 @@ public class TextStyle {
         this.align = align;
     }
 
-    public String getParagraph() {
-        return paragraph;
+    public int getIndent() {
+        return indent;
     }
 
-    public void setParagraph(String paragraph) {
-        this.paragraph = paragraph;
+    public void setIndent(int indent) {
+        this.indent = indent;
     }
 
-    public String getList() {
-        return list;
+    public String getHighlight() {
+        return highlight;
     }
 
-    public void setList(String list) {
-        this.list = list;
+    public void setHighlight(String highlight) {
+        this.highlight = highlight;
     }
+
+    public String getBlockName() {
+        return blockName;
+    }
+
+    public void setBlockName(String blockName) {
+        this.blockName = blockName;
+    }
+
+    public int getListIntent() {
+        return listIntent;
+    }
+
+    public void setListIntent(int listIntent) {
+        this.listIntent = listIntent;
+    }
+
+    public String getListType() {
+        return listType;
+    }
+
+    public void setListType(String listType) {
+        this.listType = listType;
+    }
+
+    public String getListStyle() {
+        return listStyle;
+    }
+
+    public void setListStyle(String listStyle) {
+        this.listStyle = listStyle;
+    }
+
 
 }

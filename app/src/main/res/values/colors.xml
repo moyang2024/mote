@@ -9,6 +9,8 @@
     <color name="color_white">#FFFFFF</color>
     <color name="color_black">#000000</color>
     <color name="color_red">#F44336</color>
+    <color name="color_orange">#FF9800</color>
+    <color name="color_yellow">#FFEB3B</color>
     <color name="color_green">#4CAF50</color>
     <color name="color_blue">#2196f3</color>
     <color name="color_grey">#9E9E9E</color>

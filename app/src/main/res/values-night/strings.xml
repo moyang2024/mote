@@ -25,4 +25,12 @@
     <string name="blue_desc">蓝色</string>
     <string name="align_left_desc">左对齐</string>
     <string name="bg_color_desc">背景颜色</string>
+    <string name="align_justify_desc">两端对齐</string>
+    <string name="align_center_desc">居中对齐</string>
+    <string name="align_right_desc">居右对齐</string>
+    <string name="list_order_desc">有序列表</string>
+    <string name="list_disorder_desc">无序列表</string>
+    <string name="indent_desc">缩进</string>
+    <string name="outdent_desc">取消缩进</string>
+    <string name="black_desc">黑色</string>
 </resources>

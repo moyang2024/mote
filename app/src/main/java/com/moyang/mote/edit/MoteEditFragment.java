@@ -13,7 +13,6 @@ import android.view.DragEvent;
 import android.view.View;
 
 import androidx.annotation.MainThread;
-import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.moyang.commons.constant.Constants;
@@ -23,6 +22,7 @@ import com.moyang.mote.commons.manager.KeyBoardListener;
 import com.moyang.mote.commons.manager.MoActivityManager;
 import com.moyang.mote.databinding.FragmentMoteEditBinding;
 import com.moyang.mote.edit.text.TextStyle;
+import com.moyang.mote.edit.undo.UndoRedoViewModel;
 import com.moyang.mote.edit.webview.IWebViewInterface;
 import com.moyang.mote.edit.webview.WebViewBright;
 import com.moyang.mote.utils.MoUtils;
@@ -42,6 +42,8 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
     private int mCurrentEditMode;
 
     private long mNoteId;
+
+    private UndoRedoViewModel mUndoRedoViewModel;
 
     public static MoteEditFragment newInstance() {
         return new MoteEditFragment();
@@ -64,11 +66,11 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
 
     @Override
     protected void init() {
+        initWebBridge();
         initEditor(mNoteId);
         initToolBar();
         initWebView();
         initEditorMenu();
-        initWebBridge();
         mViewModel.setEditCallBack(this);
         registerKeyBoardListener();
     }
@@ -167,24 +169,18 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
 
     private void initWebBridge() {
         mWebViewBright = new WebViewBright(mDataBinding.moWebView, this);
-        mDataBinding.moEditorPanel.init(mWebViewBright, mViewModel.getTextEditorViewModel(), getViewLifecycleOwner());
     }
 
     private void initToolBar() {
-        mDataBinding.moToolbar.setNavigationIcon(R.drawable.ic_baseline_arrow_back_24);
-        mDataBinding.moToolbar.setNavigationOnClickListener(v -> {
-            // 退出笔记界面要关闭键盘
-            changeEditMode(SHOW_DETAIL);
-            mWebViewBright.getData(json -> {
-                mViewModel.saveNoteWithExit(json);
-            });
-        });
-        mDataBinding.moToolbar.inflateMenu(R.menu.toolbar_menu);
+        mDataBinding.moToolbar.initAtEdit(this);
+        mUndoRedoViewModel = new UndoRedoViewModel();
     }
 
 
     private void initEditorMenu() {
         mDataBinding.moEditorMenu.init(this);
+        mDataBinding.moEditorPanel.init(mWebViewBright,
+                mViewModel.getTextEditorViewModel(), getViewLifecycleOwner());
     }
 
 
@@ -248,5 +244,33 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
         mWebViewBright.getData(json -> {
             mViewModel.saveNoteWithDone(json);
         });
+    }
+
+    @Override
+    public void clickBack() {
+        if (mWebViewBright == null) {
+            return;
+        }
+        // 退出笔记界面要关闭键盘
+        changeEditMode(SHOW_DETAIL);
+        mWebViewBright.getData(json -> {
+            mViewModel.saveNoteWithExit(json);
+        });
+    }
+
+    @Override
+    public void clickUndo() {
+        if (mWebViewBright == null) {
+            return;
+        }
+        mWebViewBright.undo();
+    }
+
+    @Override
+    public void clickRedo() {
+        if (mWebViewBright == null) {
+            return;
+        }
+        mWebViewBright.redo();
     }
 }

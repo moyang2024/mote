@@ -9,6 +9,8 @@
         <variable
             name="click"
             type="com.moyang.mote.edit.text.OnEditorTextClick" />
+
+        <import type="com.moyang.commons.constant.TextStyleConstants"/>
     </data>
 
     <LinearLayout
@@ -58,11 +60,12 @@
                 android:src="@drawable/select_strikethrough" />
 
             <ImageView
-                android:id="@+id/bg_color"
+                android:id="@+id/highlight"
                 android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_weight="1"
                 android:contentDescription="@string/bg_color_desc"
+                android:onClick="@{() -> click.clickTextMarkerColor(TextStyleConstants.BACK_ACTIVE)}"
                 android:src="@drawable/select_bg_color" />
         </LinearLayout>
 
@@ -77,6 +80,7 @@
                 android:layout_height="24dp"
                 android:layout_weight="1"
                 android:contentDescription="@string/h1_desc"
+                android:onClick="@{() -> click.clickTextHeading(TextStyleConstants.H1)}"
                 android:src="@drawable/select_h1" />
 
             <ImageView
@@ -85,6 +89,7 @@
                 android:layout_height="24dp"
                 android:layout_weight="1"
                 android:contentDescription="@string/h2_desc"
+                android:onClick="@{() -> click.clickTextHeading(TextStyleConstants.H2)}"
                 android:src="@drawable/select_h2" />
 
             <ImageView
@@ -93,6 +98,7 @@
                 android:layout_height="24dp"
                 android:layout_weight="1"
                 android:contentDescription="@string/h3_desc"
+                android:onClick="@{() -> click.clickTextHeading(TextStyleConstants.H3)}"
                 android:src="@drawable/select_h3" />
 
             <ImageView
@@ -101,6 +107,7 @@
                 android:layout_height="24dp"
                 android:layout_weight="1"
                 android:contentDescription="@string/h4_desc"
+                android:onClick="@{() -> click.clickTextHeading(TextStyleConstants.H4)}"
                 android:src="@drawable/select_h4" />
 
             <TextView
@@ -110,6 +117,7 @@
                 android:layout_weight="1"
                 android:gravity="center"
                 android:text="@string/text_normal"
+                android:onClick="@{() -> click.clickTextHeading(TextStyleConstants.TEXT_PARAGRAPH)}"
                 android:textColor="@color/color_black"
                 android:textSize="16sp" />
         </LinearLayout>
@@ -126,6 +134,7 @@
                 android:layout_weight="1"
                 android:background="@color/color_transparent"
                 android:contentDescription="@string/red_desc"
+                android:onClick="@{() -> click.clickTextForeColor(TextStyleConstants.TEXT_RED)}"
                 android:src="@drawable/ic_color_select_red" />
 
             <ImageView
@@ -135,6 +144,7 @@
                 android:layout_weight="1"
                 android:background="@color/color_transparent"
                 android:contentDescription="@string/orange_desc"
+                android:onClick="@{() -> click.clickTextForeColor(TextStyleConstants.TEXT_ORANGE)}"
                 android:src="@drawable/ic_color_select_orange" />
 
             <ImageView
@@ -144,6 +154,7 @@
                 android:layout_weight="1"
                 android:background="@color/color_transparent"
                 android:contentDescription="@string/yellow_desc"
+                android:onClick="@{() -> click.clickTextForeColor(TextStyleConstants.TEXT_YELLOW)}"
                 android:src="@drawable/ic_color_select_yellow" />
 
             <ImageView
@@ -153,6 +164,7 @@
                 android:layout_weight="1"
                 android:background="@color/color_transparent"
                 android:contentDescription="@string/green_desc"
+                android:onClick="@{() -> click.clickTextForeColor(TextStyleConstants.TEXT_GREEN)}"
                 android:src="@drawable/ic_color_select_green" />
 
             <ImageView
@@ -162,7 +174,18 @@
                 android:layout_weight="1"
                 android:background="@color/color_transparent"
                 android:contentDescription="@string/blue_desc"
+                android:onClick="@{() -> click.clickTextForeColor(TextStyleConstants.TEXT_BLUE)}"
                 android:src="@drawable/ic_color_select_blue" />
+
+            <ImageView
+                android:id="@+id/text_color_black"
+                android:layout_width="0dp"
+                android:layout_height="24dp"
+                android:layout_weight="1"
+                android:background="@color/color_transparent"
+                android:contentDescription="@string/black_desc"
+                android:onClick="@{() -> click.clickTextForeColor(TextStyleConstants.TEXT_BLACK)}"
+                android:src="@drawable/ic_color_select_black" />
 
         </LinearLayout>
 

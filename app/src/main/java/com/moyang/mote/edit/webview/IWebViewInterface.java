@@ -51,6 +51,11 @@ public interface IWebViewInterface {
     void textUnderline();
 
     /**
+     * 段落文字删除线
+     */
+    void textStrikethrough();
+
+    /**
      * 文字颜色
      *
      * @param color 颜色值
@@ -64,12 +69,45 @@ public interface IWebViewInterface {
      */
     void textBackColor(String color);
 
+
+    /**
+     * 文字高亮颜色
+     *
+     * @param colorMarker yellowMarker等
+     */
+    void highLightMarker(String colorMarker);
+
     /**
      * 段落文字字号
      *
      * @param size 字号大小
      */
     void textFontSize(int size);
+
+    /**
+     * 段落正文
+     */
+    void paragraph();
+
+    /**
+     * 段落一级标题
+     */
+    void heading1();
+
+    /**
+     * 段落二级标题
+     */
+    void heading2();
+
+    /**
+     * 段落三级标题
+     */
+    void heading3();
+
+    /**
+     * 段落四级标题
+     */
+    void heading4();
 
     /**
      * 段落居左对齐
@@ -101,6 +139,25 @@ public interface IWebViewInterface {
      */
     void outdent();
 
+    /**
+     * 项目符号-123
+     */
+    void numberedList();
+
+    /**
+     * 项目符号-...
+     */
+    void bulletedList();
+
+    /**
+     * 项目符号-缩进adc
+     */
+    void indentList();
+
+    /**
+     * 项目符号-取消缩进
+     */
+    void outdentList();
 
     /**
      * 操作撤销

@@ -36,4 +36,19 @@ public interface OnEditorMenuClick {
      * 点击完成按钮
      */
     void clickDone();
+
+    /**
+     * 点击返回按钮
+     */
+    void clickBack();
+
+    /**
+     * 点击撤销按钮
+     */
+    void clickUndo();
+
+    /**
+     * 点击恢复按钮
+     */
+    void clickRedo();
 }

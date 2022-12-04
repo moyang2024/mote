@@ -1,9 +1,13 @@
 package com.moyang.mote.edit.text;
 
+import static com.moyang.commons.constant.TextStyleConstants.LIST_BLOCK;
+
+import android.text.TextUtils;
 import android.util.Log;
 
 import androidx.lifecycle.MutableLiveData;
 
+import com.moyang.mote.R;
 import com.moyang.mote.base.BaseViewModel;
 
 /**
@@ -24,12 +28,12 @@ public class TextEditorViewModel extends BaseViewModel {
         return textStyleLiveData;
     }
 
-    public void clickBold() {
+    public boolean isList() {
         TextStyle textStyle = textStyleLiveData.getValue();
-        if (textStyle != null) {
-            Log.i("moyang999", "clickBold");
-            textStyle.setBold(!textStyle.isBold());
-            textStyleLiveData.setValue(textStyle);
+        if (textStyle == null) {
+            return false;
         }
+        String blockName = textStyle.getBlockName();
+        return TextUtils.equals(blockName, LIST_BLOCK);
     }
 }

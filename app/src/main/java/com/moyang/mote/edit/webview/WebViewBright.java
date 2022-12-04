@@ -98,20 +98,62 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
     }
 
     @Override
+    public void textStrikethrough() {
+        String method = "strikethrough()";
+        exeMoteScript(method, null);
+    }
+
+    @Override
     public void textForeColor(String color) {
-        String method = "foreColor('" + color + "')";
+        String method = "fontColor('" + color + "')";
         exeMoteScript(method, null);
     }
 
     @Override
     public void textBackColor(String color) {
-        String method = "backColor('" + color + "')";
+        String method = "fontBackgroundColor('" + color + "')";
+        exeMoteScript(method, null);
+    }
+
+    @Override
+    public void highLightMarker(String colorMarker) {
+        String method = "highLightMarker('" + colorMarker + "')";
         exeMoteScript(method, null);
     }
 
     @Override
     public void textFontSize(int size) {
         String method = "fontSize('" + size + "px' )";
+        exeMoteScript(method, null);
+    }
+
+    @Override
+    public void paragraph() {
+        String method = "paragraph()";
+        exeMoteScript(method, null);
+    }
+
+    @Override
+    public void heading1() {
+        String method = "heading1()";
+        exeMoteScript(method, null);
+    }
+
+    @Override
+    public void heading2() {
+        String method = "heading2()";
+        exeMoteScript(method, null);
+    }
+
+    @Override
+    public void heading3() {
+        String method = "heading3()";
+        exeMoteScript(method, null);
+    }
+
+    @Override
+    public void heading4() {
+        String method = "heading4()";
         exeMoteScript(method, null);
     }
 
@@ -152,14 +194,38 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
     }
 
     @Override
+    public void numberedList() {
+        String method = "numberedList()";
+        exeMoteScript(method, null);
+    }
+
+    @Override
+    public void bulletedList() {
+        String method = "bulletedList()";
+        exeMoteScript(method, null);
+    }
+
+    @Override
+    public void indentList() {
+        String method = "indentList()";
+        exeMoteScript(method, null);
+    }
+
+    @Override
+    public void outdentList() {
+        String method = "outdentList()";
+        exeMoteScript(method, null);
+    }
+
+    @Override
     public void undo() {
-        String method = "italic()";
+        String method = "undo()";
         exeMoteScript(method, null);
     }
 
     @Override
     public void redo() {
-        String method = "italic()";
+        String method = "redo()";
         exeMoteScript(method, null);
     }
 
