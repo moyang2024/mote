@@ -7,10 +7,11 @@ import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.moyang.mote.utils.MoUtils;
+import com.moyang.mote.permission.PermissionHelper;
 
 /**
  * @Description: 自定义父活动
@@ -57,6 +58,12 @@ public abstract class BaseActivity extends AppCompatActivity {
      */
     protected boolean isNoActionBar() {
         return false;
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        PermissionHelper.handlePermissionsResult(requestCode, permissions, grantResults);
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
     }
 }
 

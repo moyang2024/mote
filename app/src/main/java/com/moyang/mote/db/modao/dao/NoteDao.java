@@ -53,20 +53,20 @@ public interface NoteDao {
 
     /**
      * 根据ID查询一条笔记信息
-     * @param noteId 笔记ID
+     * @param noteUuid 笔记ID
      * @return 笔记信息
      */
-    @Query("SELECT * FROM note where id = :noteId")
-    LiveData<EntityNote> loadNoteById(long noteId);
+    @Query("SELECT * FROM note where uuid = :noteUuid")
+    LiveData<EntityNote> loadNoteByUuid(String noteUuid);
 
 
     /**
      * 根据ID查询一条笔记信息
-     * @param noteId 笔记ID
+     * @param uuid 笔记ID
      * @return 笔记信息
      */
-    @Query("SELECT * FROM note where id = :noteId")
-    EntityNote getNoteById(long noteId);
+    @Query("SELECT * FROM note where uuid = :uuid")
+    EntityNote getNoteByUuid(String uuid);
 
     /**
      * 根据ID删除笔记信息

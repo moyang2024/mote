@@ -1,18 +1,23 @@
 package com.moyang.mote.edit;
 
-import static com.moyang.commons.constant.Constants.DefaultValue.DEFAULT_NOTE_ID;
 import static com.moyang.commons.constant.Constants.IntentKey.EDIT_STATUS;
-import static com.moyang.commons.constant.Constants.IntentKey.NOTE_ID;
+import static com.moyang.commons.constant.Constants.IntentKey.NOTE_UUID;
 import static com.moyang.commons.constant.Constants.NoteEditStatus.EDIT;
 import static com.moyang.commons.constant.Constants.NoteEditStatus.SHOW_DETAIL;
+import static com.moyang.mote.commons.ElementConstants.ELEMENT_TYPE_IMG;
+import static com.moyang.mote.edit.image.ImageHelper.TAKE_PHOTO_TMP_FILENAME;
+import static com.moyang.mote.utils.MoUtils.MOTE_AUTHORITY;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.net.Uri;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.DragEvent;
 import android.view.View;
 
 import androidx.annotation.MainThread;
+import androidx.core.content.FileProvider;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.moyang.commons.constant.Constants;
@@ -21,12 +26,16 @@ import com.moyang.mote.base.BaseFragment;
 import com.moyang.mote.commons.manager.KeyBoardListener;
 import com.moyang.mote.commons.manager.MoActivityManager;
 import com.moyang.mote.databinding.FragmentMoteEditBinding;
+import com.moyang.mote.edit.image.ImageElement;
 import com.moyang.mote.edit.text.TextStyle;
 import com.moyang.mote.edit.undo.UndoRedoViewModel;
 import com.moyang.mote.edit.webview.IWebViewInterface;
 import com.moyang.mote.edit.webview.WebViewBright;
+import com.moyang.mote.utils.FileUtils;
 import com.moyang.mote.utils.MoUtils;
 import com.moyang.mote.utils.MsonUtils;
+
+import java.io.File;
 
 /**
  * @author moyang
@@ -40,8 +49,6 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
     KeyBoardListener keyBoardListener;
 
     private int mCurrentEditMode;
-
-    private long mNoteId;
 
     private UndoRedoViewModel mUndoRedoViewModel;
 
@@ -67,7 +74,7 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
     @Override
     protected void init() {
         initWebBridge();
-        initEditor(mNoteId);
+        initEditor();
         initToolBar();
         initWebView();
         initEditorMenu();
@@ -77,7 +84,8 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
 
     @Override
     public void handleIntent(Intent activityIntent) {
-        mNoteId = activityIntent.getLongExtra(NOTE_ID, DEFAULT_NOTE_ID);
+        String noteUuid = activityIntent.getStringExtra(NOTE_UUID);
+        mViewModel.setNoteUuid(noteUuid);
         mCurrentEditMode = activityIntent.getIntExtra(EDIT_STATUS, SHOW_DETAIL);
     }
 
@@ -135,22 +143,24 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
         });
     }
 
-    private void initEditor(long noteId) {
-        if (noteId != DEFAULT_NOTE_ID) {
+    private void initEditor() {
+        String uuid = mViewModel.getNoteUuid();
+        if (!TextUtils.isEmpty(uuid)) {
             // 打开一篇笔记
-            openNote(noteId);
+            openNote(uuid);
         } else {
             // 新建一篇笔记
             createNote();
         }
     }
 
-    private void openNote(long noteId) {
-        mViewModel.loadNoteById(noteId);
+    private void openNote(String uuid) {
+        mViewModel.loadNoteByUuid(uuid);
         addNoteObserve();
     }
 
     private void createNote() {
+        mViewModel.createNote();
         mDataBinding.moWebView.setPageListener(() -> {
             mWebViewBright.renderMote(false, "");
         });
@@ -272,5 +282,32 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
             return;
         }
         mWebViewBright.redo();
+    }
+
+    /**
+     * 打开相机拍照完成回调
+     */
+    public void onTakePhotoSuccess() {
+        Activity currentActivity = MoActivityManager.getInstance().getCurrentActivity();
+        File fromFile = new File(currentActivity.getExternalCacheDir(), TAKE_PHOTO_TMP_FILENAME);
+        String noteUuid = mViewModel.getNoteUuid();
+        String imageFileName = MoUtils.getOneImageName();
+        File toFile = MoUtils.getNoteFile(getContext(), noteUuid, imageFileName);
+        FileUtils.moveFile(fromFile, toFile);
+        if (!FileUtils.isFile(toFile)) {
+            Log.i(TAG, "onTakePhotoSuccess but move file is fail");
+            return;
+        }
+        assert toFile != null;
+        Uri uri = FileProvider.getUriForFile(getContext(), MOTE_AUTHORITY, toFile);
+        Log.i(TAG, "addImage uri == " + uri);
+        ImageElement imageElement = new ImageElement();
+        imageElement.setUuid(MoUtils.getImageUuid(imageFileName));
+        Log.i(TAG, "addImage getImageUuid == " + MoUtils.getImageUuid(imageFileName));
+        imageElement.setUrl(uri.toString());
+        imageElement.setType(ELEMENT_TYPE_IMG);
+        if (mWebViewBright != null) {
+            mWebViewBright.addImage(imageElement);
+        }
     }
 }

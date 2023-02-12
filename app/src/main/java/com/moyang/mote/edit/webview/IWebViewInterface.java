@@ -2,6 +2,8 @@ package com.moyang.mote.edit.webview;
 
 import android.webkit.ValueCallback;
 
+import com.moyang.mote.edit.image.ImageElement;
+
 /**
  * @Description: Js 交互接口定义
  * @author: moyang
@@ -168,4 +170,10 @@ public interface IWebViewInterface {
      * 操作恢复
      */
     void redo();
+
+    /**
+     * 添加图片
+     * @param imageElement 图片信息
+     */
+    void addImage(ImageElement imageElement);
 }

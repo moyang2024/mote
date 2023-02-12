@@ -2,14 +2,10 @@ package com.moyang.mote.db.repository;
 
 import static com.moyang.commons.constant.DbConstant.YES;
 
-import android.util.Log;
-
 import androidx.lifecycle.LiveData;
-import androidx.lifecycle.Observer;
 import androidx.lifecycle.Transformations;
 
 import com.moyang.mote.MoteApplication;
-import com.moyang.mote.commons.manager.MoActivityManager;
 import com.moyang.mote.db.modao.AppDataBase;
 import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.db.modao.dao.NoteDao;
@@ -38,9 +34,9 @@ public class NoteRepository {
         return Transformations.map(entityNoteList, this::entityNoteList2Bean);
     }
 
-    public LiveData<NoteBean> getNoteLiveDataById(long noteId) {
+    public LiveData<NoteBean> getNoteLiveDataByUuid(String noteUuid) {
         LiveData<EntityNote> entityNote = AppDataBase.getInstance(MoteApplication.getContext())
-                .noteDao().loadNoteById(noteId);
+                .noteDao().loadNoteByUuid(noteUuid);
         return Transformations.map(entityNote, note -> {
             NoteBean noteBean = new NoteBean();
             noteBean.syncNote(note);
@@ -48,9 +44,9 @@ public class NoteRepository {
         });
     }
 
-    public NoteBean getNoteById(long noteId) {
+    public NoteBean getNoteByUuid(String noteUuid) {
         EntityNote entityNote = AppDataBase.getInstance(MoteApplication.getContext())
-                .noteDao().getNoteById(noteId);
+                .noteDao().getNoteByUuid(noteUuid);
         NoteBean noteBean = new NoteBean();
         noteBean.syncNote(entityNote);
         return noteBean;
@@ -74,8 +70,8 @@ public class NoteRepository {
         return noteBeanList;
     }
 
-    public void updateNoteDeletedById(long noteId) {
+    public void updateNoteDeletedById(long noteUuid) {
         final NoteDao noteDao = AppDataBase.getInstance(MoteApplication.getContext()).noteDao();
-        noteDao.updateNoteDeletedOrNotById(YES, System.currentTimeMillis(), noteId);
+        noteDao.updateNoteDeletedOrNotById(YES, System.currentTimeMillis(), noteUuid);
     }
 }

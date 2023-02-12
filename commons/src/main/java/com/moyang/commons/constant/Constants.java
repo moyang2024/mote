@@ -8,7 +8,7 @@ package com.moyang.commons.constant;
 public final class Constants {
 
     public static final class IntentKey {
-        public static final String NOTE_ID = "noteId";
+        public static final String NOTE_UUID = "noteUuid";
         public static final String EDIT_STATUS = "editStatus";
         public static final String NEW_NOTE = "newNote";
     }
@@ -32,6 +32,10 @@ public final class Constants {
 
     public static final class DefaultValue {
         public static final long DEFAULT_NOTE_ID = -1L;
+    }
+
+    public static final class ActivityResult {
+        public static final int CODE_TAKE_PHOTO = 1;
     }
 
 }

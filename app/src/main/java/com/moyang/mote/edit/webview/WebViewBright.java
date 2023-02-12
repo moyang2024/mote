@@ -11,6 +11,7 @@ import android.webkit.ValueCallback;
 
 import com.moyang.commons.async.ThreadManager;
 import com.moyang.mote.edit.IEditCallBack;
+import com.moyang.mote.edit.image.ImageElement;
 import com.moyang.mote.ui.MoWebView;
 import com.moyang.mote.utils.MsonUtils;
 
@@ -226,6 +227,12 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
     @Override
     public void redo() {
         String method = "redo()";
+        exeMoteScript(method, null);
+    }
+
+    @Override
+    public void addImage(ImageElement imageElement) {
+        String method = "insertImage('" + MsonUtils.getJson(imageElement) + "')";
         exeMoteScript(method, null);
     }
 

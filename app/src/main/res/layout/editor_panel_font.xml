@@ -132,60 +132,54 @@
                 android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_weight="1"
-                android:background="@color/color_transparent"
                 android:contentDescription="@string/red_desc"
                 android:onClick="@{() -> click.clickTextForeColor(TextStyleConstants.TEXT_RED)}"
-                android:src="@drawable/ic_color_select_red" />
+                android:src="@drawable/select_red" />
 
             <ImageView
                 android:id="@+id/text_color_orange"
                 android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_weight="1"
-                android:background="@color/color_transparent"
                 android:contentDescription="@string/orange_desc"
                 android:onClick="@{() -> click.clickTextForeColor(TextStyleConstants.TEXT_ORANGE)}"
-                android:src="@drawable/ic_color_select_orange" />
+                android:src="@drawable/select_orange" />
 
             <ImageView
                 android:id="@+id/text_color_yellow"
                 android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_weight="1"
-                android:background="@color/color_transparent"
                 android:contentDescription="@string/yellow_desc"
                 android:onClick="@{() -> click.clickTextForeColor(TextStyleConstants.TEXT_YELLOW)}"
-                android:src="@drawable/ic_color_select_yellow" />
+                android:src="@drawable/select_yellow" />
 
             <ImageView
                 android:id="@+id/text_color_green"
                 android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_weight="1"
-                android:background="@color/color_transparent"
                 android:contentDescription="@string/green_desc"
                 android:onClick="@{() -> click.clickTextForeColor(TextStyleConstants.TEXT_GREEN)}"
-                android:src="@drawable/ic_color_select_green" />
+                android:src="@drawable/select_green" />
 
-            <ImageView
+            <ImageButton
                 android:id="@+id/text_color_blue"
                 android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_weight="1"
-                android:background="@color/color_transparent"
                 android:contentDescription="@string/blue_desc"
                 android:onClick="@{() -> click.clickTextForeColor(TextStyleConstants.TEXT_BLUE)}"
-                android:src="@drawable/ic_color_select_blue" />
+                android:src="@drawable/select_blue" />
 
             <ImageView
                 android:id="@+id/text_color_black"
                 android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_weight="1"
-                android:background="@color/color_transparent"
                 android:contentDescription="@string/black_desc"
                 android:onClick="@{() -> click.clickTextForeColor(TextStyleConstants.TEXT_BLACK)}"
-                android:src="@drawable/ic_color_select_black" />
+                android:src="@drawable/select_black" />
 
         </LinearLayout>
 

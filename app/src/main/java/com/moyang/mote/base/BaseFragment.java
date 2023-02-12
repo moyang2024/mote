@@ -20,7 +20,6 @@ import com.moyang.mote.commons.manager.MoActivityManager;
 import com.moyang.mote.databinding.FragmentBaseBinding;
 import com.moyang.mote.databinding.ViewLoadingBinding;
 import com.moyang.mote.databinding.ViewNoDataBinding;
-import com.moyang.mote.utils.MoUtils;
 
 /**
  * @Description:
@@ -45,6 +44,11 @@ public abstract class BaseFragment<DB extends ViewDataBinding, VM extends BaseVi
     public void onCreate(@Nullable Bundle savedInstanceState) {
         Log.i(TAG,"onCreate start ... this is " + this);
         super.onCreate(savedInstanceState);
+        initViewModel();
+        // ViewModel订阅生命周期事件
+        if (mViewModel != null) {
+            getLifecycle().addObserver(mViewModel);
+        }
         Activity currentActivity = MoActivityManager.getInstance().getCurrentActivity();
         if (currentActivity != null) {
             Intent activityIntent = currentActivity.getIntent();
@@ -55,12 +59,6 @@ public abstract class BaseFragment<DB extends ViewDataBinding, VM extends BaseVi
         Bundle args = getArguments();
         if (args != null) {
             handleArguments(args);
-        }
-        initViewModel();
-
-        // ViewModel订阅生命周期事件
-        if (mViewModel != null) {
-            getLifecycle().addObserver(mViewModel);
         }
         onLoadData();
         Log.i(TAG,"onCreate end ... this is " + this);

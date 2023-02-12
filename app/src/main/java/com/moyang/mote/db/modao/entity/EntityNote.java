@@ -15,6 +15,9 @@ public class EntityNote {
     @ColumnInfo(name = "id")
     public long id;
 
+    @ColumnInfo(name = "uuid")
+    public String uuid;
+
     @ColumnInfo(name = "title")
     public String title;
 

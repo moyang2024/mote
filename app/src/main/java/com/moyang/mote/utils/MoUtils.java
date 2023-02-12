@@ -2,11 +2,15 @@ package com.moyang.mote.utils;
 
 import android.app.Activity;
 import android.content.Context;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 
 import com.moyang.mote.commons.manager.MoActivityManager;
+
+import java.io.File;
+import java.util.UUID;
 
 /**
  * @Description: 墨阳笔记全局工具类
@@ -15,8 +19,17 @@ import com.moyang.mote.commons.manager.MoActivityManager;
  */
 public class MoUtils {
 
+    public static final String MOTE_AUTHORITY = "com.moyang.mote.fileProvider";
+
     private static final String TAG = "MoUtils";
 
+    private static final String SEPARATOR = "-";
+
+    private static final String NOTE_NAME_PRE = "mote";
+
+    private static final String IMG_NAME_PRE = "img";
+
+    private static final String IMG_TYPE_JPG = ".jpg";
     /**
      * 隐藏键盘
      */
@@ -71,5 +84,44 @@ public class MoUtils {
             imm.showSoftInput(focusView, InputMethodManager.SHOW_FORCED);
         }
 
+    }
+
+    public static String getMoteUuid() {
+        UUID fullUuid = UUID.randomUUID();
+        String[] uuids = fullUuid.toString().split(SEPARATOR);
+        // 笔记的uuid格式为 mote-[时间戳]-[8位uuid]
+        return NOTE_NAME_PRE + SEPARATOR + System.currentTimeMillis() + SEPARATOR + uuids[0];
+    }
+
+    public static String getOneImageName() {
+        UUID fullUuid = UUID.randomUUID();
+        String[] uuids = fullUuid.toString().split(SEPARATOR);
+        // 图片文件的名字格式为 img-[时间戳]-[8位uuid].jpg
+        return IMG_NAME_PRE + SEPARATOR + System.currentTimeMillis() + SEPARATOR + uuids[0] + IMG_TYPE_JPG;
+    }
+
+    public static File getNoteFile(Context context, String noteUuid, String fileName) {
+        if (context == null) {
+            return null;
+        }
+        File noteDir = getNoteFile(context, noteUuid);
+        return new File(noteDir, fileName);
+    }
+
+    public static File getNoteFile(Context context, String noteUuid) {
+        if (context == null) {
+            return null;
+        }
+        File contextDir = context.getDir(NOTE_NAME_PRE, Context.MODE_PRIVATE);
+        return FileUtils.createDirIfNotExist(contextDir, noteUuid);
+    }
+
+    public static String getImageUuid(String imageFileName) {
+        if (TextUtils.isEmpty(imageFileName)) {
+            return "";
+        }
+        int startIndex = IMG_NAME_PRE.length() + 1;
+        int endIndex = imageFileName.indexOf(".");
+        return imageFileName.substring(startIndex, endIndex);
     }
 }

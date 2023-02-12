@@ -94,7 +94,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
 
         public void showNote(NoteBean itemData) {
             Log.i(TAG, "showNote");
-            MoteEditActivity.start(mContext, itemData.id);
+            MoteEditActivity.start(mContext, itemData.uuid);
         }
 
     }

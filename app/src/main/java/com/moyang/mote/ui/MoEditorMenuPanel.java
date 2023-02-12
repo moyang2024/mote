@@ -1,5 +1,6 @@
 package com.moyang.mote.ui;
 
+import static android.content.pm.PackageManager.PERMISSION_GRANTED;
 import static com.moyang.commons.constant.TextStyleConstants.ALIGN_CENTER;
 import static com.moyang.commons.constant.TextStyleConstants.ALIGN_JUSTIFY;
 import static com.moyang.commons.constant.TextStyleConstants.ALIGN_LEFT;
@@ -8,7 +9,6 @@ import static com.moyang.commons.constant.TextStyleConstants.H1;
 import static com.moyang.commons.constant.TextStyleConstants.H2;
 import static com.moyang.commons.constant.TextStyleConstants.H3;
 import static com.moyang.commons.constant.TextStyleConstants.H4;
-import static com.moyang.commons.constant.TextStyleConstants.LIST_BLOCK;
 import static com.moyang.commons.constant.TextStyleConstants.LIST_DISORDER;
 import static com.moyang.commons.constant.TextStyleConstants.LIST_ORDER;
 import static com.moyang.commons.constant.TextStyleConstants.MAX_INDENT;
@@ -20,37 +20,41 @@ import static com.moyang.commons.constant.TextStyleConstants.TEXT_ORANGE;
 import static com.moyang.commons.constant.TextStyleConstants.TEXT_PARAGRAPH;
 import static com.moyang.commons.constant.TextStyleConstants.TEXT_RED;
 import static com.moyang.commons.constant.TextStyleConstants.TEXT_YELLOW;
+import static com.moyang.mote.permission.PermissionHelper.REQUEST_CODE_CAMERA;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.Context;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.LayoutInflater;
-import android.view.View;
 import android.widget.FrameLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import androidx.databinding.DataBindingUtil;
 import androidx.lifecycle.LifecycleOwner;
-import androidx.lifecycle.Observer;
 
 import com.moyang.commons.constant.Constants;
 import com.moyang.commons.utils.ColorUtils;
 import com.moyang.mote.R;
 import com.moyang.mote.commons.manager.MoActivityManager;
 import com.moyang.mote.databinding.EditorPanelFontBinding;
+import com.moyang.mote.databinding.EditorPanelImageBinding;
 import com.moyang.mote.databinding.EditorPanelParagraphBinding;
-import com.moyang.mote.edit.text.TextStyle;
-import com.moyang.mote.edit.webview.IWebViewInterface;
+import com.moyang.mote.edit.image.ImageHelper;
+import com.moyang.mote.edit.image.OnEditImageClick;
 import com.moyang.mote.edit.text.OnEditorTextClick;
 import com.moyang.mote.edit.text.TextEditorViewModel;
+import com.moyang.mote.edit.text.TextStyle;
+import com.moyang.mote.edit.webview.IWebViewInterface;
 import com.moyang.mote.utils.MoUtils;
 import com.moyang.mote.utils.MsonUtils;
 
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -59,7 +63,7 @@ import java.util.stream.Collectors;
  * @author: moyang
  * @date: 2022/8/28 22:59
  */
-public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick {
+public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick, OnEditImageClick {
 
     private static final String TAG = "MoEditorMenuPanel";
 
@@ -84,6 +88,7 @@ public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick 
 
     private EditorPanelFontBinding mFontDataBinding;
     private EditorPanelParagraphBinding mParagraphDataBinding;
+    private EditorPanelImageBinding mImageDataBinding;
 
     private IWebViewInterface webViewBridge;
 
@@ -97,20 +102,17 @@ public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick 
     public void init(IWebViewInterface webViewInterface, TextEditorViewModel textEditorViewModel, LifecycleOwner viewLifecycleOwner) {
         webViewBridge = webViewInterface;
         mTextEditorViewModel = textEditorViewModel;
-        mTextEditorViewModel.getTextStyleLiveData().observe(viewLifecycleOwner, new Observer<TextStyle>() {
-            @Override
-            public void onChanged(TextStyle textStyle) {
-                Log.i("moyang99", "getTextStyleLiveData onChanged .... " + MsonUtils.getJson(textStyle));
-                switch (mCurrentOpenIndex) {
-                    case Constants.NoteEditMenuIndex.FONT:
-                        updateFontByTextStyle(textStyle);
-                        break;
-                    case Constants.NoteEditMenuIndex.PARAGRAPH:
-                        updateParagraphByTextStyle(textStyle);
-                        break;
-                    default:
-                        break;
-                }
+        mTextEditorViewModel.getTextStyleLiveData().observe(viewLifecycleOwner, textStyle -> {
+            Log.i("moyang99", "getTextStyleLiveData onChanged .... " + MsonUtils.getJson(textStyle));
+            switch (mCurrentOpenIndex) {
+                case Constants.NoteEditMenuIndex.FONT:
+                    updateFontByTextStyle(textStyle);
+                    break;
+                case Constants.NoteEditMenuIndex.PARAGRAPH:
+                    updateParagraphByTextStyle(textStyle);
+                    break;
+                default:
+                    break;
             }
         });
     }
@@ -133,11 +135,11 @@ public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick 
         mFontDataBinding.textNormal.setSelected(textStyle.getHeading() == TEXT_PARAGRAPH);
 
         // 颜色
-        List<String> colorList = Arrays.stream(COLOR_LIST).mapToObj(item -> {
-           return ColorUtils.toHexEncoding(mContext.getColor(item));
-        }).collect(Collectors.toList());
+        List<String> colorList = Arrays.stream(COLOR_LIST).mapToObj(item ->
+                ColorUtils.toHexEncoding(mContext.getColor(item))).collect(Collectors.toList());
         String textColor = textStyle.getFontColor();
         int index = colorList.indexOf(textColor);
+        mFontDataBinding.textColorRed.setImageDrawable(null);
         mFontDataBinding.textColorRed.setSelected(TEXT_RED == index);
         mFontDataBinding.textColorOrange.setSelected(TEXT_ORANGE == index);
         mFontDataBinding.textColorYellow.setSelected(TEXT_YELLOW == index);
@@ -201,6 +203,9 @@ public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick 
                 removeAllViews();
                 setCurrentIndex(index);
                 inflate(mContext, R.layout.editor_panel_image, this);
+                mImageDataBinding = DataBindingUtil.inflate(layoutInflater, R.layout.editor_panel_image,this, true);
+                // mImageDataBinding.setViewModel();
+                mImageDataBinding.setClick(this);
                 break;
             case Constants.NoteEditMenuIndex.MORE:
                 removeAllViews();
@@ -372,5 +377,24 @@ public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick 
             return;
         }
         webViewBridge.outdent();
+    }
+
+    @Override
+    public void clickTakePhoto() {
+        // 申请打开相机的权限
+        int permissionCode = ContextCompat.checkSelfPermission(mContext, Manifest.permission.CAMERA);
+        if (permissionCode == PERMISSION_GRANTED) {
+            // 已申请权限,打开相机
+            ImageHelper.takePhoto();
+        } else {
+            // 动态申请权限
+            Activity currentActivity = MoActivityManager.getInstance().getCurrentActivity();
+            ActivityCompat.requestPermissions(currentActivity,  new String[]{Manifest.permission.CAMERA}, REQUEST_CODE_CAMERA);
+        }
+    }
+
+    @Override
+    public void clickGallery() {
+
     }
 }

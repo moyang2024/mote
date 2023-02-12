@@ -33,4 +33,6 @@
     <string name="indent_desc">缩进</string>
     <string name="outdent_desc">取消缩进</string>
     <string name="black_desc">黑色</string>
+    <string name="take_photo">拍照</string>
+    <string name="gallery">图库</string>
 </resources>

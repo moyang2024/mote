@@ -36,7 +36,7 @@ public class MsonUtils {
             }
             return result;
         } catch (JsonSyntaxException exception) {
-            Log.e(TAG, "getObjectFromJson error, result is null");
+            Log.e(TAG, "getObjectFromJson error, result is null" + exception.getMessage());
         }
         return null;
     }
