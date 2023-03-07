@@ -1,9 +1,5 @@
 package com.moyang.commons.constant;
 
-import com.moyang.commons.R;
-
-import java.util.List;
-
 /**
  * @Description: 编辑样式相关常量定义
  * @author: moyang
@@ -23,15 +19,15 @@ public class TextStyleConstants {
 
     public static final int TEXT_BLACK = 5;
 
-    public static final int TEXT_PARAGRAPH = 0;
+    public static final String TEXT_PARAGRAPH = "paragraph";
 
-    public static final int H1 = 1;
+    public static final String H1 = "h1";
 
-    public static final int H2 = 2;
+    public static final String H2 = "h2";
 
-    public static final int H3 = 3;
+    public static final String H3 = "h3";
 
-    public static final int H4 = 4;
+    public static final String H4 = "h4";
 
     public static final int BACK_ACTIVE = 0;
 
@@ -43,9 +39,9 @@ public class TextStyleConstants {
 
     public static final String ALIGN_RIGHT = "right";
 
-    public static final String LIST_DISORDER = "bulleted";
+    public static final String LIST_DISORDER = "bullet";
 
-    public static final String LIST_ORDER = "numbered";
+    public static final String LIST_ORDER = "number";
 
     public static final String LIST_BLOCK = "listItem";
 

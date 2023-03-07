@@ -47,7 +47,7 @@ public interface OnEditorTextClick {
      *
      * @param heading 0/1/2/3/4 正文-四级标题
      */
-    void clickTextHeading(int heading);
+    void clickTextHeading(String heading);
 
     /**
      * 点击段落对齐

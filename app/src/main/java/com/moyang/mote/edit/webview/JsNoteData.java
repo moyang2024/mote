@@ -9,12 +9,12 @@ import android.text.TextUtils;
  */
 public class JsNoteData {
 
-    private String text;
+    private String plainText;
 
     private String html;
 
-    public String getText() {
-        return text;
+    public String getPlainText() {
+        return plainText;
     }
 
     public String getHtml() {
@@ -23,10 +23,10 @@ public class JsNoteData {
 
     public String getTitle() {
         String title = "";
-        if (TextUtils.isEmpty(text)) {
+        if (TextUtils.isEmpty(plainText)) {
             return title;
         }
-        String[] paras = text.split("\n\n+");
+        String[] paras = plainText.split("\n\n+");
         if (paras.length == 0) {
             return title;
         }

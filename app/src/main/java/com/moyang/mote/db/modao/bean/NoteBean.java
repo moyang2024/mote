@@ -18,6 +18,7 @@ public class NoteBean extends EntityNote {
     public void syncNote(EntityNote entityNote) {
         if (entityNote != null) {
             this.id = entityNote.id;
+            this.uuid = entityNote.uuid;
             this.title = entityNote.title;
             this.htmlContent = entityNote.htmlContent;
             this.foldId = entityNote.foldId;

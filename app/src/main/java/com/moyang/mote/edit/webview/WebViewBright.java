@@ -24,7 +24,7 @@ import org.apache.commons.text.StringEscapeUtils;
  */
 public class WebViewBright implements IWebViewInterface, IJsCallback {
     private static final String TAG = "WebViewBright";
-    private static final String MOTE_BRIDGE = "moteBridge.";
+    private static final String MOTE_BRIDGE = "androidEditorBridge.";
 
     private static final String PRE_JAVASCRIPT = "javascript:";
 
@@ -117,12 +117,6 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
     }
 
     @Override
-    public void highLightMarker(String colorMarker) {
-        String method = "highLightMarker('" + colorMarker + "')";
-        exeMoteScript(method, null);
-    }
-
-    @Override
     public void textFontSize(int size) {
         String method = "fontSize('" + size + "px' )";
         exeMoteScript(method, null);
@@ -203,18 +197,6 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
     @Override
     public void bulletedList() {
         String method = "bulletedList()";
-        exeMoteScript(method, null);
-    }
-
-    @Override
-    public void indentList() {
-        String method = "indentList()";
-        exeMoteScript(method, null);
-    }
-
-    @Override
-    public void outdentList() {
-        String method = "outdentList()";
         exeMoteScript(method, null);
     }
 

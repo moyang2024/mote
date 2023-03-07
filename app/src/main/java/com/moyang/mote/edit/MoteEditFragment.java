@@ -162,7 +162,7 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
     private void createNote() {
         mViewModel.createNote();
         mDataBinding.moWebView.setPageListener(() -> {
-            mWebViewBright.renderMote(false, "");
+            mWebViewBright.renderMote(!isEditStatus(), "");
         });
     }
 
@@ -172,7 +172,7 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
             // 笔记内容变化更新UI
             Log.i(TAG ,"getNoteLiveData observe change note === " + MsonUtils.getJson(note));
             mDataBinding.moWebView.setPageListener(() -> {
-                mWebViewBright.renderMote(false, note.htmlContent);
+                mWebViewBright.renderMote(!isEditStatus(), note.htmlContent);
             });
         });
     }

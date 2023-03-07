@@ -76,8 +76,8 @@ public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick,
             R.color.color_black
     };
 
-    private static final String[] BACK_COLOR_LIST = {
-            "yellowMarker"
+    private static final int[] BACK_COLOR_LIST = {
+            R.color.color_orange
     };
 
     private final Context mContext;
@@ -128,11 +128,11 @@ public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick,
         mFontDataBinding.textStrikethrough.setSelected(textStyle.isStrikethrough());
 
         mFontDataBinding.highlight.setSelected(!TextUtils.isEmpty(textStyle.getHighlight()));
-        mFontDataBinding.textH1.setSelected(textStyle.getHeading() == H1);
-        mFontDataBinding.textH2.setSelected(textStyle.getHeading() == H2);
-        mFontDataBinding.textH3.setSelected(textStyle.getHeading() == H3);
-        mFontDataBinding.textH4.setSelected(textStyle.getHeading() == H4);
-        mFontDataBinding.textNormal.setSelected(textStyle.getHeading() == TEXT_PARAGRAPH);
+        mFontDataBinding.textH1.setSelected(TextUtils.equals(textStyle.getBlockType(), H1));
+        mFontDataBinding.textH2.setSelected(TextUtils.equals(textStyle.getBlockType(), H2));
+        mFontDataBinding.textH3.setSelected(TextUtils.equals(textStyle.getBlockType(), H3));
+        mFontDataBinding.textH4.setSelected(TextUtils.equals(textStyle.getBlockType(), H4));
+        mFontDataBinding.textNormal.setSelected(TextUtils.equals(textStyle.getBlockType(), TEXT_PARAGRAPH));
 
         // 颜色
         List<String> colorList = Arrays.stream(COLOR_LIST).mapToObj(item ->
@@ -160,11 +160,9 @@ public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick,
         mParagraphDataBinding.alignRight.setSelected(TextUtils.equals(align, ALIGN_RIGHT));
 
 
-        String listType = textStyle.getListType();
-        boolean isOrderNumberList = mTextEditorViewModel.isList() &&
-                TextUtils.equals(listType, LIST_ORDER);
-        boolean isDisorderBulletList = mTextEditorViewModel.isList() &&
-                TextUtils.equals(listType, LIST_DISORDER);
+        String listType = textStyle.getBlockType();
+        boolean isOrderNumberList = TextUtils.equals(listType, LIST_ORDER);
+        boolean isDisorderBulletList = TextUtils.equals(listType, LIST_DISORDER);
         mParagraphDataBinding.textListOrder.setSelected(isOrderNumberList);
         mParagraphDataBinding.textListDisorder.setSelected(isDisorderBulletList);
 
@@ -285,11 +283,12 @@ public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick,
         if (webViewBridge == null) {
             return;
         }
-        webViewBridge.highLightMarker(BACK_COLOR_LIST[color]);
+        int contextColor = mContext.getColor(BACK_COLOR_LIST[color]);
+        webViewBridge.textBackColor(ColorUtils.toHexEncoding(contextColor));
     }
 
     @Override
-    public void clickTextHeading(int heading) {
+    public void clickTextHeading(String heading) {
         Log.i(TAG,"clickTextHeading");
         if (webViewBridge == null) {
             return;
@@ -359,10 +358,6 @@ public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick,
         if (webViewBridge == null) {
             return;
         }
-        if (mTextEditorViewModel.isList()) {
-            webViewBridge.indentList();
-            return;
-        }
         webViewBridge.indent();
     }
 
@@ -370,10 +365,6 @@ public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick,
     public void clickParagraphOutdent() {
         Log.i(TAG,"clickParagraphOutdent");
         if (webViewBridge == null) {
-            return;
-        }
-        if (mTextEditorViewModel.isList()) {
-            webViewBridge.outdentList();
             return;
         }
         webViewBridge.outdent();

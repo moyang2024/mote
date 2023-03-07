@@ -13,6 +13,8 @@ public class ImageElement {
 
     private String type;
 
+    private String altText = "img";
+
     public String getUuid() {
         return uuid;
     }
@@ -35,5 +37,13 @@ public class ImageElement {
 
     public void setType(String type) {
         this.type = type;
+    }
+
+    public String getAltText() {
+        return altText;
+    }
+
+    public void setAltText(String altText) {
+        this.altText = altText;
     }
 }

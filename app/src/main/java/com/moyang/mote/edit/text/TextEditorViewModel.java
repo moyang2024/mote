@@ -1,13 +1,12 @@
 package com.moyang.mote.edit.text;
 
-import static com.moyang.commons.constant.TextStyleConstants.LIST_BLOCK;
+import static com.moyang.commons.constant.TextStyleConstants.LIST_DISORDER;
+import static com.moyang.commons.constant.TextStyleConstants.LIST_ORDER;
 
 import android.text.TextUtils;
-import android.util.Log;
 
 import androidx.lifecycle.MutableLiveData;
 
-import com.moyang.mote.R;
 import com.moyang.mote.base.BaseViewModel;
 
 /**
@@ -33,7 +32,7 @@ public class TextEditorViewModel extends BaseViewModel {
         if (textStyle == null) {
             return false;
         }
-        String blockName = textStyle.getBlockName();
-        return TextUtils.equals(blockName, LIST_BLOCK);
+        String blockName = textStyle.getBlockType();
+        return TextUtils.equals(blockName, LIST_DISORDER) || TextUtils.equals(blockName, LIST_ORDER);
     }
 }

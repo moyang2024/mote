@@ -2,6 +2,9 @@ package com.moyang.mote.ui;
 
 import android.content.Context;
 import android.util.AttributeSet;
+import android.view.KeyEvent;
+
+import com.moyang.mote.business.collect.CollectManager;
 
 /**
  * @Description: 搜索输入框
@@ -21,4 +24,12 @@ public class MoSearchEditText extends androidx.appcompat.widget.AppCompatEditTex
         super(context, attrs, defStyleAttr);
     }
 
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        if (keyCode == KeyEvent.KEYCODE_ENTER) {
+            CollectManager.startCollect(getText().toString().trim());
+            return true;
+        }
+        return super.onKeyDown(keyCode, event);
+    }
 }

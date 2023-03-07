@@ -7,8 +7,6 @@ package com.moyang.mote.edit.text;
  */
 public class TextStyle {
 
-    private boolean todo;
-
     private boolean bold;
 
     private boolean italic;
@@ -17,13 +15,29 @@ public class TextStyle {
 
     private boolean strikethrough;
 
-    private int heading;
+    private boolean code;
+
+    private boolean subscript;
+
+    private boolean superscript;
+
+    private boolean rtl;
+
+    private boolean link;
+
+    private String selectedElementKey;
+
+    private String blockType;
 
     private String fontColor;
 
-    private String backgroundColor;
+    private String bgColor;
 
-    private int fontSize;
+    private String fontSize;
+
+    private String codeLanguage;
+
+    private String fontFamily;
 
     private int indent;
 
@@ -31,21 +45,8 @@ public class TextStyle {
 
     private String highlight;
 
-    private String blockName;
-
-    private int listIntent;
-
-    private String listType;
-
-    private String listStyle;
-
-
     public boolean isBold() {
         return bold;
-    }
-
-    public void setBold(boolean bold) {
-        this.bold = bold;
     }
 
     public boolean isItalic() {
@@ -60,113 +61,63 @@ public class TextStyle {
         return strikethrough;
     }
 
-    public void setItalic(boolean italic) {
-        this.italic = italic;
+    public boolean isCode() {
+        return code;
     }
 
-    public void setUnderline(boolean underline) {
-        this.underline = underline;
+    public boolean isSubscript() {
+        return subscript;
     }
 
-    public void setStrikethrough(boolean strikethrough) {
-        this.strikethrough = strikethrough;
+    public boolean isSuperscript() {
+        return superscript;
     }
 
-    public boolean isTodo() {
-        return todo;
+    public boolean isRtl() {
+        return rtl;
     }
 
-    public void setTodo(boolean todo) {
-        this.todo = todo;
+    public boolean isLink() {
+        return link;
     }
 
-    public int getHeading() {
-        return heading;
+    public String getSelectedElementKey() {
+        return selectedElementKey;
     }
 
-    public void setHeading(int heading) {
-        this.heading = heading;
+    public String getBlockType() {
+        return blockType;
     }
 
     public String getFontColor() {
         return fontColor;
     }
 
-    public void setFontColor(String fontColor) {
-        this.fontColor = fontColor;
+    public String getBgColor() {
+        return bgColor;
     }
 
-    public String getBackgroundColor() {
-        return backgroundColor;
-    }
-
-    public void setBackgroundColor(String backgroundColor) {
-        this.backgroundColor = backgroundColor;
-    }
-
-    public int getFontSize() {
+    public String getFontSize() {
         return fontSize;
     }
 
-    public void setFontSize(int fontSize) {
-        this.fontSize = fontSize;
+    public String getCodeLanguage() {
+        return codeLanguage;
     }
 
-    public String getAlign() {
-        return align;
-    }
-
-    public void setAlign(String align) {
-        this.align = align;
+    public String getFontFamily() {
+        return fontFamily;
     }
 
     public int getIndent() {
         return indent;
     }
 
-    public void setIndent(int indent) {
-        this.indent = indent;
+    public String getAlign() {
+        return align;
     }
 
     public String getHighlight() {
         return highlight;
     }
-
-    public void setHighlight(String highlight) {
-        this.highlight = highlight;
-    }
-
-    public String getBlockName() {
-        return blockName;
-    }
-
-    public void setBlockName(String blockName) {
-        this.blockName = blockName;
-    }
-
-    public int getListIntent() {
-        return listIntent;
-    }
-
-    public void setListIntent(int listIntent) {
-        this.listIntent = listIntent;
-    }
-
-    public String getListType() {
-        return listType;
-    }
-
-    public void setListType(String listType) {
-        this.listType = listType;
-    }
-
-    public String getListStyle() {
-        return listStyle;
-    }
-
-    public void setListStyle(String listStyle) {
-        this.listStyle = listStyle;
-    }
-
-
 }

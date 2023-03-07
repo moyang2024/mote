@@ -73,13 +73,6 @@ public interface IWebViewInterface {
 
 
     /**
-     * 文字高亮颜色
-     *
-     * @param colorMarker yellowMarker等
-     */
-    void highLightMarker(String colorMarker);
-
-    /**
      * 段落文字字号
      *
      * @param size 字号大小
@@ -150,16 +143,6 @@ public interface IWebViewInterface {
      * 项目符号-...
      */
     void bulletedList();
-
-    /**
-     * 项目符号-缩进adc
-     */
-    void indentList();
-
-    /**
-     * 项目符号-取消缩进
-     */
-    void outdentList();
 
     /**
      * 操作撤销
