@@ -4,7 +4,6 @@ import static com.moyang.commons.constant.Constants.IntentKey.EDIT_STATUS;
 import static com.moyang.commons.constant.Constants.IntentKey.NOTE_UUID;
 import static com.moyang.commons.constant.Constants.NoteEditStatus.EDIT;
 import static com.moyang.commons.constant.Constants.NoteEditStatus.SHOW_DETAIL;
-import static com.moyang.mote.commons.ElementConstants.ELEMENT_TYPE_IMG;
 import static com.moyang.mote.edit.image.ImageHelper.TAKE_PHOTO_TMP_FILENAME;
 import static com.moyang.mote.utils.MoUtils.MOTE_AUTHORITY;
 
@@ -301,11 +300,9 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
         assert toFile != null;
         Uri uri = FileProvider.getUriForFile(getContext(), MOTE_AUTHORITY, toFile);
         Log.i(TAG, "addImage uri == " + uri);
-        ImageElement imageElement = new ImageElement();
-        imageElement.setUuid(MoUtils.getImageUuid(imageFileName));
+        String uuid = MoUtils.getImageUuid(imageFileName);
+        ImageElement imageElement = new ImageElement(uuid, uri.toString());
         Log.i(TAG, "addImage getImageUuid == " + MoUtils.getImageUuid(imageFileName));
-        imageElement.setUrl(uri.toString());
-        imageElement.setType(ELEMENT_TYPE_IMG);
         if (mWebViewBright != null) {
             mWebViewBright.addImage(imageElement);
         }

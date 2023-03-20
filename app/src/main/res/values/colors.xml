@@ -13,6 +13,7 @@
     <color name="color_yellow">#FFEB3B</color>
     <color name="color_green">#4CAF50</color>
     <color name="color_blue">#2196f3</color>
+    <color name="color_purple">#9242F3</color>
     <color name="color_grey">#9E9E9E</color>
     <color name="color_grey_dark">#616161</color>
     <color name="color_grey_light">#F5F5F5</color>
@@ -29,4 +30,6 @@
     <color name="color_4a5a64">#4A5A64</color>
     <color name="color_4f636c">#4F636C</color>
     <color name="color_929ea4">#929EA4</color>
+
+    <color name="color_bg">#FFFFFFFF</color>
 </resources>

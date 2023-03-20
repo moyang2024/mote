@@ -3,18 +3,28 @@ package com.moyang.mote.home;
 import android.content.Context;
 import android.util.Log;
 import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.Toast;
 
-import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.annotation.NonNull;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.moyang.mote.BR;
 import com.moyang.mote.R;
 import com.moyang.mote.base.BaseFragment;
-import com.moyang.mote.commons.CommonAdapter;
+import com.moyang.mote.commons.CommonViewHolder;
 import com.moyang.mote.databinding.FragmentMoteHomeBinding;
 import com.moyang.mote.db.modao.bean.NoteBean;
+import com.moyang.mote.db.modao.bean.NoteListItem;
 import com.moyang.mote.edit.MoteEditActivity;
+import com.moyang.mote.home.notelist.MoteListAdapter;
+import com.moyang.mote.ui.SwipeItemLayout;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * @author moyang
@@ -56,27 +66,57 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
     }
 
     private void initRecyclerView() {
-        CommonAdapter<NoteBean> commonAdapter = new CommonAdapter<NoteBean>(R.layout.mo_note_list_item, BR.NoteItem) {
+
+        MoteListAdapter<NoteListItem> moteListAdapter = new MoteListAdapter<>(R.layout.mo_note_list_item, BR.NoteItem){
             @Override
-            public void addListener(View root, NoteBean itemData, int position) {
-                super.addListener(root, itemData, position);
-                ConstraintLayout listItem = root.findViewById(R.id.note_item);
-                listItem.setOnClickListener(listener -> {
-                    mProxyClick.showNote(itemData);
+            public void addListener(@NonNull View root, @NonNull NoteListItem itemData, int position) {
+                SwipeItemLayout listItemContainer = root.findViewById(R.id.note_item_container);
+                // listItemContainer 不能设置事件监听
+                LinearLayout linearLayout = listItemContainer.findViewById(R.id.note_item);
+                linearLayout.setOnClickListener(listener -> {
+                    // 如果有侧滑的item,则关闭侧滑的item
+                    if (this.hasSwipedItem()) {
+                        this.closeSwipedItem();
+                    } else {
+                        mProxyClick.showNote(itemData);
+                    }
                 });
-                listItem.setOnLongClickListener(v -> {
+                ImageView delete = listItemContainer.findViewById(R.id.delete_note_item);
+                delete.setOnClickListener(listener -> {
                     mViewModel.deleteNoteById(itemData.id);
-                    return true;
+                });
+                ImageView share = listItemContainer.findViewById(R.id.share_note_item);
+                share.setOnClickListener(listener -> {
+                    Toast.makeText(getContext(), R.string.not_support_the_function, Toast.LENGTH_LONG).show();
+                });
+                ImageView fold = listItemContainer.findViewById(R.id.fold_note_item);
+                fold.setOnClickListener(listener -> {
+                    Toast.makeText(getContext(), R.string.not_support_the_function, Toast.LENGTH_LONG).show();
+                });
+                ImageView top = listItemContainer.findViewById(R.id.top_note_item);
+                top.setOnClickListener(listener -> {
+                    Toast.makeText(getContext(), R.string.not_support_the_function, Toast.LENGTH_LONG).show();
                 });
             }
         };
-        mDataBinding.recyclerNoteList.setAdapter(commonAdapter);
+        mDataBinding.recyclerNoteList.setAdapter(moteListAdapter);
         mDataBinding.recyclerNoteList.setLayoutManager(new LinearLayoutManager(getContext()));
         // 监听数据库变化,更新笔记列表
         mViewModel.getNoteList().observe(getViewLifecycleOwner(), list -> {
             Log.i(TAG, "getNoteList observe onChanged");
-            commonAdapter.onItemDataChanged(list);
+            List<NoteListItem> noteListItemList = new ArrayList<>();
+            for (NoteBean listItem : list) {
+                NoteListItem noteListItem = new NoteListItem();
+                noteListItem.buildFromNote(listItem);
+                noteListItemList.add(noteListItem);
+            }
+            moteListAdapter.onItemDataChanged(noteListItemList);
+            // addSwipeListener(commonAdapter, list);
         });
+    }
+
+    private void addSwipeListener(RecyclerView.Adapter<CommonViewHolder> commonAdapter, List<?> mDataList) {
+
     }
 
     public class ProxyClick {

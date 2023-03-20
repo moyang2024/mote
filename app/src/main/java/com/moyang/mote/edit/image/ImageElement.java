@@ -1,5 +1,7 @@
 package com.moyang.mote.edit.image;
 
+import static com.moyang.mote.commons.ElementConstants.IMAGE_ELEMENT_TYPE_DEFAULT;
+
 /**
  * @Description: 图片元素
  * @author: moyang
@@ -9,11 +11,26 @@ public class ImageElement {
 
     private String uuid;
 
-    private String url;
+    private String src;
 
-    private String type;
+    private String subType;
 
-    private String altText = "img";
+    private String altText;
+
+    public ImageElement(String uuid, String src) {
+        this(uuid, src, IMAGE_ELEMENT_TYPE_DEFAULT);
+    }
+
+    public ImageElement(String uuid, String src, String subType) {
+        this(uuid, src, subType, "");
+    }
+
+    public ImageElement(String uuid, String src, String subType, String altText) {
+        this.uuid = uuid;
+        this.src = src;
+        this.subType = subType;
+        this.altText = altText;
+    }
 
     public String getUuid() {
         return uuid;
@@ -23,20 +40,20 @@ public class ImageElement {
         this.uuid = uuid;
     }
 
-    public String getUrl() {
-        return url;
+    public String getSrc() {
+        return src;
     }
 
-    public void setUrl(String url) {
-        this.url = url;
+    public void setSrc(String src) {
+        this.src = src;
     }
 
-    public String getType() {
-        return type;
+    public String getSubType() {
+        return subType;
     }
 
-    public void setType(String type) {
-        this.type = type;
+    public void setSubType(String subType) {
+        this.subType = subType;
     }
 
     public String getAltText() {

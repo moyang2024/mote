@@ -1,0 +1,53 @@
+package com.moyang.mote.db.modao.bean;
+
+import com.moyang.mote.commons.ItemConstants;
+
+/**
+ * @Description: 列表展示的item
+ * @author: moyang
+ * @date: 2023/3/10 0:13
+ */
+public class NoteListItem extends NoteBean {
+
+    private int itemType;
+
+    private String headTitle;
+
+    public int getItemType() {
+        return itemType;
+    }
+
+    public void setItemType(int itemType) {
+        this.itemType = itemType;
+    }
+
+    public String getHeadTitle() {
+        return headTitle;
+    }
+
+    public void setHeadTitle(String headTitle) {
+        this.headTitle = headTitle;
+    }
+    
+    public void buildFromNote(NoteBean bean) {
+        if (bean != null) {
+            this.id = bean.id;
+            this.uuid = bean.uuid;
+            this.title = bean.title;
+            this.htmlContent = bean.htmlContent;
+            this.foldId = bean.foldId;
+            this.foldName = bean.foldName;
+            this.noteType = bean.noteType;
+            this.sortIndex = bean.sortIndex;
+            this.checkListCount = bean.checkListCount;
+            this.plaintextCount = bean.plaintextCount;
+            this.imageCount = bean.imageCount;
+            this.tableCount = bean.tableCount;
+            this.hasFavorite = bean.hasFavorite;
+            this.createTime = bean.createTime;
+            this.updateTime = bean.updateTime;
+            this.deleted = bean.deleted;
+            this.itemType = ItemConstants.ITEM_TYPE_NOTE;
+        }
+    }
+}

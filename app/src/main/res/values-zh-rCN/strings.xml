@@ -34,4 +34,8 @@
     <string name="black_desc">黑色</string>
     <string name="take_photo">拍照</string>
     <string name="gallery">图库</string>
+    <string name="note_thumbnail_desc">笔记的缩略图</string>
+    <string name="share_note">分享笔记</string>
+    <string name="mark_top">置顶</string>
+    <string name="not_support_the_function">该功能暂不支持,预计下个版本完成!</string>
 </resources>

@@ -20,7 +20,7 @@ import java.util.List;
 public class CommonAdapter<T> extends RecyclerView.Adapter<CommonViewHolder> {
 
 
-    private List<T> mList;
+    protected List<T> mList;
     /**
      * 布局id
      */
@@ -51,6 +51,14 @@ public class CommonAdapter<T> extends RecyclerView.Adapter<CommonViewHolder> {
         this.mList = list;
         this.defaultLayout = defaultLayout;
         this.brId = brId;
+    }
+
+    /**
+     * 获取全部数据
+     * @return list
+     */
+    public List<T> getDataList() {
+        return mList;
     }
 
     /**

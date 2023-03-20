@@ -19,6 +19,8 @@ public class MoteHomeViewModel extends BaseViewModel {
 
     private MutableLiveData<Long> mFolderId;
 
+    private MutableLiveData<String> mFolderName;
+
     private MutableLiveData<List<NoteBean>> mHomeNoteList;
 
     private final NoteRepository mNoteRepository;
@@ -61,5 +63,9 @@ public class MoteHomeViewModel extends BaseViewModel {
                 mNoteRepository.updateNoteDeletedById(noteId);
             }
         });
+    }
+
+    public String getFolderName() {
+        return "文件夹";
     }
 }

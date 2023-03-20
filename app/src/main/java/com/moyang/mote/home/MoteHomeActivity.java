@@ -29,4 +29,9 @@ public class MoteHomeActivity extends BaseActivity {
         transaction.replace(R.id.fragment_container, mHomeFragment);
         transaction.commit();
     }
+
+    @Override
+    protected boolean isNoActionBar() {
+        return true;
+    }
 }

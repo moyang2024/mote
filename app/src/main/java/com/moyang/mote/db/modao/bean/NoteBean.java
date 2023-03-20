@@ -47,4 +47,8 @@ public class NoteBean extends EntityNote {
         this.updateTime = now;
         this.deleted = NO;
     }
+
+    public String formatUpdateDate() {
+        return "2022/1/8";
+    }
 }

@@ -6,4 +6,8 @@
     <dimen name="ic_menu_btn_size">24dp</dimen>
     <dimen name="ic_font_btn_size">24dp</dimen>
     <dimen name="ic_toolbar_btn_size">24dp</dimen>
+    <dimen name="title_small_h3">18sp</dimen>
+    <dimen name="dimen_8">8dp</dimen>
+    <dimen name="dimen_note_item_icon">36dp</dimen>
+    <dimen name="dimen_10">10dp</dimen>
 </resources>

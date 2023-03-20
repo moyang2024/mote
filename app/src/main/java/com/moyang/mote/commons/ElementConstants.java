@@ -7,6 +7,6 @@ package com.moyang.mote.commons;
  */
 public class ElementConstants {
 
-    public static final String ELEMENT_TYPE_IMG = "img";
+    public static final String IMAGE_ELEMENT_TYPE_DEFAULT = "img";
 
 }
