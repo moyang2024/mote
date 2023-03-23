@@ -7,6 +7,8 @@ package com.moyang.commons.constant;
  */
 public class TextStyleConstants {
 
+    public static final int TEXT_DEFAULT_COLOR = -1;
+
     public static final int TEXT_RED = 0;
 
     public static final int TEXT_ORANGE = 1;

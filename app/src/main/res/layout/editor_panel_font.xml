@@ -28,6 +28,7 @@
                 android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_weight="1"
+                android:focusable="false"
                 android:contentDescription="@string/bold_desc"
                 android:onClick="@{() -> click.clickTextBold()}"
                 android:src="@drawable/select_bold" />
@@ -37,6 +38,7 @@
                 android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_weight="1"
+                android:focusable="false"
                 android:contentDescription="@string/italic_desc"
                 android:onClick="@{() -> click.clickTextItalic()}"
                 android:src="@drawable/select_italic" />
@@ -46,6 +48,7 @@
                 android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_weight="1"
+                android:focusable="false"
                 android:contentDescription="@string/underline_desc"
                 android:onClick="@{() -> click.clickTextUnderline()}"
                 android:src="@drawable/select_underline" />
@@ -55,6 +58,7 @@
                 android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_weight="1"
+                android:focusable="false"
                 android:contentDescription="@string/strikethrough_desc"
                 android:onClick="@{() -> click.clickTextStrikethrough()}"
                 android:src="@drawable/select_strikethrough" />
@@ -64,6 +68,7 @@
                 android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_weight="1"
+                android:focusable="false"
                 android:contentDescription="@string/bg_color_desc"
                 android:onClick="@{() -> click.clickTextMarkerColor(TextStyleConstants.BACK_ACTIVE)}"
                 android:src="@drawable/select_bg_color" />
@@ -79,6 +84,7 @@
                 android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_weight="1"
+                android:focusable="false"
                 android:contentDescription="@string/h1_desc"
                 android:onClick="@{() -> click.clickTextHeading(TextStyleConstants.H1)}"
                 android:src="@drawable/select_h1" />
@@ -87,6 +93,7 @@
                 android:id="@+id/text_h2"
                 android:layout_width="0dp"
                 android:layout_height="24dp"
+                android:focusable="false"
                 android:layout_weight="1"
                 android:contentDescription="@string/h2_desc"
                 android:onClick="@{() -> click.clickTextHeading(TextStyleConstants.H2)}"
@@ -97,6 +104,7 @@
                 android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_weight="1"
+                android:focusable="false"
                 android:contentDescription="@string/h3_desc"
                 android:onClick="@{() -> click.clickTextHeading(TextStyleConstants.H3)}"
                 android:src="@drawable/select_h3" />
@@ -106,6 +114,7 @@
                 android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_weight="1"
+                android:focusable="false"
                 android:contentDescription="@string/h4_desc"
                 android:onClick="@{() -> click.clickTextHeading(TextStyleConstants.H4)}"
                 android:src="@drawable/select_h4" />
@@ -115,10 +124,11 @@
                 android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_weight="1"
+                android:focusable="false"
                 android:gravity="center"
                 android:text="@string/text_normal"
                 android:onClick="@{() -> click.clickTextHeading(TextStyleConstants.TEXT_PARAGRAPH)}"
-                android:textColor="@color/color_black"
+                android:textColor="@drawable/paragraph_select_color"
                 android:textSize="16sp" />
         </LinearLayout>
 
@@ -132,6 +142,9 @@
                 android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_weight="1"
+                android:focusable="false"
+                android:background="@android:color/white"
+                android:scaleType="center"
                 android:contentDescription="@string/red_desc"
                 android:onClick="@{() -> click.clickTextForeColor(TextStyleConstants.TEXT_RED)}"
                 android:src="@drawable/select_red" />
@@ -141,6 +154,9 @@
                 android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_weight="1"
+                android:focusable="false"
+                android:background="@android:color/white"
+                android:scaleType="center"
                 android:contentDescription="@string/orange_desc"
                 android:onClick="@{() -> click.clickTextForeColor(TextStyleConstants.TEXT_ORANGE)}"
                 android:src="@drawable/select_orange" />
@@ -150,7 +166,10 @@
                 android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_weight="1"
+                android:background="@android:color/white"
                 android:contentDescription="@string/yellow_desc"
+                android:focusable="false"
+                android:scaleType="center"
                 android:onClick="@{() -> click.clickTextForeColor(TextStyleConstants.TEXT_YELLOW)}"
                 android:src="@drawable/select_yellow" />
 
@@ -159,16 +178,22 @@
                 android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_weight="1"
+                android:background="@android:color/white"
                 android:contentDescription="@string/green_desc"
+                android:focusable="false"
+                android:scaleType="center"
                 android:onClick="@{() -> click.clickTextForeColor(TextStyleConstants.TEXT_GREEN)}"
                 android:src="@drawable/select_green" />
 
-            <ImageButton
+            <ImageView
                 android:id="@+id/text_color_blue"
                 android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_weight="1"
+                android:background="@android:color/white"
                 android:contentDescription="@string/blue_desc"
+                android:focusable="false"
+                android:scaleType="center"
                 android:onClick="@{() -> click.clickTextForeColor(TextStyleConstants.TEXT_BLUE)}"
                 android:src="@drawable/select_blue" />
 
@@ -177,6 +202,9 @@
                 android:layout_width="0dp"
                 android:layout_height="24dp"
                 android:layout_weight="1"
+                android:background="@android:color/white"
+                android:focusable="false"
+                android:scaleType="center"
                 android:contentDescription="@string/black_desc"
                 android:onClick="@{() -> click.clickTextForeColor(TextStyleConstants.TEXT_BLACK)}"
                 android:src="@drawable/select_black" />

@@ -15,6 +15,7 @@ import static com.moyang.commons.constant.TextStyleConstants.MAX_INDENT;
 import static com.moyang.commons.constant.TextStyleConstants.MAX_LIST_INDENT;
 import static com.moyang.commons.constant.TextStyleConstants.TEXT_BLACK;
 import static com.moyang.commons.constant.TextStyleConstants.TEXT_BLUE;
+import static com.moyang.commons.constant.TextStyleConstants.TEXT_DEFAULT_COLOR;
 import static com.moyang.commons.constant.TextStyleConstants.TEXT_GREEN;
 import static com.moyang.commons.constant.TextStyleConstants.TEXT_ORANGE;
 import static com.moyang.commons.constant.TextStyleConstants.TEXT_PARAGRAPH;
@@ -139,13 +140,13 @@ public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick,
                 ColorUtils.toHexEncoding(mContext.getColor(item))).collect(Collectors.toList());
         String textColor = textStyle.getFontColor();
         int index = colorList.indexOf(textColor);
-        mFontDataBinding.textColorRed.setImageDrawable(null);
         mFontDataBinding.textColorRed.setSelected(TEXT_RED == index);
         mFontDataBinding.textColorOrange.setSelected(TEXT_ORANGE == index);
         mFontDataBinding.textColorYellow.setSelected(TEXT_YELLOW == index);
         mFontDataBinding.textColorGreen.setSelected(TEXT_GREEN == index);
         mFontDataBinding.textColorBlue.setSelected(TEXT_BLUE == index);
-        mFontDataBinding.textColorBlack.setSelected(TEXT_BLACK == index);
+        mFontDataBinding.textColorBlack.setSelected(TEXT_BLACK == index || TEXT_DEFAULT_COLOR == index);
+        mFontDataBinding.textColorRed.invalidate();
     }
 
     private void updateParagraphByTextStyle(TextStyle textStyle) {
@@ -187,6 +188,7 @@ public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick,
                 mFontDataBinding.setViewModel(mTextEditorViewModel);
                 mFontDataBinding.setClick(this);
                 updateFontByTextStyle(textStyle);
+                invalidate();
                 break;
             case Constants.NoteEditMenuIndex.PARAGRAPH:
                 removeAllViews();
@@ -202,7 +204,6 @@ public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick,
                 setCurrentIndex(index);
                 inflate(mContext, R.layout.editor_panel_image, this);
                 mImageDataBinding = DataBindingUtil.inflate(layoutInflater, R.layout.editor_panel_image,this, true);
-                // mImageDataBinding.setViewModel();
                 mImageDataBinding.setClick(this);
                 break;
             case Constants.NoteEditMenuIndex.MORE:

@@ -12,6 +12,7 @@ import android.content.Context;
 import android.util.AttributeSet;
 import android.view.View;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
@@ -32,8 +33,8 @@ public class MoEditorMenu extends LinearLayout implements View.OnClickListener {
 
     private OnEditorMenuClick mEditorMenuClick;
 
-    private ImageButton todoBtn;
-    private ImageButton fontBtn;
+    private ImageView todoBtn;
+    private ImageView fontBtn;
     private ImageButton imageBtn;
     private ImageButton paragraphBtn;
     private ImageButton moreBtn;
@@ -112,7 +113,7 @@ public class MoEditorMenu extends LinearLayout implements View.OnClickListener {
         }
     }
 
-    private void changeSelect(ImageButton btn) {
+    private void changeSelect(ImageView btn) {
         changeUnSelect();
         boolean selected = btn.isSelected();
         btn.setSelected(!selected);
