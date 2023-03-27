@@ -19,6 +19,11 @@ import java.util.UUID;
  */
 public class MoUtils {
 
+    /**
+     * 软键盘拉起与退去时间
+     */
+    public static final int SOFT_INPUT_TIME = 200;
+
     public static final String MOTE_AUTHORITY = "com.moyang.mote.fileProvider";
 
     private static final String TAG = "MoUtils";
@@ -30,6 +35,8 @@ public class MoUtils {
     private static final String IMG_NAME_PRE = "img";
 
     private static final String IMG_TYPE_JPG = ".jpg";
+
+
     /**
      * 隐藏键盘
      */

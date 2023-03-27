@@ -22,6 +22,7 @@ import static com.moyang.commons.constant.TextStyleConstants.TEXT_PARAGRAPH;
 import static com.moyang.commons.constant.TextStyleConstants.TEXT_RED;
 import static com.moyang.commons.constant.TextStyleConstants.TEXT_YELLOW;
 import static com.moyang.mote.permission.PermissionHelper.REQUEST_CODE_CAMERA;
+import static com.moyang.mote.utils.MoUtils.SOFT_INPUT_TIME;
 
 import android.Manifest;
 import android.app.Activity;
@@ -39,6 +40,7 @@ import androidx.core.content.ContextCompat;
 import androidx.databinding.DataBindingUtil;
 import androidx.lifecycle.LifecycleOwner;
 
+import com.moyang.commons.async.ThreadManager;
 import com.moyang.commons.constant.Constants;
 import com.moyang.commons.utils.ColorUtils;
 import com.moyang.mote.R;
@@ -227,7 +229,7 @@ public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick,
             MoUtils.showSoftInput();
         } else {
             MoUtils.hideSoftInput();
-            setVisibility(VISIBLE);
+            ThreadManager.getInstance().runOnMainDelay(() -> setVisibility(VISIBLE), SOFT_INPUT_TIME);
             mCurrentOpenIndex = index;
         }
     }

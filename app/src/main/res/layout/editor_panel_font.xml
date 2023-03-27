@@ -16,6 +16,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="@dimen/editor_panel_height"
+        android:paddingTop="@dimen/dimen_16"
         android:orientation="vertical">
 
         <LinearLayout

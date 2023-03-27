@@ -59,7 +59,7 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
     }
 
     private String enUnicode(String content) {
-        return StringEscapeUtils.escapeEcmaScript(content);
+        return StringEscapeUtils.escapeJava(content);
     }
 
     @Override

@@ -16,6 +16,7 @@
         android:layout_height="60dp"
         android:columnCount="4"
         android:layout_gravity="center"
+        android:paddingTop="@dimen/dimen_16"
         android:paddingHorizontal="24dp"
         android:orientation="horizontal">
 
@@ -23,8 +24,9 @@
             android:id="@+id/take_photo"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:layout_marginHorizontal="@dimen/dimen_12"
-            android:layout_gravity="center">
+            android:layout_columnSpan="2"
+            android:layout_marginStart="@dimen/dimen_60"
+            android:layout_gravity="fill">
 
             <ImageView
                 android:id="@+id/take_photo_img"
@@ -46,8 +48,9 @@
             android:id="@+id/gallery"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:layout_marginHorizontal="@dimen/dimen_12"
-            android:layout_gravity="center">
+            android:layout_columnSpan="2"
+            android:layout_marginStart="@dimen/dimen_60"
+            android:layout_gravity="fill">
 
             <ImageView
                 android:id="@+id/gallery_img"

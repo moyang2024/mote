@@ -37,8 +37,9 @@
         <com.moyang.mote.ui.MoEditorMenu
             android:id="@+id/mo_editor_menu"
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
+            android:layout_height="@dimen/dimen_edit_menu_height"
             android:clickable="true"
+            android:background="@color/color_menu_bg"
             android:focusable="false"/>
 
         <com.moyang.mote.ui.MoEditorMenuPanel
