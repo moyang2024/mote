@@ -36,6 +36,7 @@ public final class Constants {
 
     public static final class ActivityResult {
         public static final int CODE_TAKE_PHOTO = 1;
+        public static final int CODE_SELECT_PICTURE = 2;
     }
 
 }

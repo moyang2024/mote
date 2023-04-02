@@ -26,6 +26,7 @@
             android:layout_height="48dp"
             android:layout_columnSpan="2"
             android:layout_marginStart="@dimen/dimen_60"
+            android:onClick="@{() -> click.clickTakePhoto()}"
             android:layout_gravity="fill">
 
             <ImageView
@@ -33,7 +34,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:src="@drawable/ic_take_photo"
-                android:onClick="@{() -> click.clickTakePhoto()}"
                 android:contentDescription="@string/take_photo" />
 
             <TextView
@@ -50,6 +50,7 @@
             android:layout_height="48dp"
             android:layout_columnSpan="2"
             android:layout_marginStart="@dimen/dimen_60"
+            android:onClick="@{() -> click.clickGallery()}"
             android:layout_gravity="fill">
 
             <ImageView
@@ -57,7 +58,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:src="@drawable/ic_gallery"
-                android:onClick="@{() -> click.clickGallery()}"
                 android:contentDescription="@string/gallery" />
 
             <TextView

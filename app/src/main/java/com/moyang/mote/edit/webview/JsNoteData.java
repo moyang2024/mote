@@ -1,6 +1,6 @@
 package com.moyang.mote.edit.webview;
 
-import android.text.TextUtils;
+import com.moyang.mote.db.modao.bean.MoElementInfo;
 
 /**
  * @Description: js业务数据对象
@@ -11,7 +11,11 @@ public class JsNoteData {
 
     private String plainText;
 
+    private String json;
+
     private String html;
+
+    private MoElementInfo elementInfo;
 
     public String getPlainText() {
         return plainText;
@@ -21,21 +25,11 @@ public class JsNoteData {
         return html;
     }
 
-    public String getTitle() {
-        String title = "";
-        if (TextUtils.isEmpty(plainText)) {
-            return title;
-        }
-        String[] paras = plainText.split("\n\n+");
-        if (paras.length == 0) {
-            return title;
-        }
-        if (!TextUtils.isEmpty(paras[0])) {
-            return paras[0];
-        }
-        if (paras.length == 1) {
-            return title;
-        }
-        return paras[1];
+    public String getJson() {
+        return json;
+    }
+
+    public MoElementInfo getElementInfo() {
+        return elementInfo;
     }
 }

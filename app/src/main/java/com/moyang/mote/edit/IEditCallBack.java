@@ -8,9 +8,10 @@ package com.moyang.mote.edit;
 public interface IEditCallBack {
 
     /**
-     * 添加笔记数据变化监听
+     * 渲染笔记数据
+     * @param json Moditor editor state
      */
-    void addNoteObserve();
+    void renderMoEditor(String json);
 
     /**
      * 更改编辑状态
@@ -34,4 +35,21 @@ public interface IEditCallBack {
      * @param textStyle 文本样式
      */
     void onTextStyleChange(String textStyle);
+
+    /**
+     * 撤销恢复栈变化
+     * @param isCanUndo 是否可以撤销
+     */
+    void onUndoChange(boolean isCanUndo);
+
+    /**
+     * 撤销恢复栈变化
+     * @param isCanRedo 是否可以恢复
+     */
+    void onRedoChange(boolean isCanRedo);
+
+    /**
+     * 点击编辑区
+     */
+    void onClickEditor();
 }

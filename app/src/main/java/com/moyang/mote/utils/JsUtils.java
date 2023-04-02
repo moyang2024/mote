@@ -3,6 +3,7 @@ package com.moyang.mote.utils;
 import android.text.TextUtils;
 import android.util.Log;
 
+import com.moyang.mote.db.modao.bean.MoElementInfo;
 import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.edit.webview.JsNoteData;
 
@@ -28,8 +29,26 @@ public class JsUtils {
         if (noteData == null) {
             return noteBean;
         }
+        MoElementInfo elementInfo = noteData.getElementInfo();
+        String plainText = noteData.getPlainText();
+        // 笔记标题
+        noteBean.title = MoDataUtils.getTitle(plainText);
+        // 笔记纯文本内容
+        noteBean.plainText = plainText;
+        // 笔记json格式内容
+        noteBean.jsonContent = noteData.getJson();
+        // 笔记富文本内容
         noteBean.htmlContent = noteData.getHtml();
-        noteBean.title = noteData.getTitle();
+
+        if (elementInfo != null) {
+            // 纯文本个数
+            noteBean.textCount = elementInfo.getTextCount();
+            // 图片个数
+            noteBean.imageCount = elementInfo.getImageCount();
+            // 清单个数
+            noteBean.checkListCount = elementInfo.getCheckListCount();
+        }
+
         return noteBean;
     }
 

@@ -8,11 +8,11 @@ import static com.moyang.mote.edit.image.ImageHelper.TAKE_PHOTO_TMP_FILENAME;
 import static com.moyang.mote.utils.MoUtils.MOTE_AUTHORITY;
 
 import android.app.Activity;
+import android.content.ClipData;
 import android.content.Intent;
 import android.net.Uri;
 import android.text.TextUtils;
 import android.util.Log;
-import android.view.DragEvent;
 import android.view.View;
 
 import androidx.annotation.MainThread;
@@ -26,8 +26,8 @@ import com.moyang.mote.commons.manager.KeyBoardListener;
 import com.moyang.mote.commons.manager.MoActivityManager;
 import com.moyang.mote.databinding.FragmentMoteEditBinding;
 import com.moyang.mote.edit.image.ImageElement;
+import com.moyang.mote.edit.image.ImageHelper;
 import com.moyang.mote.edit.text.TextStyle;
-import com.moyang.mote.edit.undo.UndoRedoViewModel;
 import com.moyang.mote.edit.webview.IWebViewInterface;
 import com.moyang.mote.edit.webview.WebViewBright;
 import com.moyang.mote.utils.FileUtils;
@@ -35,11 +35,14 @@ import com.moyang.mote.utils.MoUtils;
 import com.moyang.mote.utils.MsonUtils;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * @author moyang
  */
-public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteEditViewModel> implements IEditCallBack,OnEditorMenuClick {
+public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteEditViewModel>
+        implements IEditCallBack,OnEditorMenuClick {
 
     private static final String TAG = "MoteEditFragment";
 
@@ -49,7 +52,7 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
 
     private int mCurrentEditMode;
 
-    private UndoRedoViewModel mUndoRedoViewModel;
+
 
     public static MoteEditFragment newInstance() {
         return new MoteEditFragment();
@@ -97,6 +100,7 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
     private void changeEditMode(int editMode) {
         Log.i(TAG, "changeEditMode " + editMode);
         mCurrentEditMode = editMode;
+        mDataBinding.moToolbar.showAppToolBar(isEditStatus());
         if (isEditStatus()) {
             mDataBinding.moWebView.requestFocus();
             mDataBinding.moEditorMenu.setVisibility(View.VISIBLE);
@@ -133,13 +137,31 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
         mViewModel.getTextEditorViewModel().getTextStyleLiveData().postValue(textStyle);
     }
 
+    @Override
+    public void onUndoChange(boolean isCanUndo) {
+         mDataBinding.moToolbar.refreshUndo(isCanUndo);
+    }
+
+    @Override
+    public void onRedoChange(boolean isCanRedo) {
+         mDataBinding.moToolbar.refreshRedo(isCanRedo);
+    }
+
+    @Override
+    public void onClickEditor() {
+        if (mDataBinding.moEditorPanel.isOpened()) {
+            mDataBinding.moEditorPanel.openOrClose(Constants.NoteEditMenuIndex.DEFAULT);
+            mDataBinding.moEditorMenu.reset();
+        }
+    }
+
     private void initWebView() {
-        mDataBinding.moWebView.setOnDragListener(new View.OnDragListener() {
-            @Override
-            public boolean onDrag(View v, DragEvent event) {
-                return false;
-            }
-        });
+//        mDataBinding.moWebView.setOnDragListener(new View.OnDragListener() {
+//            @Override
+//            public boolean onDrag(View v, DragEvent event) {
+//                return false;
+//            }
+//        });
     }
 
     private void initEditor() {
@@ -155,7 +177,6 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
 
     private void openNote(String uuid) {
         mViewModel.loadNoteByUuid(uuid);
-        addNoteObserve();
     }
 
     private void createNote() {
@@ -166,13 +187,11 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
     }
 
     @Override
-    public void addNoteObserve() {
-        mViewModel.getNoteLiveData().observe(getViewLifecycleOwner(), note -> {
-            // 笔记内容变化更新UI
-            Log.i(TAG ,"getNoteLiveData observe change note === " + MsonUtils.getJson(note));
-            mDataBinding.moWebView.setPageListener(() -> {
-                mWebViewBright.renderMote(!isEditStatus(), note.htmlContent);
-            });
+    public void renderMoEditor(String jsonContent) {
+        // 笔记内容变化更新UI
+        Log.i(TAG ,"renderMoEditor jsonContent === " + jsonContent);
+        mDataBinding.moWebView.setPageListener(() -> {
+            mWebViewBright.renderMote(!isEditStatus(), jsonContent);
         });
     }
 
@@ -181,8 +200,7 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
     }
 
     private void initToolBar() {
-        mDataBinding.moToolbar.initAtEdit(this);
-        mUndoRedoViewModel = new UndoRedoViewModel();
+        mDataBinding.moToolbar.initAtEdit(this, mViewModel.getUndoRedoViewModel(), getViewLifecycleOwner());
     }
 
 
@@ -198,10 +216,6 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
         keyBoardListener = new KeyBoardListener(currentActivity);
         keyBoardListener.setOnKeyBoardChangeListener((isShow, keyBoardHeight) -> {
             Log.i(TAG, "isShow: " + isShow + " keyBoardHeight:" + keyBoardHeight);
-            if (isShow) {
-                mDataBinding.moEditorPanel.openOrClose(Constants.NoteEditMenuIndex.DEFAULT);
-                mDataBinding.moEditorMenu.reset();
-            }
         });
     }
 
@@ -283,6 +297,11 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
         mWebViewBright.redo();
     }
 
+    @Override
+    public void clickShare() {
+
+    }
+
     /**
      * 打开相机拍照完成回调
      */
@@ -306,5 +325,33 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
         if (mWebViewBright != null) {
             mWebViewBright.addImage(imageElement);
         }
+    }
+
+    public void onSelectPictureSuccess(Intent data) {
+        if (data == null || data.getClipData() == null) {
+            return;
+        }
+        ClipData clipData = data.getClipData();
+        int itemCount = clipData.getItemCount();
+        List<Uri> uris = new ArrayList<>(itemCount);
+        for (int i = 0; i < itemCount; i++) {
+            ClipData.Item item = clipData.getItemAt(i);
+            Uri itemUri = item.getUri();
+            if (MoUtils.isAvailableUri(itemUri)) {
+                uris.add(itemUri);
+            }
+        }
+        String noteUuid = mViewModel.getNoteUuid();
+        ImageHelper.startAddImages(noteUuid, uris, resultList -> {
+            // 添加图片到笔记
+            List<ImageElement> imageElementList = new ArrayList<>();
+            for (ImageHelper.ImageTaskResult result : resultList) {
+                ImageElement imageElement = new ImageElement(result.getImgUuid(), result.getUri().toString());
+                imageElementList.add(imageElement);
+            }
+            if (mWebViewBright != null) {
+                mWebViewBright.addImageList(imageElementList);
+            }
+        });
     }
 }

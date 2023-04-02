@@ -29,4 +29,23 @@ public interface IJsCallback {
      * @param textStyle 文本样式
      */
     void onTextStyleChange(String textStyle);
+
+    /**
+     * 撤销栈变化
+     * @param isEnable 是否可以撤销
+     */
+    void onUndoStackChange(boolean isEnable);
+
+    /**
+     * 恢复栈变化
+     * @param isEnable 是否可以恢复
+     */
+    void onRedoStackChange(boolean isEnable);
+
+
+    /**
+     * 点击编辑器回调
+     */
+    void onClickEditor();
+
 }

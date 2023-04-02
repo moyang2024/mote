@@ -2,12 +2,15 @@ package com.moyang.mote.ui;
 
 import android.content.Context;
 import android.util.AttributeSet;
+import android.util.Log;
 import android.view.View;
 
 import androidx.appcompat.widget.Toolbar;
+import androidx.lifecycle.LifecycleOwner;
 
 import com.moyang.mote.R;
 import com.moyang.mote.edit.OnEditorMenuClick;
+import com.moyang.mote.edit.undo.UndoRedoViewModel;
 
 /**
  * @Description: 墨阳笔记自定义toolbar
@@ -16,6 +19,7 @@ import com.moyang.mote.edit.OnEditorMenuClick;
  */
 public class MoToolBar extends Toolbar {
 
+    private View mShareView;
     private View mUndoView;
     private View mRedoView;
 
@@ -25,23 +29,36 @@ public class MoToolBar extends Toolbar {
         super(context, attrs);
     }
 
-    public void initAtEdit(OnEditorMenuClick editorMenuClick) {
+    public void initAtEdit(OnEditorMenuClick editorMenuClick, UndoRedoViewModel undoRedoViewModel,
+                           LifecycleOwner viewLifecycleOwner) {
         inflateMenu(R.menu.toolbar_menu);
         this.mEditorMenuClick = editorMenuClick;
         initView();
     }
 
     private void initView() {
+        mShareView = findViewById(R.id.menu_share);
         mUndoView = findViewById(R.id.menu_undo);
         mRedoView = findViewById(R.id.menu_redo);
+        mShareView.setOnClickListener(v -> mEditorMenuClick.clickShare());
         mUndoView.setOnClickListener(v -> mEditorMenuClick.clickUndo());
         mRedoView.setOnClickListener(v -> mEditorMenuClick.clickRedo());
         setNavigationIcon(R.drawable.ic_baseline_arrow_back_24);
         setNavigationOnClickListener(v -> mEditorMenuClick.clickBack());
     }
 
-    public void refresh(boolean undoEnable, boolean redoEnable) {
+    public void refreshUndo(boolean undoEnable) {
+        Log.i("moyang99", "refreshUndo undoEnable == " + undoEnable);
         mUndoView.setEnabled(undoEnable);
+    }
+
+    public void refreshRedo(boolean redoEnable) {
+        Log.i("moyang99", "refreshRedo redoEnable == " + redoEnable);
         mRedoView.setEnabled(redoEnable);
+    }
+
+    public void showAppToolBar(boolean isEdit) {
+        mUndoView.setVisibility(isEdit ? VISIBLE : GONE);
+        mRedoView.setVisibility(isEdit ? VISIBLE : GONE);
     }
 }

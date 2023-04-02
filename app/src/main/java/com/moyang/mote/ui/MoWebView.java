@@ -2,7 +2,6 @@ package com.moyang.mote.ui;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
-import android.graphics.Bitmap;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.webkit.ConsoleMessage;
@@ -14,7 +13,6 @@ import android.webkit.WebViewClient;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.lifecycle.LifecycleObserver;
 
 /**
  * @Description: 自定义WebView
@@ -47,11 +45,6 @@ public class MoWebView extends WebView {
         Log.i(TAG, "MoWebView init ... ");
         setHorizontalScrollBarEnabled(false);
         setWebViewClient(new WebViewClient(){
-            @Override
-            public void onPageStarted(WebView view, String url, Bitmap favicon) {
-                Log.i(TAG, "onPageStarted ... ");
-                super.onPageStarted(view, url, favicon);
-            }
 
             @Override
             public void onPageFinished(WebView view, String url) {
@@ -62,19 +55,6 @@ public class MoWebView extends WebView {
                 }
                 super.onPageFinished(view, url);
             }
-
-            @Override
-            public void onLoadResource(WebView view, String url) {
-                Log.i(TAG, "onLoadResource ... ");
-                super.onLoadResource(view, url);
-            }
-
-            @Override
-            public void onPageCommitVisible(WebView view, String url) {
-                Log.i(TAG, "onPageCommitVisible ... ");
-                super.onPageCommitVisible(view, url);
-            }
-
         });
         setWebChromeClient(new WebChromeClient(){
             @Override

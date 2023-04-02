@@ -44,4 +44,5 @@
     <string name="share_note">分享笔记</string>
     <string name="mark_top">置顶</string>
     <string name="not_support_the_function">该功能暂不支持,预计下个版本完成!</string>
+    <string name="menu_more">更多选项</string>
 </resources>

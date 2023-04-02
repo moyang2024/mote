@@ -1,6 +1,7 @@
 package com.moyang.mote.edit;
 
 import static android.content.pm.PackageManager.PERMISSION_GRANTED;
+import static com.moyang.commons.constant.Constants.ActivityResult.CODE_SELECT_PICTURE;
 import static com.moyang.commons.constant.Constants.ActivityResult.CODE_TAKE_PHOTO;
 import static com.moyang.commons.constant.Constants.IntentKey.EDIT_STATUS;
 import static com.moyang.commons.constant.Constants.IntentKey.NEW_NOTE;
@@ -83,6 +84,9 @@ public class MoteEditActivity extends BaseActivity {
                 break;
             case REQUEST_CODE_PHOTO:
                 Log.i(TAG, "requestCode == REQUEST_CODE_PHOTO");
+                if (grantResults[0] == PERMISSION_GRANTED) {
+                    ImageHelper.selectPicture();
+                }
                 break;
             default:
                 break;
@@ -99,10 +103,14 @@ public class MoteEditActivity extends BaseActivity {
         }
         switch (requestCode) {
             case CODE_TAKE_PHOTO:
-                if (data != null) {
-                    Log.i("moyang99", "onActivityResult data == " + data.getData());
+                if (mEditFragment != null) {
+                    mEditFragment.onTakePhotoSuccess();
                 }
-                mEditFragment.onTakePhotoSuccess();
+                break;
+            case CODE_SELECT_PICTURE:
+                if (data != null && mEditFragment != null) {
+                    mEditFragment.onSelectPictureSuccess(data);
+                }
                 break;
             default:
                 break;

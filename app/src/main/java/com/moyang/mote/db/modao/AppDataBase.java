@@ -21,7 +21,7 @@ import com.moyang.mote.db.modao.entity.EntityNote;
  * @author: moyang
  * @date: 2022/8/13 2:07
  */
-@Database(entities = {EntityNote.class, EntityAttachment.class, EntityFolder.class}, version = 2, exportSchema = false)
+@Database(entities = {EntityNote.class, EntityAttachment.class, EntityFolder.class}, version = 3, exportSchema = false)
 public abstract class AppDataBase extends RoomDatabase {
 
     private final static String DATABASE_NAME = "mote";

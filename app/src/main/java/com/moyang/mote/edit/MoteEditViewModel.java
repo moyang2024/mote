@@ -1,23 +1,17 @@
 package com.moyang.mote.edit;
 
-import android.text.TextUtils;
 import android.util.Log;
-
-import androidx.lifecycle.LiveData;
-import androidx.lifecycle.MutableLiveData;
 
 import com.moyang.commons.async.MoAsyncTask;
 import com.moyang.commons.async.ThreadManager;
 import com.moyang.mote.base.BaseViewModel;
 import com.moyang.mote.commons.manager.MoActivityManager;
 import com.moyang.mote.db.modao.bean.NoteBean;
-import com.moyang.mote.db.modao.entity.EntityNote;
 import com.moyang.mote.db.repository.NoteRepository;
 import com.moyang.mote.edit.text.TextEditorViewModel;
+import com.moyang.mote.edit.undo.UndoRedoViewModel;
 import com.moyang.mote.utils.JsUtils;
 import com.moyang.mote.utils.MoUtils;
-
-import java.util.Optional;
 
 /**
  * @author moyang
@@ -26,7 +20,7 @@ public class MoteEditViewModel extends BaseViewModel {
 
     private static final String TAG = "MoteEditViewModel";
 
-    private MutableLiveData<NoteBean> noteLiveData;
+    private NoteBean mNoteData;
 
     private final NoteRepository mNoteRepository;
 
@@ -38,18 +32,21 @@ public class MoteEditViewModel extends BaseViewModel {
 
     private final TextEditorViewModel mTextEditorViewModel;
 
+    private UndoRedoViewModel mUndoRedoViewModel;
+
     public MoteEditViewModel() {
-        noteLiveData = new MutableLiveData<>();
+        mNoteData = new NoteBean();
         mNoteRepository = new NoteRepository();
         mTextEditorViewModel = new TextEditorViewModel();
+        mUndoRedoViewModel = new UndoRedoViewModel();
     }
 
     /**
      * 获取笔记列表数据
      * @return 笔记列表数据
      */
-    public LiveData<NoteBean> getNoteLiveData() {
-        return noteLiveData;
+    public NoteBean getNoteData() {
+        return mNoteData;
     }
 
     public String getNoteUuid() {
@@ -68,12 +65,27 @@ public class MoteEditViewModel extends BaseViewModel {
     public void loadNoteByUuid(String noteUuid) {
         Log.i(TAG, "loadNoteById noteUuid === " + noteUuid);
         this.mNoteUuid = noteUuid;
-        noteLiveData = (MutableLiveData<NoteBean>) mNoteRepository.getNoteLiveDataByUuid(noteUuid);
+        ThreadManager.getInstance().enqueue(new MoAsyncTask<String, NoteBean>(noteUuid) {
+            @Override
+            protected NoteBean doInBackground(String noteUuid) {
+                return mNoteRepository.getNoteByUuid(noteUuid);
+            }
+
+            @Override
+            protected void onPostExecute(NoteBean bean) {
+                super.onPostExecute(bean);
+                mNoteData = bean;
+                if (mEditCallBack != null) {
+                    mEditCallBack.renderMoEditor(getJsonContent(bean));
+                }
+            }
+        });
+
     }
 
-    public void saveNoteWithExit(String json) {
-        final NoteBean noteBean = JsUtils.buildNoteData(json);
-        if (TextUtils.isEmpty(noteBean.htmlContent)) {
+    public void saveNoteWithExit(String jsDataJson) {
+        final NoteBean noteBean = JsUtils.buildNoteData(jsDataJson);
+        if (noteBean.isEmptyContent()) {
             MoActivityManager.getInstance().getCurrentActivity().finish();
             return;
         }
@@ -105,14 +117,19 @@ public class MoteEditViewModel extends BaseViewModel {
         note.foldId = 0;
         note.foldName = "全部笔记";
         note.noteType = "";
-        note.htmlContent = noteBean.htmlContent;
         note.title = noteBean.title;
+        note.plainText = noteBean.plainText;
+        note.jsonContent = noteBean.jsonContent;
+        note.htmlContent = noteBean.htmlContent;
+        note.textCount = noteBean.textCount;
+        note.imageCount = noteBean.imageCount;
+        note.checkListCount = noteBean.checkListCount;
         return mNoteRepository.insertOrReplaceNote(note);
     }
 
-    public void saveNoteWithDone(String json) {
-        final NoteBean noteBean = JsUtils.buildNoteData(json);
-        if (TextUtils.isEmpty(noteBean.htmlContent)) {
+    public void saveNoteWithDone(String jsDataJson) {
+        final NoteBean noteBean = JsUtils.buildNoteData(jsDataJson);
+        if (noteBean.isEmptyContent()) {
             return;
         }
         ThreadManager.getInstance().enqueue(new MoAsyncTask<NoteBean, Long>(noteBean) {
@@ -126,19 +143,13 @@ public class MoteEditViewModel extends BaseViewModel {
                 Log.i(TAG, "saveNoteWithDone finished noteId === "  + noteId);
                 if (mIsAddNote) {
                     mIsAddNote = false;
-                    loadNoteByUuid(mNoteUuid);
-                    // 新建笔记保存后第一次会刷新livedata监听
-                    if (mEditCallBack != null) {
-                        mEditCallBack.addNoteObserve();
-                    }
                 }
             }
         });
     }
 
-    public String getNoteHtmlContent() {
-        EntityNote value = noteLiveData.getValue();
-        return Optional.ofNullable(value).isPresent() ? value.htmlContent : "";
+    private String getJsonContent(NoteBean noteBean) {
+        return noteBean == null ? "" : noteBean.jsonContent;
     }
 
     public void setEditCallBack(IEditCallBack editCallBack) {
@@ -147,5 +158,9 @@ public class MoteEditViewModel extends BaseViewModel {
 
     public TextEditorViewModel getTextEditorViewModel() {
         return mTextEditorViewModel;
+    }
+
+    public UndoRedoViewModel getUndoRedoViewModel() {
+        return mUndoRedoViewModel;
     }
 }

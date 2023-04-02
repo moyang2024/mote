@@ -35,12 +35,14 @@ public class NoteListItem extends NoteBean {
             this.uuid = bean.uuid;
             this.title = bean.title;
             this.htmlContent = bean.htmlContent;
+            this.plainText = bean.plainText;
+            this.jsonContent = bean.jsonContent;
             this.foldId = bean.foldId;
             this.foldName = bean.foldName;
             this.noteType = bean.noteType;
             this.sortIndex = bean.sortIndex;
             this.checkListCount = bean.checkListCount;
-            this.plaintextCount = bean.plaintextCount;
+            this.textCount = bean.textCount;
             this.imageCount = bean.imageCount;
             this.tableCount = bean.tableCount;
             this.hasFavorite = bean.hasFavorite;

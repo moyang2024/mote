@@ -17,6 +17,8 @@ import com.moyang.mote.utils.MsonUtils;
 
 import org.apache.commons.text.StringEscapeUtils;
 
+import java.util.List;
+
 /**
  * @Description: js接口函数实现
  * @author: moyang
@@ -218,6 +220,12 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
         exeMoteScript(method, null);
     }
 
+    @Override
+    public void addImageList(List<ImageElement> imageElementList) {
+        String method = "insertImageList('" + MsonUtils.getJson(imageElementList) + "')";
+        exeMoteScript(method, null);
+    }
+
     private void exeMoteScript(String method, ValueCallback<String> valueCallback) {
         if (mWebView == null || !editorCreated) {
             return;
@@ -270,5 +278,28 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
     public void onTextStyleChange(String textStyle) {
         Log.i(TAG, "onTextStyleChange textStyle == " + textStyle);
         mEditCallBack.onTextStyleChange(textStyle);
+    }
+
+    @Override
+    @JavascriptInterface()
+    public void onUndoStackChange(boolean isEnable) {
+        mEditCallBack.onUndoChange(isEnable);
+    }
+
+    @Override
+    @JavascriptInterface()
+    public void onRedoStackChange(boolean isEnable) {
+        mEditCallBack.onRedoChange(isEnable);
+    }
+
+    @Override
+    @JavascriptInterface()
+    public void onClickEditor() {
+        ThreadManager.getInstance().runOnMain(new Runnable() {
+            @Override
+            public void run() {
+                mEditCallBack.onClickEditor();
+            }
+        });
     }
 }

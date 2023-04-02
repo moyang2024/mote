@@ -4,6 +4,8 @@ import android.webkit.ValueCallback;
 
 import com.moyang.mote.edit.image.ImageElement;
 
+import java.util.List;
+
 /**
  * @Description: Js 交互接口定义
  * @author: moyang
@@ -159,4 +161,10 @@ public interface IWebViewInterface {
      * @param imageElement 图片信息
      */
     void addImage(ImageElement imageElement);
+
+    /**
+     * 添加多张图片
+     * @param imageElementList 图片信息
+     */
+    void addImageList(List<ImageElement> imageElementList);
 }

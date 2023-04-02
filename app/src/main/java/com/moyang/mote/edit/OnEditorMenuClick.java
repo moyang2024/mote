@@ -51,4 +51,9 @@ public interface OnEditorMenuClick {
      * 点击恢复按钮
      */
     void clickRedo();
+
+    /**
+     * 分享
+     */
+    void clickShare();
 }

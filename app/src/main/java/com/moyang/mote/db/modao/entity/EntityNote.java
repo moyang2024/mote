@@ -24,6 +24,12 @@ public class EntityNote {
     @ColumnInfo(name = "html_content")
     public String htmlContent;
 
+    @ColumnInfo(name = "json_content")
+    public String jsonContent;
+
+    @ColumnInfo(name = "plain_text")
+    public String plainText;
+
     @ColumnInfo(name = "fold_id")
     public long foldId;
 
@@ -36,8 +42,8 @@ public class EntityNote {
     @ColumnInfo(name = "sort_index")
     public int sortIndex;
 
-    @ColumnInfo(name = "plaintext_count")
-    public int plaintextCount;
+    @ColumnInfo(name = "text_count")
+    public int textCount;
 
     @ColumnInfo(name = "checkList_count")
     public int checkListCount;

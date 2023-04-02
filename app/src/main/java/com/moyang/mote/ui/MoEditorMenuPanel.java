@@ -22,6 +22,7 @@ import static com.moyang.commons.constant.TextStyleConstants.TEXT_PARAGRAPH;
 import static com.moyang.commons.constant.TextStyleConstants.TEXT_RED;
 import static com.moyang.commons.constant.TextStyleConstants.TEXT_YELLOW;
 import static com.moyang.mote.permission.PermissionHelper.REQUEST_CODE_CAMERA;
+import static com.moyang.mote.permission.PermissionHelper.REQUEST_CODE_PHOTO;
 import static com.moyang.mote.utils.MoUtils.SOFT_INPUT_TIME;
 
 import android.Manifest;
@@ -120,6 +121,10 @@ public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick,
         });
     }
 
+    /**
+     * 可替换为xml实现
+     * @param textStyle 样式
+     */
     private void updateFontByTextStyle(TextStyle textStyle) {
         if (textStyle == null) {
             return;
@@ -173,6 +178,14 @@ public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick,
         int max = mTextEditorViewModel.isList() ? MAX_LIST_INDENT : MAX_INDENT;
         mParagraphDataBinding.textIndentIncrease.setEnabled(indent < max);
         mParagraphDataBinding.textIndentDecrease.setEnabled(indent > 0);
+    }
+
+    /**
+     * 面板是否打开
+     * @return true 打开
+     */
+    public boolean isOpened() {
+        return mCurrentOpenIndex != Constants.NoteEditMenuIndex.DEFAULT;
     }
 
     /**
@@ -389,6 +402,15 @@ public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick,
 
     @Override
     public void clickGallery() {
-
+        // 申请打开图库的权限
+        int permissionCode = ContextCompat.checkSelfPermission(mContext, Manifest.permission.READ_EXTERNAL_STORAGE);
+        if (permissionCode == PERMISSION_GRANTED) {
+            // 已申请权限,打开图库
+            ImageHelper.selectPicture();
+        } else {
+            // 动态申请权限
+            Activity currentActivity = MoActivityManager.getInstance().getCurrentActivity();
+            ActivityCompat.requestPermissions(currentActivity,  new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, REQUEST_CODE_PHOTO);
+        }
     }
 }

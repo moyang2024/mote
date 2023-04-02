@@ -21,12 +21,14 @@ public class NoteBean extends EntityNote {
             this.uuid = entityNote.uuid;
             this.title = entityNote.title;
             this.htmlContent = entityNote.htmlContent;
+            this.plainText = entityNote.plainText;
+            this.jsonContent = entityNote.jsonContent;
             this.foldId = entityNote.foldId;
             this.foldName = entityNote.foldName;
             this.noteType = entityNote.noteType;
             this.sortIndex = entityNote.sortIndex;
             this.checkListCount = entityNote.checkListCount;
-            this.plaintextCount = entityNote.plaintextCount;
+            this.textCount = entityNote.textCount;
             this.imageCount = entityNote.imageCount;
             this.tableCount = entityNote.tableCount;
             this.hasFavorite = entityNote.hasFavorite;
@@ -50,5 +52,13 @@ public class NoteBean extends EntityNote {
 
     public String formatUpdateDate() {
         return "2022/1/8";
+    }
+
+    /**
+     * 笔记内容是否空
+     * @return true 笔记内容为空
+     */
+    public boolean isEmptyContent() {
+        return this.textCount == 0 && this.imageCount == 0 && this.checkListCount == 0;
     }
 }

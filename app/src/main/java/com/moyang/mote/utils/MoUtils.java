@@ -2,6 +2,7 @@ package com.moyang.mote.utils;
 
 import android.app.Activity;
 import android.content.Context;
+import android.net.Uri;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
@@ -130,5 +131,12 @@ public class MoUtils {
         int startIndex = IMG_NAME_PRE.length() + 1;
         int endIndex = imageFileName.indexOf(".");
         return imageFileName.substring(startIndex, endIndex);
+    }
+
+    public static boolean isAvailableUri(Uri itemUri) {
+        if (itemUri == null || TextUtils.isEmpty(itemUri.toString())) {
+            return false;
+        }
+        return true;
     }
 }
