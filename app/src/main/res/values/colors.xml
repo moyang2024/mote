@@ -33,4 +33,6 @@
 
     <color name="color_bg">#FFFFFFFF</color>
     <color name="color_menu_bg">#F5F5F4</color>
+    <color name="item_bg">#F8F7F6</color>
+    <color name="item_bg_press">#E6E6E6</color>
 </resources>

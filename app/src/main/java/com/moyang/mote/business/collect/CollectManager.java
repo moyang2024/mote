@@ -1,9 +1,11 @@
 package com.moyang.mote.business.collect;
 
-import android.text.TextUtils;
 import android.util.Log;
 
 import com.moyang.mote.MoteApplication;
+import com.moyang.mote.db.modao.bean.NoteBean;
+import com.moyang.mote.db.repository.NoteRepository;
+import com.moyang.mote.utils.MoUtils;
 
 /**
  * @Description:
@@ -12,20 +14,55 @@ import com.moyang.mote.MoteApplication;
  */
 public class CollectManager {
 
-    private static CollectWebView collectWebView;
+    private static CollectWebView mCollectWebView;
 
     private static final String COLLECT_SCRIPT = "";
 
+    private static NoteRepository mNoteRepository;
 
     public static void startCollect(String url) {
-        url = "https://mp.weixin.qq.com/s/xwhuQGfhcQsjDUU80N4CCw";
-        if (collectWebView == null) {
-            collectWebView = new CollectWebView(MoteApplication.getContext());
+        if (mCollectWebView == null) {
+            mCollectWebView = new CollectWebView(MoteApplication.getContext());
         }
-        if (TextUtils.isEmpty(url)) {
-            return;
+        if (MoUtils.isAvailableUrl(url)) {
+            Log.i("moyang","startCollect url == " + url);
+            mCollectWebView.loadUrl(url);
         }
-        Log.i("moyang","startCollect url == " + url);
-        collectWebView.loadUrl(url);
+    }
+
+    /**
+     * 保存收藏的文章解析出的结果信息
+     * @param parseResult 解析出的结果信息
+     */
+    public static void saveNoteContent(ArticleParseResult parseResult) {
+        if (mNoteRepository == null) {
+            mNoteRepository = new NoteRepository();
+        }
+        NoteBean noteBean = buildNoteMainData(parseResult);
+        mNoteRepository.insertOrReplaceNote(noteBean);
+    }
+
+    private static NoteBean buildNoteMainData(ArticleParseResult parseResult) {
+        NoteBean note = new NoteBean();
+        // 新建笔记
+        note.createNewNote();
+        note.uuid = MoUtils.getMoteUuid();
+        note.foldId = 0;
+        note.foldName = "全部笔记";
+        note.noteType = "";
+        note.title = parseResult.getTitle();
+        note.plainText = "";
+        note.jsonContent = "";
+        note.htmlContent = parseResult.getHtml();
+//        note.textCount = ;
+//        note.imageCount = ;
+        return note;
+    }
+
+    public static void doDestroy() {
+        if (mCollectWebView != null) {
+            mCollectWebView.destroy();
+            mCollectWebView = null;
+        }
     }
 }

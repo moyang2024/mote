@@ -2,31 +2,29 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-
-
     <item
         android:id="@+id/menu_share"
         android:icon="@drawable/ic_share"
         android:title="@string/menu_share"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="always" />
 
     <item
         android:id="@+id/menu_more"
         android:icon="@drawable/ic_toolbar_more"
         android:title="@string/menu_more"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="always" />
 
     <item
         android:id="@+id/menu_undo"
         android:icon="@drawable/ic_undo"
         android:title="@string/menu_undo"
         android:enabled="false"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="always" />
 
     <item
         android:id="@+id/menu_redo"
         android:icon="@drawable/ic_redo"
         android:title="@string/menu_redo"
         android:enabled="false"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="always" />
 </menu>

@@ -15,7 +15,7 @@ import com.moyang.mote.base.BaseViewModel;
  * @date: 2022/11/16 22:13
  */
 public class TextEditorViewModel extends BaseViewModel {
-
+    //        LiveData的粘性事件 todo
     private final MutableLiveData<TextStyle> textStyleLiveData;
 
     public TextEditorViewModel() {

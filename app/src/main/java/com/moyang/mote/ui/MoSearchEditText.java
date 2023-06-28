@@ -1,10 +1,11 @@
 package com.moyang.mote.ui;
 
+import static android.view.KeyEvent.KEYCODE_ENTER;
+
 import android.content.Context;
 import android.util.AttributeSet;
+import android.util.Log;
 import android.view.KeyEvent;
-
-import com.moyang.mote.business.collect.CollectManager;
 
 /**
  * @Description: 搜索输入框
@@ -12,6 +13,8 @@ import com.moyang.mote.business.collect.CollectManager;
  * @date: 2022/7/21 23:51
  */
 public class MoSearchEditText extends androidx.appcompat.widget.AppCompatEditText {
+    private static final String TAG = "MoSearchEditText";
+
     public MoSearchEditText(Context context) {
         super(context);
     }
@@ -26,10 +29,15 @@ public class MoSearchEditText extends androidx.appcompat.widget.AppCompatEditTex
 
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
-        if (keyCode == KeyEvent.KEYCODE_ENTER) {
-            CollectManager.startCollect(getText().toString().trim());
+        Log.i(TAG, "onKeyDown keyCode == " + keyCode);
+        if (keyCode == KEYCODE_ENTER) {
+            startSearchOfKey();
             return true;
         }
         return super.onKeyDown(keyCode, event);
+    }
+
+    private void startSearchOfKey() {
+
     }
 }

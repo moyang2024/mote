@@ -1,6 +1,7 @@
 package com.moyang.mote.db.modao.bean;
 
-import com.moyang.mote.commons.ItemConstants;
+import static com.moyang.mote.commons.ItemConstants.ITEM_TYPE_NOTE;
+import static com.moyang.mote.commons.ItemConstants.ITEM_TYPE_STORE;
 
 /**
  * @Description: 列表展示的item
@@ -13,21 +14,7 @@ public class NoteListItem extends NoteBean {
 
     private String headTitle;
 
-    public int getItemType() {
-        return itemType;
-    }
-
-    public void setItemType(int itemType) {
-        this.itemType = itemType;
-    }
-
-    public String getHeadTitle() {
-        return headTitle;
-    }
-
-    public void setHeadTitle(String headTitle) {
-        this.headTitle = headTitle;
-    }
+    private String storeUrl;
     
     public void buildFromNote(NoteBean bean) {
         if (bean != null) {
@@ -49,7 +36,40 @@ public class NoteListItem extends NoteBean {
             this.createTime = bean.createTime;
             this.updateTime = bean.updateTime;
             this.deleted = bean.deleted;
-            this.itemType = ItemConstants.ITEM_TYPE_NOTE;
+            this.itemType = ITEM_TYPE_NOTE;
+            this.storeUrl = "";
         }
+    }
+
+    public int getItemType() {
+        return itemType;
+    }
+
+    public void setItemType(int itemType) {
+        this.itemType = itemType;
+    }
+
+    public String getHeadTitle() {
+        return headTitle;
+    }
+
+    public void setHeadTitle(String headTitle) {
+        this.headTitle = headTitle;
+    }
+
+    public String getStoreUrl() {
+        return storeUrl;
+    }
+
+    public void setStoreUrl(String storeUrl) {
+        this.storeUrl = storeUrl;
+    }
+
+    public boolean isNormalType() {
+        return itemType == ITEM_TYPE_NOTE;
+    }
+
+    public boolean isStoreType() {
+        return itemType == ITEM_TYPE_STORE;
     }
 }

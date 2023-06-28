@@ -9,11 +9,31 @@ public class JsSetting {
 
     private boolean readonly;
 
+    private boolean isHtml;
+
+    private boolean isAndroid;
+
     public boolean isReadonly() {
         return readonly;
     }
 
     public void setReadonly(boolean readonly) {
         this.readonly = readonly;
+    }
+
+    public boolean isHtml() {
+        return isHtml;
+    }
+
+    public void setIsHtml(boolean isHtml) {
+        this.isHtml = isHtml;
+    }
+
+    public boolean isAndroid() {
+        return isAndroid;
+    }
+
+    public void setAndroid(boolean android) {
+        isAndroid = android;
     }
 }

@@ -40,24 +40,39 @@ public class MoToolBar extends Toolbar {
         mShareView = findViewById(R.id.menu_share);
         mUndoView = findViewById(R.id.menu_undo);
         mRedoView = findViewById(R.id.menu_redo);
-        mShareView.setOnClickListener(v -> mEditorMenuClick.clickShare());
-        mUndoView.setOnClickListener(v -> mEditorMenuClick.clickUndo());
-        mRedoView.setOnClickListener(v -> mEditorMenuClick.clickRedo());
+        if (mShareView != null) {
+            mShareView.setOnClickListener(v -> mEditorMenuClick.clickShare());
+        }
+        if (mUndoView != null) {
+            mUndoView.setOnClickListener(v -> mEditorMenuClick.clickUndo());
+        }
+        if (mRedoView != null) {
+            mRedoView.setOnClickListener(v -> mEditorMenuClick.clickRedo());
+        }
         setNavigationIcon(R.drawable.ic_baseline_arrow_back_24);
         setNavigationOnClickListener(v -> mEditorMenuClick.clickBack());
     }
 
     public void refreshUndo(boolean undoEnable) {
+        if (mUndoView == null) {
+            return;
+        }
         Log.i("moyang99", "refreshUndo undoEnable == " + undoEnable);
         mUndoView.setEnabled(undoEnable);
     }
 
     public void refreshRedo(boolean redoEnable) {
+        if (mRedoView == null) {
+            return;
+        }
         Log.i("moyang99", "refreshRedo redoEnable == " + redoEnable);
         mRedoView.setEnabled(redoEnable);
     }
 
     public void showAppToolBar(boolean isEdit) {
+        if (mRedoView == null || mUndoView == null) {
+            return;
+        }
         mUndoView.setVisibility(isEdit ? VISIBLE : GONE);
         mRedoView.setVisibility(isEdit ? VISIBLE : GONE);
     }

@@ -14,4 +14,6 @@ public class ItemConstants {
     public static final int ITEM_TYPE_TITLE = 1;
 
     public static final int ITEM_TYPE_HEAD = 2;
+
+    public static final int ITEM_TYPE_STORE = 3;
 }

@@ -16,10 +16,11 @@ public interface IWebViewInterface {
     /**
      * 渲染笔记内容
      *
+     * @param isHtml 是否html格式
      * @param readonly 是否只读
-     * @param content 笔记html内容
+     * @param content 笔记内容数据
      */
-    void renderMote(boolean readonly, String content);
+    void renderMote(boolean isHtml, boolean readonly, String content);
 
     /**
      * 获取正文内容

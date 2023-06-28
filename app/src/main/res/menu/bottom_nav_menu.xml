@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_menu_note"
+        android:icon="@drawable/ic_home_nav_mote"
+        android:title="@string/title_home_mote" />
+
+    <item
+        android:id="@+id/nav_menu_brand"
+        android:icon="@drawable/ic_home_nav_brand"
+        android:title="@string/title_home_brand" />
+</menu>

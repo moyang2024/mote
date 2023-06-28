@@ -45,4 +45,9 @@
     <string name="mark_top">置顶</string>
     <string name="not_support_the_function">该功能暂不支持,预计下个版本完成!</string>
     <string name="menu_more">更多选项</string>
+    <string name="store_url_title">可收藏链接</string>
+    <string name="store_done">收藏</string>
+    <string name="store_cancel">取消</string>
+    <string name="title_home_mote">我的笔记</string>
+    <string name="title_home_brand">个人品牌</string>
 </resources>

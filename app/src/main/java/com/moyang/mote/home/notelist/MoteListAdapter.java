@@ -3,6 +3,7 @@ package com.moyang.mote.home.notelist;
 import static com.moyang.mote.commons.ItemConstants.ITEM_TYPE_HEAD;
 import static com.moyang.mote.commons.ItemConstants.ITEM_TYPE_INVALID;
 import static com.moyang.mote.commons.ItemConstants.ITEM_TYPE_NOTE;
+import static com.moyang.mote.commons.ItemConstants.ITEM_TYPE_STORE;
 import static com.moyang.mote.commons.ItemConstants.ITEM_TYPE_TITLE;
 
 import android.view.LayoutInflater;
@@ -70,12 +71,17 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
     public CommonViewHolder onCreateViewHolder(@NonNull ViewGroup viewGroup, int viewType) {
         switch (viewType) {
             case ITEM_TYPE_NOTE:
-                ViewDataBinding dataBinding = DataBindingUtil.inflate(LayoutInflater.from(viewGroup.getContext()), R.layout.mo_note_list_item, viewGroup, false);
+                ViewDataBinding dataBinding = DataBindingUtil.inflate(LayoutInflater.from(viewGroup.getContext()),
+                        R.layout.mo_note_list_item, viewGroup, false);
                 return new CommonViewHolder(dataBinding);
             case ITEM_TYPE_TITLE:
                 break;
             case ITEM_TYPE_HEAD:
                 break;
+            case ITEM_TYPE_STORE:
+                ViewDataBinding dataBindingStore = DataBindingUtil.inflate(LayoutInflater.from(viewGroup.getContext()),
+                        R.layout.mo_note_store_item, viewGroup, false);
+                return new CommonViewHolder(dataBindingStore);
             default:
                 break;
         }
@@ -104,11 +110,11 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
         mMoteListSwipeHelper.onSwipedItemClosed(swipeItemLayout);
     }
 
-    protected boolean hasSwipedItem() {
+    public boolean hasSwipedItem() {
         return mMoteListSwipeHelper.hasSwipedItem();
     }
 
-    protected void closeSwipedItem() {
+    public void closeSwipedItem() {
         mMoteListSwipeHelper.closeSwipedItem();
     }
 }

@@ -9,6 +9,7 @@ import androidx.room.Room;
 import androidx.room.RoomDatabase;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
+import com.moyang.mote.MoteApplication;
 import com.moyang.mote.db.modao.dao.AttachmentDao;
 import com.moyang.mote.db.modao.dao.FolderDao;
 import com.moyang.mote.db.modao.dao.NoteDao;
@@ -32,10 +33,10 @@ public abstract class AppDataBase extends RoomDatabase {
 
     /**
      * 双重校验锁,单例模式获取db实例化对象
-     * @param context 上下文
      * @return 实例化数据库对象
      */
-    public static AppDataBase getInstance(Context context) {
+    public static AppDataBase getInstance() {
+        Context context = MoteApplication.getContext();
         if (instance == null) {
             synchronized (AppDataBase.class) {
                 if (instance == null) {

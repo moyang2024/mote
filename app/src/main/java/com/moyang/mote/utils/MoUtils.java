@@ -5,8 +5,10 @@ import android.content.Context;
 import android.net.Uri;
 import android.text.TextUtils;
 import android.util.Log;
+import android.util.Patterns;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
+import android.webkit.URLUtil;
 
 import com.moyang.mote.commons.manager.MoActivityManager;
 
@@ -138,5 +140,18 @@ public class MoUtils {
             return false;
         }
         return true;
+    }
+
+    /**
+     * 是否是合法网址
+     *
+     * @param urlString 网址
+     * @return 是否合法
+     */
+    public static boolean isAvailableUrl(String urlString) {
+        if (TextUtils.isEmpty(urlString)) {
+            return false;
+        }
+        return URLUtil.isValidUrl(urlString) && Patterns.WEB_URL.matcher(urlString).matches();
     }
 }

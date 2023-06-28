@@ -23,11 +23,14 @@ public class MoteHomeViewModel extends BaseViewModel {
 
     private MutableLiveData<List<NoteBean>> mHomeNoteList;
 
+    private final MutableLiveData<String> mStoreUrl;
+
     private final NoteRepository mNoteRepository;
 
     public MoteHomeViewModel() {
         mHomeNoteList = new MutableLiveData<>();
         mNoteRepository = new NoteRepository();
+        mStoreUrl = new MutableLiveData<>();
     }
 
     /**
@@ -67,5 +70,9 @@ public class MoteHomeViewModel extends BaseViewModel {
 
     public String getFolderName() {
         return "文件夹";
+    }
+
+    public MutableLiveData<String> getStoreUrl() {
+        return mStoreUrl;
     }
 }

@@ -5,10 +5,6 @@
         <variable
             name="NoteItem"
             type="com.moyang.mote.db.modao.bean.NoteListItem" />
-
-        <variable
-            name="itemClick"
-            type="com.moyang.mote.home.MoteHomeFragment.ProxyClick" />
     </data>
 
     <com.moyang.mote.ui.SwipeItemLayout
@@ -29,7 +25,7 @@
                 android:id="@+id/top_note_item"
                 android:layout_width="@dimen/dimen_note_item_height"
                 android:layout_height="match_parent"
-                android:src="@drawable/ic_share_note_item"
+                android:src="@drawable/ic_top_note_item"
                 android:background="@drawable/note_menu_left_radius"
                 android:scaleType="center"
                 android:contentDescription="@string/mark_top">
@@ -45,15 +41,19 @@
             android:clickable="true">
 
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="match_parent"
+                android:layout_weight="1"
                 android:orientation="vertical">
                 <TextView
                     android:id="@+id/note_title"
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/dimen_12"
                     android:textSize="16sp"
+                    android:ellipsize="end"
+                    android:lines="1"
+                    android:maxEms="16"
                     android:text="@{NoteItem.title}"
                     android:textColor="@color/text_black_87"/>
 
@@ -77,8 +77,9 @@
                         android:layout_marginHorizontal="@dimen/dimen_12"
                         android:textSize="14sp"
                         android:text="@{NoteItem.title}"
-                        android:singleLine="true"
+                        android:lines="1"
                         android:ellipsize="end"
+                        android:maxEms="48"
                         android:textColor="@color/color_grey"/>
 
                 </LinearLayout>
@@ -89,8 +90,8 @@
                 android:id="@+id/note_thumbnail"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:src="@mipmap/android"
-                android:visibility="gone"
+                android:src="@mipmap/ic_no_data"
+                android:visibility="visible"
                 android:contentDescription="@string/note_thumbnail_desc" />
         </LinearLayout>
 

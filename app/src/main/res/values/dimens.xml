@@ -19,4 +19,5 @@
     <dimen name="dimen_edit_menu_height">48dp</dimen>
     <dimen name="dimen_48">48dp</dimen>
     <dimen name="dimen_60">60dp</dimen>
+    <dimen name="dimen_16sp">16sp</dimen>
 </resources>

@@ -14,6 +14,8 @@ import android.webkit.WebViewClient;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.moyang.mote.utils.MsonUtils;
+
 /**
  * @Description: 自定义WebView
  * @author: moyang
@@ -32,11 +34,13 @@ public class MoWebView extends WebView {
 
     public MoWebView(@NonNull Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
+        Log.i("moyang99", "attrs 1 == " + MsonUtils.getJson(attrs));
         init();
     }
 
     public MoWebView(@NonNull Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
+        Log.i("moyang99", "attrs 2 == " + MsonUtils.getJson(attrs));
         init();
     }
 
@@ -98,7 +102,7 @@ public class MoWebView extends WebView {
             mListener = null;
         }
     }
-    
+
     public interface PageFinishListener {
         /**
          * 页面加载完

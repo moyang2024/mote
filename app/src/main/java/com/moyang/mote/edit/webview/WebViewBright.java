@@ -37,7 +37,7 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
 
     private boolean editorCreated;
 
-    private String currentHtml;
+    private String lastRenderData;
 
     @SuppressLint("JavascriptInterface")
     public WebViewBright(MoWebView webView, IEditCallBack editCallBack) {
@@ -47,17 +47,19 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
     }
 
     @Override
-    public void renderMote(boolean readonly, String content) {
-        String html = TextUtils.isEmpty(content) ? "" : content;
-        if (TextUtils.equals(currentHtml, html)) {
-            Log.i(TAG, "renderMote lastRenderHtml == html");
+    public void renderMote(boolean isHtml, boolean readonly, String content) {
+        String renderData = TextUtils.isEmpty(content) ? "" : content;
+        if (TextUtils.equals(lastRenderData, renderData)) {
+            Log.i(TAG, "renderMote lastRenderData == renderData");
             return;
         }
         JsSetting jsSetting = new JsSetting();
         jsSetting.setReadonly(readonly);
-        String method = "renderOneNote(" + MsonUtils.getJson(jsSetting) + ", '" + enUnicode(html) + "')";
+        jsSetting.setIsHtml(isHtml);
+        jsSetting.setAndroid(true);
+        String method = "renderOneNote(" + MsonUtils.getJson(jsSetting) + ", '" + enUnicode(renderData) + "')";
         exeMoteScriptNoCheck(method, null);
-        currentHtml = html;
+        lastRenderData = renderData;
     }
 
     private String enUnicode(String content) {
@@ -244,7 +246,6 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
     @JavascriptInterface()
     public void onContentChange(String text) {
         Log.i(TAG, "onContentChange text == " + text);
-        currentHtml = text;
     }
 
     @Override
@@ -283,13 +284,23 @@ public class WebViewBright implements IWebViewInterface, IJsCallback {
     @Override
     @JavascriptInterface()
     public void onUndoStackChange(boolean isEnable) {
-        mEditCallBack.onUndoChange(isEnable);
+        ThreadManager.getInstance().runOnMain(new Runnable() {
+            @Override
+            public void run() {
+                mEditCallBack.onUndoChange(isEnable);
+            }
+        });
     }
 
     @Override
     @JavascriptInterface()
     public void onRedoStackChange(boolean isEnable) {
-        mEditCallBack.onRedoChange(isEnable);
+        ThreadManager.getInstance().runOnMain(new Runnable() {
+            @Override
+            public void run() {
+                mEditCallBack.onRedoChange(isEnable);
+            }
+        });
     }
 
     @Override

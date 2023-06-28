@@ -1,8 +1,13 @@
 package com.moyang.mote.home;
 
+import static com.moyang.mote.commons.ItemConstants.ITEM_TYPE_STORE;
+
 import android.content.Context;
+import android.text.TextUtils;
 import android.util.Log;
+import android.util.Patterns;
 import android.view.View;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Toast;
@@ -10,21 +15,25 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.moyang.mote.BR;
 import com.moyang.mote.R;
 import com.moyang.mote.base.BaseFragment;
-import com.moyang.mote.commons.CommonViewHolder;
+import com.moyang.mote.business.collect.CollectManager;
 import com.moyang.mote.databinding.FragmentMoteHomeBinding;
 import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.db.modao.bean.NoteListItem;
 import com.moyang.mote.edit.MoteEditActivity;
 import com.moyang.mote.home.notelist.MoteListAdapter;
 import com.moyang.mote.ui.SwipeItemLayout;
+import com.moyang.mote.utils.ClipBoardUtils;
+import com.moyang.mote.utils.MoUtils;
+
+import org.apache.commons.collections4.CollectionUtils;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Matcher;
 
 /**
  * @author moyang
@@ -36,6 +45,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
 
     /**
      * 初始化实例
+     *
      * @return 新实例
      */
     public static MoteHomeFragment newInstance() {
@@ -65,42 +75,139 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
         initRecyclerView();
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+        // 读取剪切板数据
+        mDataBinding.recyclerNoteList.post(this::getStoreUrl);
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        CollectManager.doDestroy();
+    }
+
+    private void getStoreUrl() {
+        String plainText = ClipBoardUtils.getClipboardPlainText();
+        Log.i("mono", "getStoreUrl " + plainText);
+        if (plainText != null) {
+            Matcher matcher = Patterns.WEB_URL.matcher(plainText);
+            String value = mViewModel.getStoreUrl().getValue();
+            if (matcher.find() && !TextUtils.equals(value, matcher.group())) {
+                mViewModel.getStoreUrl().setValue(matcher.group());
+            }
+        }
+    }
+
     private void initRecyclerView() {
 
-        MoteListAdapter<NoteListItem> moteListAdapter = new MoteListAdapter<>(R.layout.mo_note_list_item, BR.NoteItem){
+        MoteListAdapter<NoteListItem> moteListAdapter = new MoteListAdapter<>(R.layout.mo_note_list_item, BR.NoteItem) {
             @Override
             public void addListener(@NonNull View root, @NonNull NoteListItem itemData, int position) {
-                SwipeItemLayout listItemContainer = root.findViewById(R.id.note_item_container);
-                // listItemContainer 不能设置事件监听
-                LinearLayout linearLayout = listItemContainer.findViewById(R.id.note_item);
-                linearLayout.setOnClickListener(listener -> {
-                    // 如果有侧滑的item,则关闭侧滑的item
-                    if (this.hasSwipedItem()) {
-                        this.closeSwipedItem();
-                    } else {
-                        mProxyClick.showNote(itemData);
-                    }
-                });
-                ImageView delete = listItemContainer.findViewById(R.id.delete_note_item);
-                delete.setOnClickListener(listener -> {
-                    mViewModel.deleteNoteById(itemData.id);
-                });
-                ImageView share = listItemContainer.findViewById(R.id.share_note_item);
-                share.setOnClickListener(listener -> {
-                    Toast.makeText(getContext(), R.string.not_support_the_function, Toast.LENGTH_LONG).show();
-                });
-                ImageView fold = listItemContainer.findViewById(R.id.fold_note_item);
-                fold.setOnClickListener(listener -> {
-                    Toast.makeText(getContext(), R.string.not_support_the_function, Toast.LENGTH_LONG).show();
-                });
-                ImageView top = listItemContainer.findViewById(R.id.top_note_item);
-                top.setOnClickListener(listener -> {
-                    Toast.makeText(getContext(), R.string.not_support_the_function, Toast.LENGTH_LONG).show();
-                });
+                if (itemData.isNormalType()) {
+                    onNoteItemClick(this, root, itemData);
+                } else if (itemData.isStoreType()) {
+                    onStoreItemClick(this, root, itemData);
+                }
+
             }
         };
         mDataBinding.recyclerNoteList.setAdapter(moteListAdapter);
         mDataBinding.recyclerNoteList.setLayoutManager(new LinearLayoutManager(getContext()));
+        // 1. 监听笔记列表数据库变化
+        addNoteListObserver(moteListAdapter);
+        // 2. 监听收藏的连接变化(剪切板)
+        addStoreUrlObserver(moteListAdapter);
+    }
+
+    private void onStoreItemClick(MoteListAdapter<NoteListItem> noteListAdapter, @NonNull View root, @NonNull NoteListItem itemData) {
+        Button btnStore = root.findViewById(R.id.go_store);
+        Button btnCancel = root.findViewById(R.id.cancel_store);
+        btnCancel.setOnClickListener(v -> {
+            Log.i(TAG, "cancel store.");
+            mViewModel.getStoreUrl().setValue("");
+        });
+        btnStore.setOnClickListener(v -> {
+            Log.i(TAG, "start store...");
+            CollectManager.startCollect(itemData.getStoreUrl());
+        });
+    }
+
+    private void onNoteItemClick(MoteListAdapter<NoteListItem> moteListAdapter, @NonNull View root, @NonNull NoteListItem itemData) {
+        SwipeItemLayout listItemContainer = root.findViewById(R.id.note_item_container);
+        // listItemContainer 不能设置事件监听
+        LinearLayout linearLayout = listItemContainer.findViewById(R.id.note_item);
+        linearLayout.setOnClickListener(listener -> {
+            // 如果有侧滑的item,则关闭侧滑的item
+            if (moteListAdapter.hasSwipedItem()) {
+                moteListAdapter.closeSwipedItem();
+            } else {
+                mProxyClick.showNote(itemData);
+            }
+        });
+        ImageView delete = listItemContainer.findViewById(R.id.delete_note_item);
+        delete.setOnClickListener(listener -> {
+            mViewModel.deleteNoteById(itemData.id);
+        });
+        ImageView share = listItemContainer.findViewById(R.id.share_note_item);
+        share.setOnClickListener(listener -> {
+            Toast.makeText(getContext(), R.string.not_support_the_function, Toast.LENGTH_LONG).show();
+        });
+        ImageView fold = listItemContainer.findViewById(R.id.fold_note_item);
+        fold.setOnClickListener(listener -> {
+            Toast.makeText(getContext(), R.string.not_support_the_function, Toast.LENGTH_LONG).show();
+        });
+        ImageView top = listItemContainer.findViewById(R.id.top_note_item);
+        top.setOnClickListener(listener -> {
+            Toast.makeText(getContext(), R.string.not_support_the_function, Toast.LENGTH_LONG).show();
+        });
+    }
+
+    private void addStoreUrlObserver(MoteListAdapter<NoteListItem> moteListAdapter) {
+        mViewModel.getStoreUrl().observe(getViewLifecycleOwner(), url -> {
+            Log.i(TAG, "getStoreUrl observe onChanged " + url + " is " + MoUtils.isAvailableUrl(url));
+            List<NoteListItem> list = moteListAdapter.getDataList();
+            if (MoUtils.isAvailableUrl(url)) {
+                if (CollectionUtils.isEmpty(list)) {
+                    list = new ArrayList<>();
+                } else {
+                    NoteListItem firstItem = list.get(0);
+                    if (firstItem.isStoreType()) {
+                        list.remove(0);
+                    }
+                }
+                NoteListItem storeItem = new NoteListItem();
+                storeItem.setStoreUrl(url);
+                storeItem.setItemType(ITEM_TYPE_STORE);
+                list.add(0, storeItem);
+            } else {
+                if (CollectionUtils.isNotEmpty(list)) {
+                    int index = getStoreTypeIndex(list);
+                    if (index >= 0) {
+                        list.remove(index);
+                    }
+                }
+            }
+            moteListAdapter.onItemDataChanged(list);
+        });
+    }
+
+    private int getStoreTypeIndex(List<NoteListItem> list) {
+        int index = -1;
+        if (CollectionUtils.isEmpty(list)) {
+            return index;
+        }
+        for (int i = 0; i < list.size(); i++) {
+            NoteListItem item = list.get(i);
+            if (item != null && item.isStoreType()) {
+                return i;
+            }
+        }
+        return index;
+    }
+
+    private void addNoteListObserver(MoteListAdapter<NoteListItem> moteListAdapter) {
         // 监听数据库变化,更新笔记列表
         mViewModel.getNoteList().observe(getViewLifecycleOwner(), list -> {
             Log.i(TAG, "getNoteList observe onChanged");
@@ -113,10 +220,6 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
             moteListAdapter.onItemDataChanged(noteListItemList);
             // addSwipeListener(commonAdapter, list);
         });
-    }
-
-    private void addSwipeListener(RecyclerView.Adapter<CommonViewHolder> commonAdapter, List<?> mDataList) {
-
     }
 
     public class ProxyClick {

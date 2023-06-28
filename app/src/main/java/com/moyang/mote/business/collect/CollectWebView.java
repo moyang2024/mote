@@ -20,6 +20,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.moyang.mote.utils.AppLogUtils;
+import com.moyang.mote.utils.MsonUtils;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -103,7 +104,7 @@ public class CollectWebView extends WebView {
 
                     response = new WebResourceResponse(mimeType,"UTF-8", localJs);
                 } else {
-                    return super.shouldInterceptRequest(view, request);
+                    return null;
                 }
                 return response;
             }
@@ -136,5 +137,8 @@ public class CollectWebView extends WebView {
     @JavascriptInterface
     public void parseComplete(String articleInfo) {
         AppLogUtils.info(TAG,"parseComplete articleInfo = " + articleInfo);
+        ArticleParseResult parseResult = MsonUtils.getObjectFromJson(articleInfo, ArticleParseResult.class);
+        // 保存结果到数据库
+        CollectManager.saveNoteContent(parseResult);
     }
 }

@@ -9,9 +9,10 @@ public interface IEditCallBack {
 
     /**
      * 渲染笔记数据
-     * @param json Moditor editor state
+     * @param data Moditor editor data
+     * @param isHtml 是否html格式
      */
-    void renderMoEditor(String json);
+    void renderMoEditor(String data, boolean isHtml);
 
     /**
      * 更改编辑状态

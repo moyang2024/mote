@@ -1,5 +1,6 @@
 package com.moyang.mote.edit;
 
+import android.text.TextUtils;
 import android.util.Log;
 
 import com.moyang.commons.async.MoAsyncTask;
@@ -76,7 +77,12 @@ public class MoteEditViewModel extends BaseViewModel {
                 super.onPostExecute(bean);
                 mNoteData = bean;
                 if (mEditCallBack != null) {
-                    mEditCallBack.renderMoEditor(getJsonContent(bean));
+                    String jsonContent = getJsonContent(bean);
+                    if (TextUtils.isEmpty(jsonContent)) {
+                        mEditCallBack.renderMoEditor(getHtmlContent(bean), true);
+                    } else {
+                        mEditCallBack.renderMoEditor(getJsonContent(bean), false);
+                    }
                 }
             }
         });
@@ -150,6 +156,10 @@ public class MoteEditViewModel extends BaseViewModel {
 
     private String getJsonContent(NoteBean noteBean) {
         return noteBean == null ? "" : noteBean.jsonContent;
+    }
+
+    private String getHtmlContent(NoteBean noteBean) {
+        return noteBean == null ? "" : noteBean.htmlContent;
     }
 
     public void setEditCallBack(IEditCallBack editCallBack) {

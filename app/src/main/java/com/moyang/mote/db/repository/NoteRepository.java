@@ -5,7 +5,6 @@ import static com.moyang.commons.constant.DbConstant.YES;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.Transformations;
 
-import com.moyang.mote.MoteApplication;
 import com.moyang.mote.db.modao.AppDataBase;
 import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.db.modao.dao.NoteDao;
@@ -29,13 +28,13 @@ public class NoteRepository {
      * @return 笔记列表展示信息
      */
     public LiveData<List<NoteBean>> getNoteListByFolderId(long folderId) {
-        LiveData<List<EntityNote>> entityNoteList = AppDataBase.getInstance(MoteApplication.getContext())
+        LiveData<List<EntityNote>> entityNoteList = AppDataBase.getInstance()
                 .noteDao().loadAllNotes(folderId);
         return Transformations.map(entityNoteList, this::entityNoteList2Bean);
     }
 
     public LiveData<NoteBean> getNoteLiveDataByUuid(String noteUuid) {
-        LiveData<EntityNote> entityNote = AppDataBase.getInstance(MoteApplication.getContext())
+        LiveData<EntityNote> entityNote = AppDataBase.getInstance()
                 .noteDao().loadNoteByUuid(noteUuid);
         return Transformations.map(entityNote, note -> {
             NoteBean noteBean = new NoteBean();
@@ -45,7 +44,7 @@ public class NoteRepository {
     }
 
     public NoteBean getNoteByUuid(String noteUuid) {
-        EntityNote entityNote = AppDataBase.getInstance(MoteApplication.getContext())
+        EntityNote entityNote = AppDataBase.getInstance()
                 .noteDao().getNoteByUuid(noteUuid);
         NoteBean noteBean = new NoteBean();
         noteBean.syncNote(entityNote);
@@ -53,7 +52,7 @@ public class NoteRepository {
     }
 
     public long insertOrReplaceNote(NoteBean noteBean) {
-        final NoteDao noteDao = AppDataBase.getInstance(MoteApplication.getContext()).noteDao();
+        final NoteDao noteDao = AppDataBase.getInstance().noteDao();
         return noteDao.insertNote(noteBean);
     }
 
@@ -71,7 +70,7 @@ public class NoteRepository {
     }
 
     public void updateNoteDeletedById(long noteUuid) {
-        final NoteDao noteDao = AppDataBase.getInstance(MoteApplication.getContext()).noteDao();
+        final NoteDao noteDao = AppDataBase.getInstance().noteDao();
         noteDao.updateNoteDeletedOrNotById(YES, System.currentTimeMillis(), noteUuid);
     }
 }

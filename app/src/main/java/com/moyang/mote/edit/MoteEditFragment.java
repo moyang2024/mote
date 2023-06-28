@@ -149,6 +149,7 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
 
     @Override
     public void onClickEditor() {
+        Log.i(TAG, "onClickEditor ");
         if (mDataBinding.moEditorPanel.isOpened()) {
             mDataBinding.moEditorPanel.openOrClose(Constants.NoteEditMenuIndex.DEFAULT);
             mDataBinding.moEditorMenu.reset();
@@ -156,6 +157,14 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
     }
 
     private void initWebView() {
+        mDataBinding.moWebView.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+
+            @Override
+            public void onFocusChange(View v, boolean hasFocus) {
+                Log.i("mono", "v == " + hasFocus);
+
+            }
+        });
 //        mDataBinding.moWebView.setOnDragListener(new View.OnDragListener() {
 //            @Override
 //            public boolean onDrag(View v, DragEvent event) {
@@ -182,16 +191,16 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
     private void createNote() {
         mViewModel.createNote();
         mDataBinding.moWebView.setPageListener(() -> {
-            mWebViewBright.renderMote(!isEditStatus(), "");
+            mWebViewBright.renderMote(false, !isEditStatus(), "");
         });
     }
 
     @Override
-    public void renderMoEditor(String jsonContent) {
+    public void renderMoEditor(String data, boolean isHtml) {
         // 笔记内容变化更新UI
-        Log.i(TAG ,"renderMoEditor jsonContent === " + jsonContent);
+        Log.i(TAG ,"renderMoEditor data === " + data);
         mDataBinding.moWebView.setPageListener(() -> {
-            mWebViewBright.renderMote(!isEditStatus(), jsonContent);
+            mWebViewBright.renderMote(isHtml, !isEditStatus(), data);
         });
     }
 
