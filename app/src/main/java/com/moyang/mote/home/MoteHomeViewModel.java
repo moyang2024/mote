@@ -4,7 +4,9 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.moyang.commons.async.ThreadManager;
+import com.moyang.mote.R;
 import com.moyang.mote.base.BaseViewModel;
+import com.moyang.mote.commons.manager.MoActivityManager;
 import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.db.repository.NoteRepository;
 
@@ -69,7 +71,7 @@ public class MoteHomeViewModel extends BaseViewModel {
     }
 
     public String getFolderName() {
-        return "文件夹";
+        return MoActivityManager.getInstance().getCurrentActivity().getString(R.string.default_my_note);
     }
 
     public MutableLiveData<String> getStoreUrl() {

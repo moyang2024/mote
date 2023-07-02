@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="item_bg">#F8F7F6</color>
+    <color name="item_bg">@color/color_bg</color>
 </resources>

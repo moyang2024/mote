@@ -7,6 +7,6 @@
 
     <item
         android:id="@+id/nav_menu_brand"
-        android:icon="@drawable/ic_home_nav_brand"
+        android:icon="@drawable/ic_home_nav_room"
         android:title="@string/title_home_brand" />
 </menu>

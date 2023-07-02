@@ -363,4 +363,5 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
             }
         });
     }
+
 }

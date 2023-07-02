@@ -84,8 +84,4 @@ public class MoteHomeActivity extends BaseActivity {
         }
     }
 
-    @Override
-    protected boolean isNoActionBar() {
-        return true;
-    }
 }

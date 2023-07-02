@@ -49,5 +49,7 @@
     <string name="store_done">收藏</string>
     <string name="store_cancel">取消</string>
     <string name="title_home_mote">我的笔记</string>
-    <string name="title_home_brand">个人品牌</string>
+    <string name="title_home_brand">个人空间</string>
+    <string name="folder_label">文件夹</string>
+    <string name="default_my_note">我的笔记</string>
 </resources>

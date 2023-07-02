@@ -5,7 +5,7 @@
 
     <com.moyang.mote.ui.MoToolBar
         android:id="@+id/mo_toolbar"
-        android:layout_height="?attr/actionBarSize"
+        android:layout_height="wrap_content"
         android:layout_width="match_parent">
 
     </com.moyang.mote.ui.MoToolBar>

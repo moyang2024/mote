@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
@@ -11,87 +12,92 @@
             name="click"
             type="com.moyang.mote.home.MoteHomeFragment.ProxyClick" />
     </data>
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:background="@color/color_bg"
-        tools:context=".home.MoteHomeFragment">
-
-        <LinearLayout
-            android:id="@+id/home_action_bar"
+        android:orientation="vertical">
+        <include
+            android:id="@+id/toolbar_layout"
+            layout="@layout/mo_coordinator_toolbar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/default_margin_dimen"
-            android:layout_marginEnd="@dimen/default_margin_dimen"
-            android:layout_marginTop="36dp"
-            android:layout_marginBottom="24dp">
-
-            <ImageView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@drawable/ic_baseline_arrow_back_ios_24"
-                android:contentDescription="@string/back_folder_list">
-            </ImageView>
-            <TextView
+            android:layout_height="@dimen/toolbar_min_height"
+            android:layout_marginTop="@dimen/dimen_32"
+            android:layout_marginBottom="@dimen/toolbar_bar_top" />
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/color_transparent"
+            tools:context=".home.MoteHomeFragment">
+            <com.google.android.material.appbar.AppBarLayout
+                android:id="@+id/appbar_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="@dimen/title_small_h3"
-                android:textColor="@color/colorAccent"
-                android:text="@{viewModel.folderName}">
-            </TextView>
-        </LinearLayout>
+                android:background="@color/color_transparent">
 
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" >
-            <LinearLayout
+                <com.google.android.material.appbar.CollapsingToolbarLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:contentScrim="@color/color_transparent"
+                    app:layout_scrollFlags="scroll|enterAlwaysCollapsed">
+                    <TextView
+                        android:id="@+id/folder_title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="@dimen/dimen_8"
+                        android:layout_marginStart="@dimen/default_margin_dimen"
+                        android:layout_marginEnd="@dimen/default_margin_dimen"
+                        android:text="@{viewModel.folderName}"
+                        android:textColor="@color/color_black"
+                        android:textSize="@dimen/title_h1"
+                        app:layout_collapseMode="pin">
+                    </TextView>
+                </com.google.android.material.appbar.CollapsingToolbarLayout>
+                <FrameLayout
+                    android:id="@+id/search_bar"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dimen_48"
+                    android:orientation="vertical">
+                    <com.moyang.mote.ui.MoSearchEditText
+                        android:id="@+id/mo_search_edittext"
+                        android:layout_width="match_parent"
+                        android:layout_height="32dp"
+                        android:layout_marginHorizontal="@dimen/margin_card_default"
+                        android:background="@drawable/rounded_search_edittext"
+                        android:drawableStart="@drawable/ic_baseline_search_24"
+                        android:drawablePadding="5dp"
+                        android:hint="@string/search_note"
+                        android:imeOptions="actionSearch"
+                        android:inputType="text"
+                        android:paddingStart="@dimen/mo_card_padding"
+                        android:paddingEnd="@dimen/mo_card_padding"
+                        android:singleLine="true"
+                        android:textSize="14sp">
+                    </com.moyang.mote.ui.MoSearchEditText>
+                </FrameLayout>
+
+            </com.google.android.material.appbar.AppBarLayout>
+
+            <com.moyang.mote.ui.MoNoteListView
+                android:id="@+id/recycler_note_list"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/default_margin_dimen"
-                android:layout_marginEnd="@dimen/default_margin_dimen"
-                android:orientation="vertical">
-
-                <com.moyang.mote.ui.MoSearchEditText
-                    android:layout_width="match_parent"
-                    android:layout_height="32dp"
-                    android:id="@+id/mo_search_edittext"
-                    android:background="@drawable/rounded_search_edittext"
-                    android:textSize="14sp"
-                    android:paddingStart="12dp"
-                    android:paddingEnd="12dp"
-                    android:drawableStart="@drawable/ic_baseline_search_24"
-                    android:drawablePadding="5dp"
-                    android:inputType="text"
-                    android:singleLine="true"
-                    android:imeOptions="actionSearch"
-                    android:hint="@string/search_note">
-                </com.moyang.mote.ui.MoSearchEditText>
-
-                <com.moyang.mote.ui.MoNoteListView
-                    android:id="@+id/recycler_note_list"
-                    android:layout_marginTop="16dp"
-                    android:layout_marginBottom="16dp"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent" />
-            </LinearLayout>
+                android:layout_height="match_parent"
+                android:layout_marginHorizontal="@dimen/margin_card_default"
+                app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
             <com.google.android.material.floatingactionbutton.FloatingActionButton
                 android:id="@+id/fab_add_note"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_gravity="end|bottom"
+                android:layout_marginEnd="@dimen/margin_default"
+                android:layout_marginBottom="@dimen/margin_default"
                 android:background="@drawable/shape_circle"
                 android:backgroundTint="@color/colorAccent"
-                android:src="@drawable/ic_baseline_add_24"
-                android:layout_alignParentBottom="true"
-                android:layout_alignParentEnd="true"
-                android:layout_marginEnd="16dp"
-                android:layout_marginBottom="96dp"
+                android:contentDescription="@string/add_new_note"
                 android:onClick="@{() -> click.addNewNote()}"
-                android:contentDescription="@string/add_new_note">
+                android:src="@drawable/ic_baseline_add_24">
             </com.google.android.material.floatingactionbutton.FloatingActionButton>
-        </RelativeLayout>
 
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
     </LinearLayout>
 </layout>

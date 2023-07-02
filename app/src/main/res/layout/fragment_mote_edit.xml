@@ -21,6 +21,7 @@
             android:id="@+id/mo_toolbar"
             android:paddingStart="@dimen/dimen_0"
             android:paddingEnd="@dimen/dimen_6"
+            android:layout_marginTop="@dimen/toolbar_bar_top"
             android:layout_height="?attr/actionBarSize"
             android:layout_width="match_parent"/>
 

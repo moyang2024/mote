@@ -16,6 +16,7 @@ import androidx.annotation.NonNull;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.google.android.material.appbar.AppBarLayout;
 import com.moyang.mote.BR;
 import com.moyang.mote.R;
 import com.moyang.mote.base.BaseFragment;
@@ -72,6 +73,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
     @Override
     protected void init() {
         mViewModel.loadData();
+        initAppBarLayout();
         initRecyclerView();
     }
 
@@ -98,6 +100,22 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
                 mViewModel.getStoreUrl().setValue(matcher.group());
             }
         }
+    }
+
+    private void initAppBarLayout() {
+        mDataBinding.appbarLayout.addOnOffsetChangedListener(new AppBarLayout.OnOffsetChangedListener() {
+            @Override
+            public void onOffsetChanged(AppBarLayout appBarLayout, int verticalOffset) {
+                if (Math.abs(verticalOffset) >= appBarLayout.getTotalScrollRange()) {
+                    mDataBinding.toolbarLayout.coordinatorToolbar.setFolderTitle(View.VISIBLE);
+                    mDataBinding.folderTitle.setVisibility(View.INVISIBLE);
+                }
+                if (verticalOffset == 0) {
+                    mDataBinding.folderTitle.setVisibility(View.VISIBLE);
+                    mDataBinding.toolbarLayout.coordinatorToolbar.setFolderTitle(View.INVISIBLE);
+                }
+            }
+        });
     }
 
     private void initRecyclerView() {

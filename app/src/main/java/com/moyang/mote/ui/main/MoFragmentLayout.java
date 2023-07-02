@@ -60,7 +60,6 @@ public class MoFragmentLayout extends LinearLayout {
     @Override
     protected void onConfigurationChanged(Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
-        Log.i(TAG,"onConfigurationChanged" + newConfig.screenLayout);
         boolean isPad = ScreenUtils.isPadByConfig(newConfig);
         resetLayout(isPad);
     }

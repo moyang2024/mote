@@ -1,6 +1,7 @@
 package com.moyang.mote.ui;
 
 import android.content.Context;
+import android.content.res.Configuration;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.View;
@@ -76,4 +77,12 @@ public class MoToolBar extends Toolbar {
         mUndoView.setVisibility(isEdit ? VISIBLE : GONE);
         mRedoView.setVisibility(isEdit ? VISIBLE : GONE);
     }
+
+    @Override
+    protected void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        Log.d("moyang","newConfig " + (newConfig.screenLayout & Configuration.SCREENLAYOUT_SIZE_MASK));
+    }
+
+
 }

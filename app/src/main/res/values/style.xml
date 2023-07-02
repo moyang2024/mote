@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--主标题-->
+    <style name="ToolbarTitle" parent="@style/TextAppearance.Widget.AppCompat.Toolbar.Title">
+        <item name="android:textColor">#f0f0</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!--子标题-->
+    <style name="ToolbarSubtitle" parent="@style/TextAppearance.Widget.AppCompat.Toolbar.Subtitle">
+        <item name="android:textColor">#f0f0</item>
+        <item name="android:textSize">10sp</item>
+    </style>
+</resources>
