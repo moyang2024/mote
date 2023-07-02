@@ -32,7 +32,7 @@
     <color name="color_929ea4">#929EA4</color>
 
     <color name="color_bg">#FFFFFFFF</color>
-    <color name="color_menu_bg">#F5F5F4</color>
-    <color name="item_bg">@color/color_bg</color>
-    <color name="item_bg_press">#E6E6E6</color>
+    <color name="color_menu_bg">@color/color_transparent</color>
+    <color name="item_bg">#FFFFFFFF</color>
+    <color name="item_bg_press">#F5F5F4</color>
 </resources>

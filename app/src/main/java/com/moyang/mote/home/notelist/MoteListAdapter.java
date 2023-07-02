@@ -9,6 +9,7 @@ import static com.moyang.mote.commons.ItemConstants.ITEM_TYPE_TITLE;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.databinding.DataBindingUtil;
@@ -29,6 +30,8 @@ import java.util.List;
  * @date: 2023/3/12 22:21
  */
 public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListItem> implements SwipeListener{
+
+    private int mLastSelectedPos;
 
     MoteListSwipeHelper mMoteListSwipeHelper = new MoteListSwipeHelper();
 
@@ -53,6 +56,7 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
         return mList.get(position).getItemType();
     }
 
+
     @Override
     public void onBindViewHolder(@NonNull CommonViewHolder commonViewHolder, int position) {
         super.onBindViewHolder(commonViewHolder, position);
@@ -60,6 +64,8 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
             return;
         }
         SwipeItemLayout swipeLayout = commonViewHolder.itemView.findViewById(R.id.note_item_container);
+        LinearLayout contentItem = commonViewHolder.itemView.findViewById(R.id.note_item);
+        contentItem.setSelected(mLastSelectedPos == position);
         if (swipeLayout != null) {
             mMoteListSwipeHelper.bindSwipeLayout(mList.get(position).uuid, swipeLayout);
             swipeLayout.setSwipeListener(this);
@@ -116,5 +122,12 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
 
     public void closeSwipedItem() {
         mMoteListSwipeHelper.closeSwipedItem();
+    }
+
+    public void onSelectedPosChange(int selectedPos) {
+        // 原来的去掉selected
+        this.notifyItemChanged(mLastSelectedPos);
+        this.notifyItemChanged(selectedPos);
+        this.mLastSelectedPos = selectedPos;
     }
 }

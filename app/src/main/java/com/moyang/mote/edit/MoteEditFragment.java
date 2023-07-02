@@ -97,6 +97,13 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
         changeEditMode(mCurrentEditMode);
     }
 
+    public void resetAll(String uuid) {
+        mCurrentEditMode = SHOW_DETAIL;
+        changeEditMode(mCurrentEditMode);
+        mViewModel.setNoteUuid(uuid);
+        initEditor();
+    }
+
     private void changeEditMode(int editMode) {
         Log.i(TAG, "changeEditMode " + editMode);
         mCurrentEditMode = editMode;

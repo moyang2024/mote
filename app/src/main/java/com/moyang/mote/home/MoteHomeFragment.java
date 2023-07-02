@@ -13,6 +13,8 @@ import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
@@ -29,6 +31,7 @@ import com.moyang.mote.home.notelist.MoteListAdapter;
 import com.moyang.mote.ui.SwipeItemLayout;
 import com.moyang.mote.utils.ClipBoardUtils;
 import com.moyang.mote.utils.MoUtils;
+import com.moyang.mote.utils.ScreenUtils;
 
 import org.apache.commons.collections4.CollectionUtils;
 
@@ -43,6 +46,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
 
     private static final String TAG = "MoteHomeFragment";
     private ProxyClick mProxyClick;
+    private DataChangeCallBack mDataChangeCallBack;
 
     /**
      * 初始化实例
@@ -75,6 +79,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
         mViewModel.loadData();
         initAppBarLayout();
         initRecyclerView();
+        mViewModel.initObserver(getViewLifecycleOwner());
     }
 
     @Override
@@ -119,16 +124,14 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
     }
 
     private void initRecyclerView() {
-
         MoteListAdapter<NoteListItem> moteListAdapter = new MoteListAdapter<>(R.layout.mo_note_list_item, BR.NoteItem) {
             @Override
             public void addListener(@NonNull View root, @NonNull NoteListItem itemData, int position) {
                 if (itemData.isNormalType()) {
-                    onNoteItemClick(this, root, itemData);
+                    onNoteItemClick(this, root, itemData, position);
                 } else if (itemData.isStoreType()) {
                     onStoreItemClick(this, root, itemData);
                 }
-
             }
         };
         mDataBinding.recyclerNoteList.setAdapter(moteListAdapter);
@@ -152,7 +155,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
         });
     }
 
-    private void onNoteItemClick(MoteListAdapter<NoteListItem> moteListAdapter, @NonNull View root, @NonNull NoteListItem itemData) {
+    private void onNoteItemClick(MoteListAdapter<NoteListItem> moteListAdapter, @NonNull View root, @NonNull NoteListItem itemData, int position) {
         SwipeItemLayout listItemContainer = root.findViewById(R.id.note_item_container);
         // listItemContainer 不能设置事件监听
         LinearLayout linearLayout = listItemContainer.findViewById(R.id.note_item);
@@ -161,6 +164,12 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
             if (moteListAdapter.hasSwipedItem()) {
                 moteListAdapter.closeSwipedItem();
             } else {
+                if (ScreenUtils.isPad(requireContext())) {
+                    // 选中新的
+                    moteListAdapter.onSelectedPosChange(position);
+                    mViewModel.getSelectedItem().setValue(itemData);
+                    return;
+                }
                 mProxyClick.showNote(itemData);
             }
         });
@@ -226,6 +235,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
     }
 
     private void addNoteListObserver(MoteListAdapter<NoteListItem> moteListAdapter) {
+        Log.i(TAG, "mono addNoteListObserver ......");
         // 监听数据库变化,更新笔记列表
         mViewModel.getNoteList().observe(getViewLifecycleOwner(), list -> {
             Log.i(TAG, "getNoteList observe onChanged");
@@ -236,8 +246,29 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
                 noteListItemList.add(noteListItem);
             }
             moteListAdapter.onItemDataChanged(noteListItemList);
+            MutableLiveData<NoteBean> selectedItem = mViewModel.getSelectedItem();
+            if (selectedItem.getValue() == null) {
+                selectedItem.setValue(CollectionUtils.isEmpty(list) ? null : list.get(0));
+            }
             // addSwipeListener(commonAdapter, list);
         });
+        mViewModel.getSelectedItem().observe(getViewLifecycleOwner(), new Observer<NoteBean>() {
+            @Override
+            public void onChanged(@NonNull NoteBean item) {
+                Log.i(TAG, "getSelectedItem onChanged item.uuid == " + item.uuid);
+                if (mDataChangeCallBack != null) {
+                    mDataChangeCallBack.onDataChange(item.uuid);
+                }
+            }
+        });
+    }
+
+    /**
+     * 设置change back回调
+     * @param callBack 回调函数
+     */
+    public void setDataChangeCallBack(DataChangeCallBack callBack) {
+        mDataChangeCallBack = callBack;
     }
 
     public class ProxyClick {

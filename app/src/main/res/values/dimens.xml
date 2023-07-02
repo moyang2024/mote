@@ -16,7 +16,7 @@
     <dimen name="dimen_0">0dp</dimen>
     <dimen name="margin_edge">24dp</dimen>
     <dimen name="dimen_6">6dp</dimen>
-    <dimen name="dimen_edit_menu_height">48dp</dimen>
+    <dimen name="dimen_edit_menu_height">@dimen/bottom_menu_height</dimen>
     <dimen name="dimen_48">48dp</dimen>
     <dimen name="dimen_60">60dp</dimen>
     <dimen name="dimen_16sp">16sp</dimen>
@@ -31,4 +31,5 @@
     <dimen name="dimen_4">4dp</dimen>
     <dimen name="toolbar_min_height">24dp</dimen>
     <dimen name="dimen_32">32dp</dimen>
+    <dimen name="bottom_menu_height">56dp</dimen>
 </resources>

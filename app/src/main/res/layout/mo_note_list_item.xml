@@ -39,6 +39,7 @@
             android:orientation="horizontal"
             android:paddingVertical="@dimen/dimen_10"
             android:paddingHorizontal="@dimen/dimen_12"
+            android:background="@drawable/note_item_selector"
             android:clickable="true">
 
             <LinearLayout

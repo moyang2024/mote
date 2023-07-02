@@ -46,6 +46,18 @@ public class MoteHomeActivity extends BaseActivity {
         if (isPad) {
             initEditFragment();
         }
+        setCallBack();
+    }
+
+    private void setCallBack() {
+        DataChangeCallBack callBack = uuid -> {
+            if (mEditFragment != null) {
+                mEditFragment.resetAll(uuid);
+            }
+        };
+        if (mHomeFragment != null) {
+            mHomeFragment.setDataChangeCallBack(callBack);
+        }
     }
 
     private void initPerFragment() {
@@ -83,5 +95,7 @@ public class MoteHomeActivity extends BaseActivity {
             initEditFragment();
         }
     }
+
+
 
 }

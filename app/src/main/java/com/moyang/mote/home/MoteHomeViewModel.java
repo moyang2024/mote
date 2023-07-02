@@ -1,5 +1,6 @@
 package com.moyang.mote.home;
 
+import androidx.lifecycle.LifecycleOwner;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
@@ -12,6 +13,8 @@ import com.moyang.mote.db.repository.NoteRepository;
 
 import java.util.List;
 
+import io.reactivex.rxjava3.annotations.NonNull;
+
 /**
  * @author moyang
  */
@@ -23,6 +26,8 @@ public class MoteHomeViewModel extends BaseViewModel {
 
     private MutableLiveData<String> mFolderName;
 
+    private MutableLiveData<NoteBean> mSelectedItem;
+
     private MutableLiveData<List<NoteBean>> mHomeNoteList;
 
     private final MutableLiveData<String> mStoreUrl;
@@ -33,6 +38,7 @@ public class MoteHomeViewModel extends BaseViewModel {
         mHomeNoteList = new MutableLiveData<>();
         mNoteRepository = new NoteRepository();
         mStoreUrl = new MutableLiveData<>();
+        mSelectedItem = new MutableLiveData<>();
     }
 
     /**
@@ -49,6 +55,10 @@ public class MoteHomeViewModel extends BaseViewModel {
      */
     public LiveData<List<NoteBean>> getNoteList() {
         return mHomeNoteList;
+    }
+
+    public MutableLiveData<NoteBean> getSelectedItem() {
+        return mSelectedItem;
     }
 
     /**
@@ -76,5 +86,9 @@ public class MoteHomeViewModel extends BaseViewModel {
 
     public MutableLiveData<String> getStoreUrl() {
         return mStoreUrl;
+    }
+
+    public void initObserver(@NonNull LifecycleOwner viewLifecycleOwner) {
+
     }
 }
