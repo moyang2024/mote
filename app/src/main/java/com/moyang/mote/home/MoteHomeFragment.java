@@ -140,6 +140,21 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
         addNoteListObserver(moteListAdapter);
         // 2. 监听收藏的连接变化(剪切板)
         addStoreUrlObserver(moteListAdapter);
+        if (ScreenUtils.isPad(requireContext())) {
+            initPadList();
+        }
+    }
+
+    private void initPadList() {
+        mViewModel.getSelectedItem().observe(getViewLifecycleOwner(), new Observer<NoteBean>() {
+            @Override
+            public void onChanged(@NonNull NoteBean item) {
+                Log.i(TAG, "getSelectedItem onChanged item.uuid == " + item.uuid);
+                if (mDataChangeCallBack != null) {
+                    mDataChangeCallBack.onDataChange(item.uuid);
+                }
+            }
+        });
     }
 
     private void onStoreItemClick(MoteListAdapter<NoteListItem> noteListAdapter, @NonNull View root, @NonNull NoteListItem itemData) {
@@ -251,15 +266,6 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
                 selectedItem.setValue(CollectionUtils.isEmpty(list) ? null : list.get(0));
             }
             // addSwipeListener(commonAdapter, list);
-        });
-        mViewModel.getSelectedItem().observe(getViewLifecycleOwner(), new Observer<NoteBean>() {
-            @Override
-            public void onChanged(@NonNull NoteBean item) {
-                Log.i(TAG, "getSelectedItem onChanged item.uuid == " + item.uuid);
-                if (mDataChangeCallBack != null) {
-                    mDataChangeCallBack.onDataChange(item.uuid);
-                }
-            }
         });
     }
 

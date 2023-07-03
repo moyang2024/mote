@@ -20,7 +20,7 @@
         android:theme="@style/Theme.Mote">
         <activity
             android:name=".edit.MoteEditActivity"
-            android:windowSoftInputMode="adjustResize"
+            android:windowSoftInputMode="adjustPan"
             android:exported="false" />
         <activity
             android:name=".home.MoteHomeActivity"
