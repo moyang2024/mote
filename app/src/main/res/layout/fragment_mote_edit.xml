@@ -15,6 +15,7 @@
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:background="@color/color_bg"
+        android:fitsSystemWindows="true"
         tools:context=".edit.MoteEditFragment">
 
         <com.moyang.mote.ui.MoToolBar
@@ -22,7 +23,7 @@
             android:paddingStart="@dimen/dimen_0"
             android:paddingEnd="@dimen/dimen_6"
             android:layout_marginTop="@dimen/toolbar_bar_top"
-            android:layout_height="?attr/actionBarSize"
+            android:layout_height="@dimen/toolbar_min_height"
             android:layout_width="match_parent"/>
 
         <com.moyang.mote.ui.MoWebView
