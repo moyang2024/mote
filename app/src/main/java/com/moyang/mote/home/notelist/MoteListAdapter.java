@@ -21,6 +21,7 @@ import com.moyang.mote.commons.CommonViewHolder;
 import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.db.modao.bean.NoteListItem;
 import com.moyang.mote.ui.SwipeItemLayout;
+import com.moyang.mote.utils.ScreenUtils;
 
 import java.util.List;
 
@@ -65,7 +66,11 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
         }
         SwipeItemLayout swipeLayout = commonViewHolder.itemView.findViewById(R.id.note_item_container);
         LinearLayout contentItem = commonViewHolder.itemView.findViewById(R.id.note_item);
-        contentItem.setSelected(mLastSelectedPos == position);
+        boolean isPad = ScreenUtils.isPad(contentItem.getContext());
+        // 手机形态不支持选中item
+        if (isPad) {
+            contentItem.setSelected(mLastSelectedPos == position);
+        }
         if (swipeLayout != null) {
             mMoteListSwipeHelper.bindSwipeLayout(mList.get(position).uuid, swipeLayout);
             swipeLayout.setSwipeListener(this);

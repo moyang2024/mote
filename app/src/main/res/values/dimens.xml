@@ -29,7 +29,7 @@
     <dimen name="dimen_24">24dp</dimen>
     <dimen name="dimen_20">20dp</dimen>
     <dimen name="dimen_4">4dp</dimen>
-    <dimen name="toolbar_min_height">24dp</dimen>
+    <dimen name="toolbar_min_height">48dp</dimen>
     <dimen name="dimen_32">32dp</dimen>
     <dimen name="bottom_menu_height">56dp</dimen>
 </resources>

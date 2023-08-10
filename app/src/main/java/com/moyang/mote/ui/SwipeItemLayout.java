@@ -35,8 +35,6 @@ public class SwipeItemLayout extends FrameLayout {
 
     private int mLastX;
     private int mLastY;
-    private int mDownX;
-    private int mDownY;
 
     private boolean mIsLeft;
     /**
@@ -75,14 +73,15 @@ public class SwipeItemLayout extends FrameLayout {
     public boolean onInterceptTouchEvent(MotionEvent event) {
         int action = event.getAction();
         boolean isIntercept = super.onInterceptTouchEvent(event);
+        Log.i("moyang99", "isIntercept == " + isIntercept + " action == " + event.getAction() + getParent());
         //检查速度测量器，如果为null，获得一个
         if (mVelocityTracker == null) {
             mVelocityTracker = VelocityTracker.obtain();
         }
         switch (action) {
             case MotionEvent.ACTION_DOWN:
-                mDownX = (int)event.getX();
-                mDownY = (int)event.getY();
+                mLastX = (int)event.getX();
+                mLastY = (int)event.getY();
                 break;
             case MotionEvent.ACTION_MOVE:
                 mVelocityTracker.computeCurrentVelocity(1000, mScaledMaximumFlingVelocity);
@@ -119,8 +118,9 @@ public class SwipeItemLayout extends FrameLayout {
         }
         switch (action) {
             case MotionEvent.ACTION_DOWN: {
-                mLastX = (int)event.getX();
-                mLastY = (int)event.getY();
+                // ？？？ 为什么不走
+//                mLastX = (int)event.getX();
+//                mLastY = (int)event.getY();
                 break;
             }
             case MotionEvent.ACTION_MOVE: {
@@ -213,8 +213,8 @@ public class SwipeItemLayout extends FrameLayout {
         // 2.如果x方向的侧滑距离大于y方向滑动距离，且x方向达到最小滑动距离；
         float xVelocity = mVelocityTracker.getXVelocity();
         float yVelocity = mVelocityTracker.getYVelocity();
-        int disX = (int)(event.getX() - mDownX);
-        int disY = (int)(event.getY() - mDownY);
+        int disX = (int)(event.getX() - mLastX);
+        int disY = (int)(event.getY() - mLastY);
         boolean flag1 = Math.abs(xVelocity) > mScaledMinimumFlingVelocity
                 && Math.abs(xVelocity) > Math.abs(yVelocity);
         boolean flag2 = Math.abs(disX) > mScaledTouchSlop
