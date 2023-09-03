@@ -52,4 +52,6 @@
     <string name="title_home_brand">个人空间</string>
     <string name="folder_label">文件夹</string>
     <string name="default_my_note">我的笔记</string>
+    <string name="yesterday">昨天</string>
+    <string name="day_of_week">星期</string>
 </resources>

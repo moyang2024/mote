@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="SwipeItemId">
+        <attr name="leftMenuId" format="reference"/>
+        <attr name="rightMenuId" format="reference"/>
+        <attr name="itemId" format="reference"/>
+    </declare-styleable>
+
+    <declare-styleable name="MoImageView">
+        <attr name="moRadius" format="integer"/>
+        <attr name="compressType">
+            <enum name="noCompress" value="0" />
+            <enum name="quality" value="1" />
+            <enum name="size" value="2" />
+            <enum name="pixel" value="3" />
+        </attr>
+    </declare-styleable>
+
+</resources>

@@ -135,6 +135,13 @@ public class MoUtils {
         return imageFileName.substring(startIndex, endIndex);
     }
 
+    public static String getImageFileName(String imageUuid) {
+        if (TextUtils.isEmpty(imageUuid)) {
+            return "";
+        }
+        return IMG_NAME_PRE + SEPARATOR + imageUuid + IMG_TYPE_JPG;
+    }
+
     public static boolean isAvailableUri(Uri itemUri) {
         if (itemUri == null || TextUtils.isEmpty(itemUri.toString())) {
             return false;

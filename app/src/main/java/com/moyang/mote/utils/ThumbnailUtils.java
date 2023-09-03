@@ -1,9 +1,13 @@
 package com.moyang.mote.utils;
 
+import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Rect;
+import android.util.Log;
+
+import com.moyang.mote.MoteApplication;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -15,6 +19,8 @@ import java.io.FileOutputStream;
  * @date: 2023/3/12 17:07
  */
 public class ThumbnailUtils {
+
+    private static final String THUMBNAIL_IMAGE_NAME = "thumbnail.jpg";
 
     /**
      * 质量压缩
@@ -44,7 +50,7 @@ public class ThumbnailUtils {
      */
     public static void compressBitmapToFile(Bitmap bmp, File file){
         // 尺寸压缩倍数,值越大，图片尺寸越小
-        int ratio = 2;
+        int ratio = 10;
         // 压缩Bitmap到对应尺寸
         Bitmap result = Bitmap.createBitmap(bmp.getWidth() / ratio, bmp.getHeight() / ratio, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(result);
@@ -60,7 +66,7 @@ public class ThumbnailUtils {
             fos.flush();
             fos.close();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.e("mono", e.getMessage());
         }
     }
 
@@ -86,7 +92,22 @@ public class ThumbnailUtils {
             fos.flush();
             fos.close();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.e("mono", e.getMessage());
         }
+    }
+
+    public static void saveNoteThumbnailImage(String noteUuid, String firstImageName) {
+        Context context = MoteApplication.getContext();
+        if (context == null) {
+            return;
+        }
+        File firstImage = MoUtils.getNoteFile(context, noteUuid, firstImageName);
+        String firstImagePath = firstImage.getPath();
+        File thumbnailImage = MoUtils.getNoteFile(context, noteUuid, THUMBNAIL_IMAGE_NAME);
+        compressBitmap(firstImagePath, thumbnailImage);
+    }
+
+    public static File getNoteThumbnailFile(String uuid) {
+        return MoUtils.getNoteFile(MoteApplication.getContext(), uuid, THUMBNAIL_IMAGE_NAME);
     }
 }

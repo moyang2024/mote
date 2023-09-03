@@ -32,4 +32,6 @@
     <dimen name="toolbar_min_height">48dp</dimen>
     <dimen name="dimen_32">32dp</dimen>
     <dimen name="bottom_menu_height">56dp</dimen>
+    <dimen name="dimen_72">72dp</dimen>
+    <dimen name="dimen_90">90dp</dimen>
 </resources>

@@ -1,8 +1,7 @@
-package com.moyang.mote.ui;
+package com.moyang.moui.widgets;
 
 import android.content.Context;
 import android.util.AttributeSet;
-import android.util.Log;
 import android.widget.LinearLayout;
 import android.widget.OverScroller;
 

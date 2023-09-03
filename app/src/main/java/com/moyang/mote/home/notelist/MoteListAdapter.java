@@ -6,6 +6,8 @@ import static com.moyang.mote.commons.ItemConstants.ITEM_TYPE_NOTE;
 import static com.moyang.mote.commons.ItemConstants.ITEM_TYPE_STORE;
 import static com.moyang.mote.commons.ItemConstants.ITEM_TYPE_TITLE;
 
+import android.graphics.BitmapFactory;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -20,9 +22,15 @@ import com.moyang.mote.commons.CommonAdapter;
 import com.moyang.mote.commons.CommonViewHolder;
 import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.db.modao.bean.NoteListItem;
-import com.moyang.mote.ui.SwipeItemLayout;
 import com.moyang.mote.utils.ScreenUtils;
+import com.moyang.mote.utils.ThumbnailUtils;
+import com.moyang.moui.widgets.MoImageView;
+import com.moyang.moui.widgets.SwipeInterface;
+import com.moyang.moui.widgets.SwipeItemLayout;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.util.List;
 
 /**
@@ -30,11 +38,11 @@ import java.util.List;
  * @author: moyang
  * @date: 2023/3/12 22:21
  */
-public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListItem> implements SwipeListener{
+public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListItem> implements SwipeInterface {
 
     private int mLastSelectedPos;
 
-    MoteListSwipeHelper mMoteListSwipeHelper = new MoteListSwipeHelper();
+    private SwipeItemLayout mSwipedItem;
 
     public MoteListAdapter(int defaultLayout, int brId) {
         super(defaultLayout, brId);
@@ -72,8 +80,26 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
             contentItem.setSelected(mLastSelectedPos == position);
         }
         if (swipeLayout != null) {
-            mMoteListSwipeHelper.bindSwipeLayout(mList.get(position).uuid, swipeLayout);
             swipeLayout.setSwipeListener(this);
+        }
+        MoImageView moImageView = commonViewHolder.itemView.findViewById(R.id.note_thumbnail);
+        showImageThumbnail(moImageView, mList.get(position));
+    }
+
+    private void showImageThumbnail(MoImageView moImageView, NoteListItem noteListItem) {
+        if (noteListItem == null || moImageView == null) {
+            return;
+        }
+        File noteThumbnailFile = ThumbnailUtils.getNoteThumbnailFile(noteListItem.uuid);
+        if (noteThumbnailFile == null || !noteThumbnailFile.exists()) {
+            moImageView.setVisibility(View.GONE);
+        } else {
+            try {
+                FileInputStream fileInputStream = new FileInputStream(noteThumbnailFile);
+                moImageView.setImageBitmap(BitmapFactory.decodeStream(fileInputStream));
+            } catch (FileNotFoundException e) {
+                throw new RuntimeException(e);
+            }
         }
     }
 
@@ -112,21 +138,31 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
     }
 
     @Override
-    public void swipeToOpen(SwipeItemLayout swipeItemLayout) {
-        mMoteListSwipeHelper.onItemSwiped(swipeItemLayout);
+    public void swipeToOpen(SwipeItemLayout swipeItemLayout, boolean isLeft) {
+        Log.i("mono", "swipeToOpen " + isLeft);
+        if (mSwipedItem != null) {
+            mSwipedItem.smoothCloseMenu();
+        }
+        mSwipedItem = swipeItemLayout;
     }
 
     @Override
     public void swipeToClose(SwipeItemLayout swipeItemLayout) {
-        mMoteListSwipeHelper.onSwipedItemClosed(swipeItemLayout);
+        if (mSwipedItem == swipeItemLayout) {
+            mSwipedItem = null;
+        }
     }
 
+    @Override
     public boolean hasSwipedItem() {
-        return mMoteListSwipeHelper.hasSwipedItem();
+        return mSwipedItem != null;
     }
 
+    @Override
     public void closeSwipedItem() {
-        mMoteListSwipeHelper.closeSwipedItem();
+        if (mSwipedItem != null) {
+            mSwipedItem.smoothCloseMenu();
+        }
     }
 
     public void onSelectedPosChange(int selectedPos) {

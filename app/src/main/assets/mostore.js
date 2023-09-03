@@ -432,7 +432,6 @@ MoStore.prototype = {
         for (var i = 0; i < attributes.length; i++) {
             var attr = attributes[i];
             if (attrsToPreserve.indexOf(attr.name) === -1 || !attr.value) {
-                console.log("mono", "attr.value == " + attr.value ,  "attr.name == " + attr.name)
                 node.removeAttribute(attr.name);
             }
         }

@@ -28,10 +28,10 @@ import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.db.modao.bean.NoteListItem;
 import com.moyang.mote.edit.MoteEditActivity;
 import com.moyang.mote.home.notelist.MoteListAdapter;
-import com.moyang.mote.ui.SwipeItemLayout;
 import com.moyang.mote.utils.ClipBoardUtils;
 import com.moyang.mote.utils.MoUtils;
 import com.moyang.mote.utils.ScreenUtils;
+import com.moyang.moui.widgets.SwipeItemLayout;
 
 import org.apache.commons.collections4.CollectionUtils;
 

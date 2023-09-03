@@ -168,7 +168,6 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
 
             @Override
             public void onFocusChange(View v, boolean hasFocus) {
-                Log.i("mono", "v == " + hasFocus);
 
             }
         });
@@ -365,6 +364,11 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
                 ImageElement imageElement = new ImageElement(result.getImgUuid(), result.getUri().toString());
                 imageElementList.add(imageElement);
             }
+//            if (resultList.size() > 0) {
+//                String imageFileName = MoUtils.getImageFileName(resultList.get(0).getImgUuid());
+//                ThumbnailUtils.saveNoteThumbnailImage(noteUuid, imageFileName);
+//            }
+
             if (mWebViewBright != null) {
                 mWebViewBright.addImageList(imageElementList);
             }

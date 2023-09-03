@@ -56,7 +56,6 @@ import com.moyang.mote.edit.text.TextEditorViewModel;
 import com.moyang.mote.edit.text.TextStyle;
 import com.moyang.mote.edit.webview.IWebViewInterface;
 import com.moyang.mote.utils.MoUtils;
-import com.moyang.mote.utils.MsonUtils;
 
 import java.util.Arrays;
 import java.util.List;
@@ -107,7 +106,6 @@ public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick,
         webViewBridge = webViewInterface;
         mTextEditorViewModel = textEditorViewModel;
         mTextEditorViewModel.getTextStyleLiveData().observe(viewLifecycleOwner, textStyle -> {
-            Log.i("moyang99", "getTextStyleLiveData onChanged .... " + MsonUtils.getJson(textStyle));
             switch (mCurrentOpenIndex) {
                 case Constants.NoteEditMenuIndex.FONT:
                     updateFontByTextStyle(textStyle);

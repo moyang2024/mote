@@ -58,7 +58,6 @@ public class MoToolBar extends Toolbar {
         if (mUndoView == null) {
             return;
         }
-        Log.i("moyang99", "refreshUndo undoEnable == " + undoEnable);
         mUndoView.setEnabled(undoEnable);
     }
 
@@ -66,7 +65,6 @@ public class MoToolBar extends Toolbar {
         if (mRedoView == null) {
             return;
         }
-        Log.i("moyang99", "refreshRedo redoEnable == " + redoEnable);
         mRedoView.setEnabled(redoEnable);
     }
 

@@ -34,13 +34,11 @@ public class MoWebView extends WebView {
 
     public MoWebView(@NonNull Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
-        Log.i("moyang99", "attrs 1 == " + MsonUtils.getJson(attrs));
         init();
     }
 
     public MoWebView(@NonNull Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
-        Log.i("moyang99", "attrs 2 == " + MsonUtils.getJson(attrs));
         init();
     }
 

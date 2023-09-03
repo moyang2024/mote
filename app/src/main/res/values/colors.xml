@@ -35,4 +35,5 @@
     <color name="color_menu_bg">@color/color_transparent</color>
     <color name="item_bg">#FFFFFFFF</color>
     <color name="item_bg_press">#F5F5F4</color>
+    <color name="item_bg_active">@color/colorAccent</color>
 </resources>

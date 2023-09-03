@@ -91,7 +91,6 @@ public class ImageHelper {
                         Log.i(TAG, "ImageTask copyFile file is fail");
                         continue;
                     }
-                    assert toFile != null;
                     Uri moteUri = FileProvider.getUriForFile(currentActivity, MOTE_AUTHORITY, toFile);
                     String uuid = MoUtils.getImageUuid(imageFileName);
                     ImageTaskResult result = new ImageTaskResult(uuid, moteUri);
@@ -140,6 +139,14 @@ public class ImageHelper {
 
         public Uri getUri() {
             return uri;
+        }
+
+        @Override
+        public String toString() {
+            return "ImageTaskResult{" +
+                    "imgUuid='" + imgUuid + '\'' +
+                    ", uri=" + uri +
+                    '}';
         }
     }
 

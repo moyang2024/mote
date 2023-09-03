@@ -1,6 +1,8 @@
-package com.moyang.mote.ui;
+package com.moyang.moui.widgets;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.res.TypedArray;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.MotionEvent;
@@ -12,8 +14,7 @@ import android.widget.OverScroller;
 
 import androidx.core.view.ViewCompat;
 
-import com.moyang.mote.R;
-import com.moyang.mote.home.notelist.SwipeListener;
+import com.moyang.moui.R;
 
 /**
  * @Description: 列表侧滑item布局
@@ -21,8 +22,11 @@ import com.moyang.mote.home.notelist.SwipeListener;
  * @date: 2023/3/13 23:26
  */
 public class SwipeItemLayout extends FrameLayout {
-
     private static final String TAG = "SwipeItemLayout";
+    private final int leftMenuId;
+    private final int rightMenuId;
+    private final int itemId;
+
     private LinearLayout mMainItemView;
     private SwipeMenuView mLeftMenuView;
     private SwipeMenuView mRightMenuView;
@@ -44,7 +48,7 @@ public class SwipeItemLayout extends FrameLayout {
     /**
      * 侧滑事件回调监听
      */
-    private SwipeListener mSwipeListener;
+    private SwipeInterface mSwipeListener;
 
     public SwipeItemLayout(Context context, AttributeSet attrs) {
         this(context, attrs, 0);
@@ -52,7 +56,12 @@ public class SwipeItemLayout extends FrameLayout {
 
     public SwipeItemLayout(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
-
+        @SuppressLint("CustomViewStyleable")
+        TypedArray typedArray = context.obtainStyledAttributes(attrs, R.styleable.SwipeItemId);
+        leftMenuId = typedArray.getResourceId(R.styleable.SwipeItemId_leftMenuId, -1);
+        rightMenuId = typedArray.getResourceId(R.styleable.SwipeItemId_rightMenuId, -1);
+        itemId = typedArray.getResourceId(R.styleable.SwipeItemId_itemId, -1);
+        typedArray.recycle();
         ViewConfiguration configuration = ViewConfiguration.get(getContext());
         mScaledTouchSlop = configuration.getScaledTouchSlop();
         mScaledMinimumFlingVelocity = configuration.getScaledMinimumFlingVelocity();
@@ -64,16 +73,15 @@ public class SwipeItemLayout extends FrameLayout {
     @Override
     protected void onFinishInflate() {
         super.onFinishInflate();
-        mLeftMenuView = findViewById(R.id.swipe_left);
-        mMainItemView = findViewById(R.id.note_item);
-        mRightMenuView = findViewById(R.id.swipe_right);
+        mLeftMenuView = findViewById(leftMenuId);
+        mMainItemView = findViewById(itemId);
+        mRightMenuView = findViewById(rightMenuId);
     }
 
     @Override
     public boolean onInterceptTouchEvent(MotionEvent event) {
         int action = event.getAction();
         boolean isIntercept = super.onInterceptTouchEvent(event);
-        Log.i("moyang99", "isIntercept == " + isIntercept + " action == " + event.getAction() + getParent());
         //检查速度测量器，如果为null，获得一个
         if (mVelocityTracker == null) {
             mVelocityTracker = VelocityTracker.obtain();
@@ -118,9 +126,7 @@ public class SwipeItemLayout extends FrameLayout {
         }
         switch (action) {
             case MotionEvent.ACTION_DOWN: {
-                // ？？？ 为什么不走
-//                mLastX = (int)event.getX();
-//                mLastY = (int)event.getY();
+                // todo ？？？ 为什么不走
                 break;
             }
             case MotionEvent.ACTION_MOVE: {
@@ -155,7 +161,7 @@ public class SwipeItemLayout extends FrameLayout {
                     // 向左侧滑达到侧滑最低速度，则打开
                     if (isOpenLeftMenu()) {
                         int duration = getSwipeDuration(event, velocity);
-                        smoothOpenMenu(duration);
+                        smoothOpenMenu(duration, true);
                     } else {
                         // 向右侧滑达到侧滑最低速度，则关闭
                         smoothCloseMenu();
@@ -164,7 +170,7 @@ public class SwipeItemLayout extends FrameLayout {
                     // 向左侧滑达到侧滑最低速度，则打开
                     if (isOpenRightMenu()) {
                         int duration = getSwipeDuration(event, velocity);
-                        smoothOpenMenu(duration);
+                        smoothOpenMenu(duration, false);
                     } else {
                         // 向右侧滑达到侧滑最低速度，则关闭
                         smoothCloseMenu();
@@ -188,8 +194,6 @@ public class SwipeItemLayout extends FrameLayout {
         }
         return super.onTouchEvent(event);
     }
-
-
 
     @Override
     public void computeScroll() {
@@ -259,10 +263,10 @@ public class SwipeItemLayout extends FrameLayout {
         return mVelocityTracker.getXVelocity() < -mScaledMinimumFlingVelocity || scrollX >= getRightMenuWidth() / 2;
     }
 
-    public void smoothOpenMenu(int duration) {
+    private void smoothOpenMenu(int duration, boolean isLeft) {
         Log.i(TAG, "smoothOpenMenu");
         if (mSwipeListener != null) {
-            mSwipeListener.swipeToOpen(this);
+            mSwipeListener.swipeToOpen(this, isLeft);
         }
         int scrollX = getScrollX();
         SwipeMenuView swipeMenuView = getMenuView();
@@ -344,8 +348,8 @@ public class SwipeItemLayout extends FrameLayout {
         }
 
         if (mLeftMenuView != null) {
-            int menuViewWidth = 200;
-            int menuViewHeight = mLeftMenuView.getMeasuredWidthAndState();
+            int menuViewWidth = mLeftMenuView.getMeasuredWidthAndState();
+            int menuViewHeight = mLeftMenuView.getMeasuredHeightAndState();
             FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams)mLeftMenuView.getLayoutParams();
             int top = getPaddingTop() + lp.topMargin;
             mLeftMenuView.layout(-menuViewWidth, top, 0, top + menuViewHeight);
@@ -362,7 +366,7 @@ public class SwipeItemLayout extends FrameLayout {
         }
     }
 
-    public void setSwipeListener(SwipeListener swipeListener) {
+    public void setSwipeListener(SwipeInterface swipeListener) {
         this.mSwipeListener = swipeListener;
     }
 }
