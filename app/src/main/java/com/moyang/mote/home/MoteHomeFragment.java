@@ -16,6 +16,7 @@ import androidx.annotation.NonNull;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.google.android.material.appbar.AppBarLayout;
@@ -27,6 +28,7 @@ import com.moyang.mote.databinding.FragmentMoteHomeBinding;
 import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.db.modao.bean.NoteListItem;
 import com.moyang.mote.edit.MoteEditActivity;
+import com.moyang.mote.home.notelist.MoItemTouchCallBack;
 import com.moyang.mote.home.notelist.MoteListAdapter;
 import com.moyang.mote.utils.ClipBoardUtils;
 import com.moyang.mote.utils.MoUtils;
@@ -128,7 +130,12 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
             @Override
             public void addListener(@NonNull View root, @NonNull NoteListItem itemData, int position) {
                 if (itemData.isNormalType()) {
-                    onNoteItemClick(this, root, itemData, position);
+                    SwipeItemLayout listItemContainer = root.findViewById(R.id.note_item_container);
+                    // listItemContainer 不能设置事件监听
+                    LinearLayout linearLayout = listItemContainer.findViewById(R.id.note_item);
+                    onNoteItemLongClick(this, linearLayout, itemData, position);
+                    onNoteItemClick(this, linearLayout, itemData, position);
+                    onNoteItemSwipeMenuClick(listItemContainer, itemData);
                 } else if (itemData.isStoreType()) {
                     onStoreItemClick(this, root, itemData);
                 }
@@ -136,6 +143,11 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
         };
         mDataBinding.recyclerNoteList.setAdapter(moteListAdapter);
         mDataBinding.recyclerNoteList.setLayoutManager(new LinearLayoutManager(getContext()));
+        // 设置长按拖拽
+        MoItemTouchCallBack touchCallBack = new MoItemTouchCallBack();
+        touchCallBack.setOnItemTouchListener(moteListAdapter);
+        ItemTouchHelper itemTouchHelper = new ItemTouchHelper(touchCallBack);
+        itemTouchHelper.attachToRecyclerView(mDataBinding.recyclerNoteList);
         // 1. 监听笔记列表数据库变化
         addNoteListObserver(moteListAdapter);
         // 2. 监听收藏的连接变化(剪切板)
@@ -143,6 +155,25 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
         if (ScreenUtils.isPad(requireContext())) {
             initPadList();
         }
+    }
+
+    private void onNoteItemSwipeMenuClick(View listItemContainer, NoteListItem itemData) {
+        ImageView delete = listItemContainer.findViewById(R.id.delete_note_item);
+        delete.setOnClickListener(listener -> {
+            mViewModel.deleteNoteById(itemData.id);
+        });
+        ImageView share = listItemContainer.findViewById(R.id.share_note_item);
+        share.setOnClickListener(listener -> {
+            Toast.makeText(getContext(), R.string.not_support_the_function, Toast.LENGTH_LONG).show();
+        });
+        ImageView fold = listItemContainer.findViewById(R.id.fold_note_item);
+        fold.setOnClickListener(listener -> {
+            Toast.makeText(getContext(), R.string.not_support_the_function, Toast.LENGTH_LONG).show();
+        });
+        ImageView top = listItemContainer.findViewById(R.id.top_note_item);
+        top.setOnClickListener(listener -> {
+            Toast.makeText(getContext(), R.string.not_support_the_function, Toast.LENGTH_LONG).show();
+        });
     }
 
     private void initPadList() {
@@ -170,15 +201,30 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
         });
     }
 
-    private void onNoteItemClick(MoteListAdapter<NoteListItem> moteListAdapter, @NonNull View root, @NonNull NoteListItem itemData, int position) {
-        SwipeItemLayout listItemContainer = root.findViewById(R.id.note_item_container);
-        // listItemContainer 不能设置事件监听
-        LinearLayout linearLayout = listItemContainer.findViewById(R.id.note_item);
-        linearLayout.setOnClickListener(listener -> {
+
+    private void onNoteItemLongClick(MoteListAdapter<NoteListItem> moteListAdapter, LinearLayout noteItemView , @NonNull NoteListItem itemData, int position) {
+        noteItemView.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                return moteListAdapter.toCheckState(itemData, position);
+            }
+        });
+    }
+
+    private void onNoteItemClick(MoteListAdapter<NoteListItem> moteListAdapter, LinearLayout noteItemView , @NonNull NoteListItem itemData, int position) {
+        if (noteItemView == null) {
+            Log.w(TAG, "noteItemView is null");
+            return;
+        }
+        noteItemView.setOnClickListener(listener -> {
             // 如果有侧滑的item,则关闭侧滑的item
             if (moteListAdapter.hasSwipedItem()) {
                 moteListAdapter.closeSwipedItem();
             } else {
+                if (moteListAdapter.isCheckState()) {
+                    moteListAdapter.toggleSelect(itemData, position);
+                    return;
+                }
                 if (ScreenUtils.isPad(requireContext())) {
                     // 选中新的
                     moteListAdapter.onSelectedPosChange(position);
@@ -187,22 +233,6 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
                 }
                 mProxyClick.showNote(itemData);
             }
-        });
-        ImageView delete = listItemContainer.findViewById(R.id.delete_note_item);
-        delete.setOnClickListener(listener -> {
-            mViewModel.deleteNoteById(itemData.id);
-        });
-        ImageView share = listItemContainer.findViewById(R.id.share_note_item);
-        share.setOnClickListener(listener -> {
-            Toast.makeText(getContext(), R.string.not_support_the_function, Toast.LENGTH_LONG).show();
-        });
-        ImageView fold = listItemContainer.findViewById(R.id.fold_note_item);
-        fold.setOnClickListener(listener -> {
-            Toast.makeText(getContext(), R.string.not_support_the_function, Toast.LENGTH_LONG).show();
-        });
-        ImageView top = listItemContainer.findViewById(R.id.top_note_item);
-        top.setOnClickListener(listener -> {
-            Toast.makeText(getContext(), R.string.not_support_the_function, Toast.LENGTH_LONG).show();
         });
     }
 

@@ -132,7 +132,7 @@ public class CommonAdapter<T> extends RecyclerView.Adapter<CommonViewHolder> {
     @Override
     public CommonViewHolder onCreateViewHolder(@NonNull ViewGroup viewGroup, int viewType) {
         ViewDataBinding dataBinding = DataBindingUtil.inflate(LayoutInflater.from(viewGroup.getContext()), viewType, viewGroup, false);
-        return new CommonViewHolder(dataBinding);
+        return new CommonViewHolder(null, dataBinding);
     }
 
     @Override

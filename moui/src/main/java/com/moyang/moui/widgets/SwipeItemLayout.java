@@ -50,6 +50,8 @@ public class SwipeItemLayout extends FrameLayout {
      */
     private SwipeInterface mSwipeListener;
 
+    private boolean mIsEnableSwipe;
+
     public SwipeItemLayout(Context context, AttributeSet attrs) {
         this(context, attrs, 0);
     }
@@ -80,6 +82,9 @@ public class SwipeItemLayout extends FrameLayout {
 
     @Override
     public boolean onInterceptTouchEvent(MotionEvent event) {
+        if (!mIsEnableSwipe) {
+            return super.onInterceptTouchEvent(event);
+        }
         int action = event.getAction();
         boolean isIntercept = super.onInterceptTouchEvent(event);
         //检查速度测量器，如果为null，获得一个
@@ -114,8 +119,12 @@ public class SwipeItemLayout extends FrameLayout {
         return super.dispatchTouchEvent(event);
     }
 
+    @SuppressLint("ClickableViewAccessibility")
     @Override
     public boolean onTouchEvent(MotionEvent event) {
+        if (!mIsEnableSwipe) {
+            return super.onTouchEvent(event);
+        }
         if (mVelocityTracker == null) {
             mVelocityTracker = VelocityTracker.obtain();
         }
@@ -197,6 +206,10 @@ public class SwipeItemLayout extends FrameLayout {
 
     @Override
     public void computeScroll() {
+        if (!mIsEnableSwipe) {
+            super.computeScroll();
+            return;
+        }
         if (mScroller.computeScrollOffset()) {
             if (!isLeft()) {
                 scrollTo(Math.abs(mScroller.getCurrX()), 0);
@@ -368,5 +381,8 @@ public class SwipeItemLayout extends FrameLayout {
 
     public void setSwipeListener(SwipeInterface swipeListener) {
         this.mSwipeListener = swipeListener;
+    }
+    public void setEnableSwipe(boolean enable) {
+        mIsEnableSwipe = enable;
     }
 }

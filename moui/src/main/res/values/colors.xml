@@ -2,5 +2,6 @@
 <resources>
 
     <color name="moui_text_second_title">#E94F4F4F</color>
+    <color name="moui_gray">#A99F9F</color>
 
 </resources>

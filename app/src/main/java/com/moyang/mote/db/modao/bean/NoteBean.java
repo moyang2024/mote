@@ -97,4 +97,6 @@ public class NoteBean extends EntityNote {
     public boolean isEmptyContent() {
         return this.textCount == 0 && this.imageCount == 0 && this.checkListCount == 0;
     }
+
+
 }

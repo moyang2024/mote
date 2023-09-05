@@ -39,6 +39,7 @@
             android:id="@+id/note_item"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:minHeight="@dimen/dimen_56"
             android:orientation="horizontal"
             android:paddingVertical="@dimen/dimen_10"
             android:paddingHorizontal="@dimen/dimen_12"
@@ -98,11 +99,13 @@
                 app:moRadius="20"
                 android:scaleType="centerCrop"
                 android:contentDescription="@string/note_thumbnail_desc" />
+
             <CheckBox
                 android:id="@+id/note_check"
                 android:visibility="gone"
-                android:layout_width="@dimen/dimen_48"
-                android:layout_height="@dimen/dimen_48">
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:button="@drawable/check_selector">
             </CheckBox>
         </LinearLayout>
 

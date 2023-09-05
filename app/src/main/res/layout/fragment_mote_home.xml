@@ -103,7 +103,8 @@
                 android:backgroundTint="@color/colorAccent"
                 android:contentDescription="@string/add_new_note"
                 android:onClick="@{() -> click.addNewNote()}"
-                android:src="@drawable/ic_baseline_add_24">
+                android:src="@drawable/ic_baseline_add_24"
+                android:fitsSystemWindows="false">
             </com.google.android.material.floatingactionbutton.FloatingActionButton>
 
         </androidx.coordinatorlayout.widget.CoordinatorLayout>
