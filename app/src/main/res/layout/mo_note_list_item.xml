@@ -105,6 +105,7 @@
                 android:visibility="gone"
                 android:layout_width="wrap_content"
                 android:layout_height="48dp"
+                android:clickable="false"
                 android:button="@drawable/check_selector">
             </CheckBox>
         </LinearLayout>

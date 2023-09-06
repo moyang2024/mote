@@ -3,7 +3,13 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
+        <variable
+            name="viewModel"
+            type="com.moyang.mote.home.MoteHomeViewModel" />
 
+        <variable
+            name="click"
+            type="com.moyang.mote.home.MoteHomeFragment.ProxyClick" />
     </data>
 
     <com.moyang.mote.ui.main.MoCoordinatorToolBar
@@ -12,8 +18,10 @@
         android:layout_height="wrap_content">
 
         <ImageView
-            android:layout_height="18dp"
-            android:layout_width="18dp"
+            android:layout_height="@dimen/dimen_32"
+            android:layout_width="@dimen/dimen_32"
+            android:padding="@dimen/dimen_7"
+            android:id="@+id/back_view"
             android:src="@drawable/ic_baseline_arrow_back_ios_24"
             android:contentDescription="@string/back_folder_list" >
         </ImageView>
@@ -21,14 +29,16 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="@dimen/title_h4"
+            android:textSize="@dimen/moui_title_h4"
+            android:id="@+id/show_folder_name"
             android:textColor="@color/colorAccent"
             android:text="@string/folder_label"
+            android:onClick="@{() -> click.backToFolderListActivity()}"
             android:visibility="visible">
         </TextView>
 
         <TextView
-            android:id="@+id/toolbar_folder_title"
+            android:id="@+id/toolbar_list_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/default_margin_dimen"
@@ -36,7 +46,7 @@
             android:layout_gravity="center"
             android:textSize="@dimen/title_h4"
             android:textColor="@color/color_black"
-            android:text="@string/default_my_note"
+            android:text="@{viewModel.listTitle.obj}"
             android:visibility="invisible">
         </TextView>
     </com.moyang.mote.ui.main.MoCoordinatorToolBar>

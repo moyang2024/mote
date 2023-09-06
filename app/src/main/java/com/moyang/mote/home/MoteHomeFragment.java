@@ -10,6 +10,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -28,8 +29,10 @@ import com.moyang.mote.databinding.FragmentMoteHomeBinding;
 import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.db.modao.bean.NoteListItem;
 import com.moyang.mote.edit.MoteEditActivity;
+import com.moyang.mote.home.folder.FolderListActivity;
 import com.moyang.mote.home.notelist.MoItemTouchCallBack;
 import com.moyang.mote.home.notelist.MoteListAdapter;
+import com.moyang.mote.ui.main.MoCoordinatorToolBar;
 import com.moyang.mote.utils.ClipBoardUtils;
 import com.moyang.mote.utils.MoUtils;
 import com.moyang.mote.utils.ScreenUtils;
@@ -38,6 +41,7 @@ import com.moyang.moui.widgets.SwipeItemLayout;
 import org.apache.commons.collections4.CollectionUtils;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.regex.Matcher;
 
@@ -80,6 +84,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
     protected void init() {
         mViewModel.loadData();
         initAppBarLayout();
+        initFolder();
         initRecyclerView();
         mViewModel.initObserver(getViewLifecycleOwner());
     }
@@ -115,14 +120,33 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
             public void onOffsetChanged(AppBarLayout appBarLayout, int verticalOffset) {
                 if (Math.abs(verticalOffset) >= appBarLayout.getTotalScrollRange()) {
                     mDataBinding.toolbarLayout.coordinatorToolbar.setFolderTitle(View.VISIBLE);
-                    mDataBinding.folderTitle.setVisibility(View.INVISIBLE);
+                    mDataBinding.listTitle.setVisibility(View.INVISIBLE);
                 }
                 if (verticalOffset == 0) {
-                    mDataBinding.folderTitle.setVisibility(View.VISIBLE);
+                    mDataBinding.listTitle.setVisibility(View.VISIBLE);
                     mDataBinding.toolbarLayout.coordinatorToolbar.setFolderTitle(View.INVISIBLE);
                 }
             }
         });
+        MoCoordinatorToolBar toolbar = mDataBinding.toolbarLayout.coordinatorToolbar;
+        toolbar.setToolBarListener(new MoCoordinatorToolBar.ToolBarListener() {
+            @Override
+            public void back() {
+                if (mProxyClick != null) {
+                    mProxyClick.backToFolderListActivity();
+                }
+            }
+
+            @Override
+            public void quit() {
+                mViewModel.setSelectedState(false);
+            }
+        });
+    }
+
+
+    private void initFolder() {
+        TextView folderTitle = mDataBinding.listTitle;
     }
 
     private void initRecyclerView() {
@@ -133,7 +157,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
                     SwipeItemLayout listItemContainer = root.findViewById(R.id.note_item_container);
                     // listItemContainer 不能设置事件监听
                     LinearLayout linearLayout = listItemContainer.findViewById(R.id.note_item);
-                    onNoteItemLongClick(this, linearLayout, itemData, position);
+                    onNoteItemLongClick(this, linearLayout, itemData);
                     onNoteItemClick(this, linearLayout, itemData, position);
                     onNoteItemSwipeMenuClick(listItemContainer, itemData);
                 } else if (itemData.isStoreType()) {
@@ -155,6 +179,21 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
         if (ScreenUtils.isPad(requireContext())) {
             initPadList();
         }
+        addSelectedStateObserver(moteListAdapter);
+    }
+
+    private void addSelectedStateObserver(MoteListAdapter<NoteListItem> moteListAdapter) {
+        mViewModel.getSelectedState().observe(getViewLifecycleOwner(), new Observer<Boolean>() {
+            @Override
+            public void onChanged(Boolean checkState) {
+                if (!checkState) {
+                    moteListAdapter.quitCheckState();
+                }
+                // 工具条进入多选状态
+                mDataBinding.toolbarLayout.coordinatorToolbar.onMultiSelectStateChange(checkState);
+
+            }
+        });
     }
 
     private void onNoteItemSwipeMenuClick(View listItemContainer, NoteListItem itemData) {
@@ -202,11 +241,25 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
     }
 
 
-    private void onNoteItemLongClick(MoteListAdapter<NoteListItem> moteListAdapter, LinearLayout noteItemView , @NonNull NoteListItem itemData, int position) {
+    private void onNoteItemLongClick(MoteListAdapter<NoteListItem> moteListAdapter, LinearLayout noteItemView , @NonNull NoteListItem itemData) {
         noteItemView.setOnLongClickListener(new View.OnLongClickListener() {
             @Override
             public boolean onLongClick(View v) {
-                return moteListAdapter.toCheckState(itemData, position);
+                mViewModel.setSelectedState(true);
+                addSelectChangeObserver(moteListAdapter);
+                return moteListAdapter.toCheckState(itemData);
+            }
+        });
+    }
+
+    private void addSelectChangeObserver(MoteListAdapter<NoteListItem> moteListAdapter) {
+        moteListAdapter.setSelectListener(new MoteListAdapter.SelectListener() {
+            @Override
+            public void onSelectedChange(HashSet<NoteListItem> selectedSet, boolean isSelectAll) {
+                int size = selectedSet == null ? 0 : selectedSet.size();
+                Log.i(TAG, "getSelectedSetLiveData " + size);
+                // 更新list title
+                mViewModel.setListTitleBySelectInfo(moteListAdapter.isCheckState(), size);
             }
         });
     }
@@ -307,7 +360,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
         mDataChangeCallBack = callBack;
     }
 
-    public class ProxyClick {
+    public static class ProxyClick {
 
         private final Context mContext;
 
@@ -323,6 +376,11 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
         public void showNote(NoteBean itemData) {
             Log.i(TAG, "showNote");
             MoteEditActivity.start(mContext, itemData.uuid);
+        }
+
+        public void backToFolderListActivity() {
+            Log.i(TAG, "backToFolderActivity");
+            FolderListActivity.start(mContext);
         }
 
     }

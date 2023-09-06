@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools">
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:bind="http://schemas.android.com/apk/res-auto">
 
     <data>
         <variable
@@ -23,7 +24,9 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/toolbar_min_height"
             android:layout_marginTop="@dimen/toolbar_bar_top"
-            android:layout_marginBottom="@dimen/toolbar_bar_top" />
+            android:layout_marginBottom="@dimen/toolbar_bar_top"
+            bind:viewModel="@{viewModel}"
+            bind:click="@{click}"/>
         <androidx.coordinatorlayout.widget.CoordinatorLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -41,15 +44,16 @@
                     app:contentScrim="@color/color_transparent"
                     app:layout_scrollFlags="scroll|enterAlwaysCollapsed">
                     <TextView
-                        android:id="@+id/folder_title"
+                        android:id="@+id/list_title"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginVertical="@dimen/dimen_8"
                         android:layout_marginStart="@dimen/default_margin_dimen"
                         android:layout_marginEnd="@dimen/default_margin_dimen"
-                        android:text="@{viewModel.folderName}"
+                        android:text="@{viewModel.listTitle.obj}"
                         android:textColor="@color/color_black"
                         android:textSize="@dimen/title_h1"
+                        android:textStyle="bold"
                         app:layout_collapseMode="pin">
                     </TextView>
                 </com.google.android.material.appbar.CollapsingToolbarLayout>

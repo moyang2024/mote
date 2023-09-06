@@ -35,4 +35,6 @@
     <dimen name="dimen_72">72dp</dimen>
     <dimen name="dimen_90">90dp</dimen>
     <dimen name="dimen_56">56dp</dimen>
+    <dimen name="dimen_18">18dp</dimen>
+    <dimen name="dimen_7">7dp</dimen>
 </resources>

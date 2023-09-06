@@ -21,7 +21,7 @@
         <activity
             android:name=".edit.MoteEditActivity"
             android:windowSoftInputMode="adjustPan"
-            android:exported="false" />
+            android:exported="true" />
         <activity
             android:name=".home.MoteHomeActivity"
             android:windowSoftInputMode="adjustPan|stateHidden"
@@ -32,6 +32,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".home.folder.FolderListActivity"
+            android:windowSoftInputMode="adjustPan"
+            android:exported="false" />
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileProvider"

@@ -25,6 +25,7 @@ import com.moyang.mote.commons.CommonViewHolder;
 import com.moyang.mote.databinding.MoNoteListItemBinding;
 import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.db.modao.bean.NoteListItem;
+import com.moyang.mote.home.notelist.select.MultiSelectInterface;
 import com.moyang.mote.utils.ScreenUtils;
 import com.moyang.mote.utils.ThumbnailUtils;
 import com.moyang.moui.widgets.MoImageView;
@@ -35,8 +36,9 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.util.Collections;
-import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * @Description: 笔记列表适配器
@@ -44,7 +46,7 @@ import java.util.List;
  * @date: 2023/3/12 22:21
  */
 public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListItem> implements
-        SwipeInterface, MoItemTouchCallBack.OnItemTouchListener {
+        SwipeInterface, MoItemTouchCallBack.OnItemTouchListener, MultiSelectInterface {
 
     private static final String TAG = "MoteListAdapter";
     private int mLastSelectedPos;
@@ -53,7 +55,9 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
 
     private boolean mIsCheckState;
 
-    private HashMap<Integer, NoteListItem> mSelectedSet;
+    private HashSet<NoteListItem> mSelectedSet;
+
+    private SelectListener mSelectListener;
 
     public MoteListAdapter(int defaultLayout, int brId) {
         super(defaultLayout, brId);
@@ -105,7 +109,7 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
 
         CheckBox checkBox = noteItemView.getCheckBox();
         checkBox.setVisibility(mIsCheckState ? View.VISIBLE : View.GONE);
-        checkBox.setChecked(mSelectedSet != null && mSelectedSet.containsKey(position));
+        checkBox.setChecked(mSelectedSet != null && mSelectedSet.contains(mList.get(position)));
         MoImageView moImageView = noteItemView.getMoImageView();
         showImageThumbnail(moImageView, mList.get(position));
 
@@ -163,32 +167,69 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
         super.addListener(root, itemData, position);
     }
 
+    public void setSelectListener(SelectListener selectListener) {
+        this.mSelectListener = selectListener;
+    }
+
+    @Override
     public void toggleSelect(NoteListItem itemData, int position) {
         if (!isCheckState()) {
             return;
         }
         // 选中集合
-        if (mSelectedSet != null && !mSelectedSet.containsKey(position)) {
-            mSelectedSet.put(position, itemData);
-        } else if (mSelectedSet != null && mSelectedSet.containsKey(position)){
-            mSelectedSet.remove(position, itemData);
+        if (mSelectedSet != null && !mSelectedSet.contains(itemData)) {
+            mSelectedSet.add(itemData);
+        } else if (mSelectedSet != null){
+            mSelectedSet.remove(itemData);
         }
+        onSelectSetChange();
         notifyItemChanged(position);
     }
 
+    @Override
     @SuppressLint("NotifyDataSetChanged")
-    public boolean toCheckState(NoteListItem itemData, int position) {
+    public boolean toCheckState(NoteListItem itemData) {
         Log.i(TAG, "toCheckState " + mIsCheckState);
         if (isCheckState()) {
             return false;
         }
         this.mIsCheckState = true;
-        mSelectedSet = new HashMap<>();
-        mSelectedSet.put(position, itemData);
+        mSelectedSet = new HashSet<>();
+        mSelectedSet.add(itemData);
+        onSelectSetChange();
         notifyDataSetChanged();
         return true;
     }
 
+    @Override
+    @SuppressLint("NotifyDataSetChanged")
+    public void quitCheckState() {
+        Log.i(TAG, "toCheckState " + mIsCheckState);
+        if (!isCheckState()) {
+            return;
+        }
+        this.mIsCheckState = false;
+        mSelectedSet = null;
+        onSelectSetChange();
+        notifyDataSetChanged();
+    }
+
+    private void onSelectSetChange() {
+        Log.i("moyang99","onSelectSetChange");
+        if (mSelectListener != null) {
+            mSelectListener.onSelectedChange(mSelectedSet, isSelectAll());
+        }
+    }
+
+    private boolean isSelectAll() {
+        if (mSelectedSet == null || mSelectedSet.size() == 0) {
+            return false;
+        }
+        int noteListSize = mList == null ? 0 : mList.stream().filter(NoteListItem::isNormalType).collect(Collectors.toSet()).size();
+        return noteListSize == mSelectedSet.size();
+    }
+
+    @Override
     public boolean isCheckState() {
         return mIsCheckState;
     }
@@ -273,11 +314,19 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
         }
     }
 
-    public static interface NoteItemView {
+    public interface NoteItemView {
         View getRoot();
         SwipeItemLayout getSwipeItemLayout();
         LinearLayout getNoteItem();
         MoImageView getMoImageView();
         CheckBox getCheckBox();
+    }
+
+    public interface SelectListener {
+        /**
+         * 选中的数据发生变化
+         * @param selectedSet 选中信息
+         */
+        void onSelectedChange(HashSet<NoteListItem> selectedSet, boolean isSelectAll);
     }
 }

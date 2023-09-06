@@ -3,6 +3,8 @@ package com.moyang.mote.db.modao.bean;
 import static com.moyang.mote.commons.ItemConstants.ITEM_TYPE_NOTE;
 import static com.moyang.mote.commons.ItemConstants.ITEM_TYPE_STORE;
 
+import java.util.Objects;
+
 /**
  * @Description: 列表展示的item
  * @author: moyang
@@ -71,5 +73,23 @@ public class NoteListItem extends NoteBean {
 
     public boolean isStoreType() {
         return itemType == ITEM_TYPE_STORE;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof NoteListItem)) {
+            return false;
+        }
+
+        NoteListItem that = (NoteListItem) o;
+        return Objects.equals(uuid, that.uuid);
+    }
+
+    @Override
+    public int hashCode() {
+        return uuid.hashCode();
     }
 }
