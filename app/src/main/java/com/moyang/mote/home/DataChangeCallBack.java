@@ -12,5 +12,12 @@ public interface DataChangeCallBack {
      *
      * @param uuid 笔记uuid
      */
-    void onDataChange(String uuid);
+    void onSelectedNoteChange(String uuid);
+
+    /**
+     * 多选状态变化
+     *
+     * @param checkState 多选状态
+     */
+    void onSelectSetChange(boolean checkState);
 }

@@ -1,4 +1,4 @@
-package com.moyang.mote.ui;
+package com.moyang.mote.home.search;
 
 import static android.view.KeyEvent.KEYCODE_ENTER;
 
@@ -7,6 +7,8 @@ import android.util.AttributeSet;
 import android.util.Log;
 import android.view.KeyEvent;
 
+import com.moyang.mote.home.notelist.select.SelectViewHelper;
+
 /**
  * @Description: 搜索输入框
  * @author: moyang
@@ -14,6 +16,8 @@ import android.view.KeyEvent;
  */
 public class MoSearchEditText extends androidx.appcompat.widget.AppCompatEditText {
     private static final String TAG = "MoSearchEditText";
+
+    private boolean mEnable = true;
 
     public MoSearchEditText(Context context) {
         super(context);
@@ -30,6 +34,9 @@ public class MoSearchEditText extends androidx.appcompat.widget.AppCompatEditTex
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         Log.i(TAG, "onKeyDown keyCode == " + keyCode);
+        if (!mEnable) {
+            return true;
+        }
         if (keyCode == KEYCODE_ENTER) {
             startSearchOfKey();
             return true;
@@ -39,5 +46,11 @@ public class MoSearchEditText extends androidx.appcompat.widget.AppCompatEditTex
 
     private void startSearchOfKey() {
 
+    }
+
+    public void setEnableState(boolean enable) {
+        Log.i(TAG, "setEnableState " + enable);
+        this.mEnable = enable;
+        SelectViewHelper.setEnableOnClickView(this, enable);
     }
 }

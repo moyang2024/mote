@@ -7,6 +7,7 @@ import android.util.Log;
 
 import androidx.annotation.Nullable;
 
+import com.moyang.mote.R;
 import com.moyang.mote.base.BaseActivity;
 
 /**
@@ -29,6 +30,7 @@ public class FolderListActivity extends BaseActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_mote_folder_list);
     }
 
     @Override

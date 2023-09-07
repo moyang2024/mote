@@ -17,7 +17,6 @@ import androidx.annotation.NonNull;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.google.android.material.appbar.AppBarLayout;
@@ -30,7 +29,6 @@ import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.db.modao.bean.NoteListItem;
 import com.moyang.mote.edit.MoteEditActivity;
 import com.moyang.mote.home.folder.FolderListActivity;
-import com.moyang.mote.home.notelist.MoItemTouchCallBack;
 import com.moyang.mote.home.notelist.MoteListAdapter;
 import com.moyang.mote.ui.main.MoCoordinatorToolBar;
 import com.moyang.mote.utils.ClipBoardUtils;
@@ -168,10 +166,10 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
         mDataBinding.recyclerNoteList.setAdapter(moteListAdapter);
         mDataBinding.recyclerNoteList.setLayoutManager(new LinearLayoutManager(getContext()));
         // 设置长按拖拽
-        MoItemTouchCallBack touchCallBack = new MoItemTouchCallBack();
-        touchCallBack.setOnItemTouchListener(moteListAdapter);
-        ItemTouchHelper itemTouchHelper = new ItemTouchHelper(touchCallBack);
-        itemTouchHelper.attachToRecyclerView(mDataBinding.recyclerNoteList);
+//        MoItemTouchCallBack touchCallBack = new MoItemTouchCallBack();
+//        touchCallBack.setOnItemTouchListener(moteListAdapter);
+//        ItemTouchHelper itemTouchHelper = new ItemTouchHelper(touchCallBack);
+//        itemTouchHelper.attachToRecyclerView(mDataBinding.recyclerNoteList);
         // 1. 监听笔记列表数据库变化
         addNoteListObserver(moteListAdapter);
         // 2. 监听收藏的连接变化(剪切板)
@@ -191,7 +189,16 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
                 }
                 // 工具条进入多选状态
                 mDataBinding.toolbarLayout.coordinatorToolbar.onMultiSelectStateChange(checkState);
-
+                // 侧滑禁止 @link {setEnableSwipe}
+                // 搜索框透明度降低，并且不可点击
+                mDataBinding.moSearchEdittext.setEnableState(!checkState);
+                // 新建按钮隐藏
+                mDataBinding.fabAddNote.setVisibility(checkState ? View.GONE : View.VISIBLE);
+                // 底部菜单展示
+                if (mDataChangeCallBack != null) {
+                    mDataChangeCallBack.onSelectSetChange(checkState);
+                }
+                mDataBinding.moListBottomMenu.setVisibility(checkState ? View.VISIBLE : View.GONE);
             }
         });
     }
@@ -221,7 +228,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
             public void onChanged(@NonNull NoteBean item) {
                 Log.i(TAG, "getSelectedItem onChanged item.uuid == " + item.uuid);
                 if (mDataChangeCallBack != null) {
-                    mDataChangeCallBack.onDataChange(item.uuid);
+                    mDataChangeCallBack.onSelectedNoteChange(item.uuid);
                 }
             }
         });

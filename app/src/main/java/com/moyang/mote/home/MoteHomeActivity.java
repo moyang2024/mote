@@ -2,6 +2,7 @@ package com.moyang.mote.home;
 
 import android.content.res.Configuration;
 import android.os.Bundle;
+import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.FragmentTransaction;
@@ -24,12 +25,14 @@ public class MoteHomeActivity extends BaseActivity {
 
     private MoteEditFragment mEditFragment;
 
+    MoBottomNavigationView mNavView;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mote_main);
-        MoBottomNavigationView navView = findViewById(R.id.nav_view);
-        navView.setOnItemSelectedListener(item -> {
+        mNavView = findViewById(R.id.nav_view);
+        mNavView.setOnItemSelectedListener(item -> {
             if (item.getItemId() == R.id.nav_menu_note) {
                 initMoteFragment();
                 return true;
@@ -41,7 +44,7 @@ public class MoteHomeActivity extends BaseActivity {
             return false;
         });
         //initFragment();
-        navView.setSelectedItemId(R.id.nav_menu_note);
+        mNavView.setSelectedItemId(R.id.nav_menu_note);
         boolean isPad = ScreenUtils.isPad(MoteHomeActivity.this);
         if (isPad) {
             initEditFragment();
@@ -50,9 +53,19 @@ public class MoteHomeActivity extends BaseActivity {
     }
 
     private void setCallBack() {
-        DataChangeCallBack callBack = uuid -> {
-            if (mEditFragment != null) {
-                mEditFragment.resetAll(uuid);
+        DataChangeCallBack callBack = new DataChangeCallBack() {
+            @Override
+            public void onSelectedNoteChange(String uuid) {
+                if (mEditFragment != null) {
+                    mEditFragment.resetAll(uuid);
+                }
+            }
+
+            @Override
+            public void onSelectSetChange(boolean checkState) {
+                if (mNavView != null) {
+                    mNavView.setVisibility(checkState ? View.GONE : View.VISIBLE);
+                }
             }
         };
         if (mHomeFragment != null) {

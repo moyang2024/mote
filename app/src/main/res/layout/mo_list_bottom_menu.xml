@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+
+    </data>
+
+    <merge
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <ImageView
+            android:id="@+id/list_menu_top"
+            android:src="@drawable/ic_top_note_item"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:focusable="false"
+            android:scaleType="center"
+            android:layout_height="@dimen/dimen_edit_menu_height"
+            android:background="@color/color_transparent"
+            android:contentDescription="@string/mark_top">
+        </ImageView>
+
+        <ImageView
+            android:id="@+id/list_menu_share"
+            android:src="@drawable/ic_share_note_item"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:focusable="false"
+            android:scaleType="center"
+            android:background="@color/color_transparent"
+            android:layout_height="@dimen/dimen_edit_menu_height"
+            android:contentDescription="@string/font">
+        </ImageView>
+
+        <ImageButton
+            android:id="@+id/list_menu_move"
+            android:src="@drawable/ic_folding_note_item"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:background="@color/color_transparent"
+            android:layout_height="@dimen/dimen_edit_menu_height"
+            android:contentDescription="@string/move_to_folder">
+        </ImageButton>
+
+        <ImageButton
+            android:id="@+id/list_menu_delete"
+            android:src="@drawable/ic_delete_note_item"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:background="@color/color_transparent"
+            android:layout_height="@dimen/dimen_edit_menu_height"
+            android:contentDescription="@string/image">
+        </ImageButton>
+
+        <ImageButton
+            android:id="@+id/list_menu_selectAll"
+            android:src="@drawable/ic_select_all"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:background="@color/color_transparent"
+            android:layout_height="@dimen/dimen_edit_menu_height"
+            android:contentDescription="@string/image">
+        </ImageButton>
+    </merge>
+</layout>

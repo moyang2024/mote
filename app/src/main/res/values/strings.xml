@@ -56,4 +56,6 @@
     <string name="day_of_week">星期</string>
     <string name="uncheck_anyone">未选择</string>
     <string name="check_some">已选择%1$d项</string>
+    <string name="move_to_folder">移动文件夹</string>
+    <string name="delete">删除</string>
 </resources>

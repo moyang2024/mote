@@ -29,7 +29,8 @@
             bind:click="@{click}"/>
         <androidx.coordinatorlayout.widget.CoordinatorLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
             android:background="@color/color_transparent"
             tools:context=".home.MoteHomeFragment">
             <com.google.android.material.appbar.AppBarLayout
@@ -62,7 +63,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/dimen_48"
                     android:orientation="vertical">
-                    <com.moyang.mote.ui.MoSearchEditText
+                    <com.moyang.mote.home.search.MoSearchEditText
                         android:id="@+id/mo_search_edittext"
                         android:layout_width="match_parent"
                         android:layout_height="32dp"
@@ -77,7 +78,7 @@
                         android:paddingEnd="@dimen/mo_card_padding"
                         android:singleLine="true"
                         android:textSize="14sp">
-                    </com.moyang.mote.ui.MoSearchEditText>
+                    </com.moyang.mote.home.search.MoSearchEditText>
                 </FrameLayout>
 
             </com.google.android.material.appbar.AppBarLayout>
@@ -112,5 +113,12 @@
             </com.google.android.material.floatingactionbutton.FloatingActionButton>
 
         </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+        <com.moyang.mote.home.notelist.select.MoBottomMenuBar
+            android:id="@+id/moListBottomMenu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone">
+        </com.moyang.mote.home.notelist.select.MoBottomMenuBar>
     </LinearLayout>
 </layout>

@@ -18,6 +18,7 @@ import android.widget.LinearLayout;
 import androidx.annotation.NonNull;
 import androidx.databinding.DataBindingUtil;
 import androidx.databinding.ViewDataBinding;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.moyang.mote.R;
 import com.moyang.mote.commons.CommonAdapter;
@@ -26,6 +27,8 @@ import com.moyang.mote.databinding.MoNoteListItemBinding;
 import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.db.modao.bean.NoteListItem;
 import com.moyang.mote.home.notelist.select.MultiSelectInterface;
+import com.moyang.mote.home.notelist.select.SelectViewHelper;
+import com.moyang.mote.utils.DensityUtils;
 import com.moyang.mote.utils.ScreenUtils;
 import com.moyang.mote.utils.ThumbnailUtils;
 import com.moyang.moui.widgets.MoImageView;
@@ -87,7 +90,26 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
         if (mList == null || mList.isEmpty() || mList.get(position) == null) {
             return;
         }
-        makeNoteItemView(commonViewHolder.noteItemView, position);
+        if (getItemViewType(position) == ITEM_TYPE_NOTE) {
+            makeNoteItemView(commonViewHolder.noteItemView, position);
+        }
+        if (getItemViewType(position) != ITEM_TYPE_NOTE) {
+            makeOtherItemView(commonViewHolder.itemView, position);
+        }
+        RecyclerView.LayoutParams lp = (RecyclerView.LayoutParams) commonViewHolder.itemView.getLayoutParams();
+        lp.bottomMargin = position == getItemCount() - 1 ? DensityUtils.dip2px(80) : 0;
+        commonViewHolder.itemView.setLayoutParams(lp);
+    }
+
+    private void makeOtherItemView(View itemView, int position) {
+        if (itemView == null) {
+            return;
+        }
+        final View cancelBtn = itemView.findViewById(R.id.cancel_store);
+        final View goBtn = itemView.findViewById(R.id.go_store);
+        SelectViewHelper.setEnableOnLayout(itemView, !isCheckState());
+        SelectViewHelper.setEnableOnClickView(goBtn, !isCheckState());
+        SelectViewHelper.setEnableOnClickView(cancelBtn, !isCheckState());
     }
 
     private void makeNoteItemView(NoteItemView noteItemView, int position) {
@@ -96,7 +118,7 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
         }
         SwipeItemLayout swipeLayout = noteItemView.getSwipeItemLayout();
         if (swipeLayout != null) {
-            swipeLayout.setEnableSwipe(getItemViewType(position) == ITEM_TYPE_NOTE);
+            swipeLayout.setEnableSwipe(getItemViewType(position) == ITEM_TYPE_NOTE && !isCheckState());
             swipeLayout.setSwipeListener(this);
         }
 

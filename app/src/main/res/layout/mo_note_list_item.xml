@@ -124,16 +124,16 @@
                 android:src="@drawable/ic_share_note_item"
                 android:background="@color/color_purple"
                 android:scaleType="center"
-                android:contentDescription="@string/mark_top">
+                android:contentDescription="@string/share_note">
             </ImageView>
             <ImageView
                 android:id="@+id/fold_note_item"
                 android:layout_width="@dimen/dimen_note_item_height"
                 android:layout_height="match_parent"
-                android:src="@drawable/ic_folding_note_item"
+                android:src="@drawable/ic_folder"
                 android:background="@color/color_blue"
                 android:scaleType="center"
-                android:contentDescription="@string/mark_top">
+                android:contentDescription="@string/move_to_folder">
             </ImageView>
             <ImageView
                 android:id="@+id/delete_note_item"
@@ -142,7 +142,7 @@
                 android:src="@drawable/ic_delete_note_item"
                 android:scaleType="center"
                 android:background="@drawable/note_menu_right_radius"
-                android:contentDescription="@string/mark_top">
+                android:contentDescription="@string/delete">
             </ImageView>
         </com.moyang.moui.widgets.SwipeMenuView>
     </com.moyang.moui.widgets.SwipeItemLayout>
