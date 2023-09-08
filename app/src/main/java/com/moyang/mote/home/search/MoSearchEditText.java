@@ -6,6 +6,7 @@ import android.content.Context;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.KeyEvent;
+import android.view.View;
 
 import com.moyang.mote.home.notelist.select.SelectViewHelper;
 
@@ -21,31 +22,44 @@ public class MoSearchEditText extends androidx.appcompat.widget.AppCompatEditTex
 
     public MoSearchEditText(Context context) {
         super(context);
+        init();
     }
 
     public MoSearchEditText(Context context, AttributeSet attrs) {
         super(context, attrs);
+        init();
     }
 
     public MoSearchEditText(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
+        init();
+    }
+
+    private void init() {
+        setOnClickListener(new OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startSearch();
+            }
+        });
     }
 
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         Log.i(TAG, "onKeyDown keyCode == " + keyCode);
         if (!mEnable) {
-            return true;
+            return super.onKeyDown(keyCode, event);
         }
         if (keyCode == KEYCODE_ENTER) {
-            startSearchOfKey();
+            startSearch();
             return true;
         }
         return super.onKeyDown(keyCode, event);
     }
 
-    private void startSearchOfKey() {
-
+    private void startSearch() {
+        Log.i(TAG, "startSearchOfKey");
+        SearchActivity.start(getContext());
     }
 
     public void setEnableState(boolean enable) {

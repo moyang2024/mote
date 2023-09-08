@@ -16,4 +16,10 @@
         </attr>
     </declare-styleable>
 
+    <declare-styleable name="MoImageTextView">
+        <attr name="image" format="reference"/>
+        <attr name="text" format="reference"/>
+        <attr name="textColor" format="reference"/>
+    </declare-styleable>
+
 </resources>

@@ -58,4 +58,6 @@
     <string name="check_some">已选择%1$d项</string>
     <string name="move_to_folder">移动文件夹</string>
     <string name="delete">删除</string>
+    <string name="select_all">全选</string>
+    <string name="move">移动</string>
 </resources>

@@ -37,4 +37,5 @@
     <dimen name="dimen_56">56dp</dimen>
     <dimen name="dimen_18">18dp</dimen>
     <dimen name="dimen_7">7dp</dimen>
+    <dimen name="text_btn_tip">10sp</dimen>
 </resources>

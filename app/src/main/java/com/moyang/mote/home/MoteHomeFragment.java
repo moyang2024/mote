@@ -267,6 +267,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
                 Log.i(TAG, "getSelectedSetLiveData " + size);
                 // 更新list title
                 mViewModel.setListTitleBySelectInfo(moteListAdapter.isCheckState(), size);
+                mDataBinding.moListBottomMenu.onSelectDataSetChange(selectedSet, isSelectAll);
             }
         });
     }
