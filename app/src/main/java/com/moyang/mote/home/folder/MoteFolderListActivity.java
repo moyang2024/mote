@@ -15,15 +15,15 @@ import com.moyang.mote.base.BaseActivity;
  * @author: moyang
  * @date: 2023/9/6 19:54
  */
-public class FolderListActivity extends BaseActivity {
-    private static final String TAG = "FolderListActivity";
+public class MoteFolderListActivity extends BaseActivity {
+    private static final String TAG = "MoteFolderListActivity";
 
     public static void start(Context context) {
         if (context == null) {
             Log.d(TAG, "start: context is null");
             return;
         }
-        Intent intent = new Intent(context, FolderListActivity.class);
+        Intent intent = new Intent(context, MoteFolderListActivity.class);
         context.startActivity(intent);
     }
 

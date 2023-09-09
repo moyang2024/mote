@@ -1,6 +1,7 @@
 package com.moyang.mote.commons;
 
 
+import android.annotation.SuppressLint;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -76,6 +77,7 @@ public class CommonAdapter<T> extends RecyclerView.Adapter<CommonViewHolder> {
      *
      * @param newItemData 新数据
      */
+    @SuppressLint("NotifyDataSetChanged")
     public void onItemDataChanged(List<T> newItemData) {
         this.mList = newItemData;
         notifyDataSetChanged();

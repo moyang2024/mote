@@ -2,7 +2,9 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android">
 
     <data>
-
+        <variable
+            name="viewModel"
+            type="com.moyang.mote.home.notelist.select.BottomMenuViewModel" />
     </data>
 
     <merge
@@ -21,7 +23,7 @@
                 android:layout_width="@dimen/dimen_24"
                 android:layout_height="@dimen/dimen_24"
                 android:background="@drawable/select_note_top"
-                android:contentDescription="@string/mark_top"
+                android:contentDescription="@{viewModel.topDes.obj}"
                 android:focusable="false"
                 android:padding="5dp"
                 android:scaleType="center">
@@ -30,7 +32,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="@string/mark_top"
+                android:text="@{viewModel.topDes.obj}"
                 android:textColor="@color/color_black"
                 android:textSize="@dimen/text_btn_tip">
             </TextView>
@@ -129,7 +131,7 @@
                 android:layout_width="@dimen/dimen_24"
                 android:layout_height="@dimen/dimen_24"
                 android:background="@drawable/select_note_check_all"
-                android:contentDescription="@string/select_all"
+                android:contentDescription="@{viewModel.selectAllDes.obj}"
                 android:focusable="false"
                 android:padding="5dp"
                 android:scaleType="center">
@@ -138,8 +140,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="@string/select_all"
-                android:textColor="@color/color_black"
+                android:text="@{viewModel.selectAllDes.obj}"
+                android:textColor="@drawable/select_text_color"
                 android:textSize="@dimen/text_btn_tip">
             </TextView>
         </LinearLayout>

@@ -15,16 +15,16 @@ import com.moyang.mote.base.BaseActivity;
  * @author: moyang
  * @date: 2023/9/7 21:51
  */
-public class SearchActivity extends BaseActivity {
+public class MoteSearchActivity extends BaseActivity {
 
-    private static final String TAG = "SearchActivity";
+    private static final String TAG = "MoteSearchActivity";
 
     public static void start(Context context) {
         if (context == null) {
             Log.d(TAG, "start: context is null");
             return;
         }
-        Intent intent = new Intent(context, SearchActivity.class);
+        Intent intent = new Intent(context, MoteSearchActivity.class);
         context.startActivity(intent);
     }
     @Override

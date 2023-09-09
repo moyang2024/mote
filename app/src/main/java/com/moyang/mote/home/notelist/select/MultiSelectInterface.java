@@ -34,4 +34,10 @@ public interface MultiSelectInterface {
      */
     boolean isCheckState();
 
+    /**
+     *
+     * @param isSelectAll
+     */
+    void selectAllOrNone(Boolean isSelectAll);
+
 }

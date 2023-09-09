@@ -33,11 +33,11 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".home.folder.FolderListActivity"
+            android:name=".home.folder.MoteFolderListActivity"
             android:windowSoftInputMode="adjustPan"
             android:exported="false" />
         <activity
-            android:name=".home.search.SearchActivity"
+            android:name=".home.search.MoteSearchActivity"
             android:windowSoftInputMode="adjustPan"
             android:exported="false" />
         <provider

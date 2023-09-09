@@ -59,7 +59,7 @@ public class MoSearchEditText extends androidx.appcompat.widget.AppCompatEditTex
 
     private void startSearch() {
         Log.i(TAG, "startSearchOfKey");
-        SearchActivity.start(getContext());
+        MoteSearchActivity.start(getContext());
     }
 
     public void setEnableState(boolean enable) {

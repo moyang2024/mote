@@ -6,6 +6,8 @@
         <variable
             name="NoteItem"
             type="com.moyang.mote.db.modao.bean.NoteListItem" />
+        <import type="com.moyang.mote.utils.MoUtils">
+        </import>
     </data>
 
     <com.moyang.moui.widgets.SwipeItemLayout
@@ -69,10 +71,22 @@
                     android:layout_height="wrap_content"
                     android:gravity="start"
                     android:orientation="horizontal">
+                    <ImageView
+                        android:layout_width="@dimen/dimen_12dp"
+                        android:layout_height="@dimen/dimen_12dp"
+                        android:layout_gravity="center"
+                        android:layout_marginHorizontal="@dimen/dimen_4"
+                        android:layout_marginTop="@dimen/dimen_2"
+                        android:backgroundTint="@color/colorAccent"
+                        android:background="@drawable/ic_moui_top"
+                        android:visibility="@{MoUtils.getVisibilityValue(NoteItem.isTop())}"
+                        android:contentDescription="@string/mark_top">
+                    </ImageView>
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textSize="14sp"
+                        android:visibility="visible"
                         android:text="@{NoteItem.formatUpdateDate()}"
                         android:textColor="@color/moui_text_second_title"/>
 

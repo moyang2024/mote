@@ -12,10 +12,13 @@ import com.moyang.mote.base.BaseViewModel;
 import com.moyang.mote.commons.bean.ObservableData;
 import com.moyang.mote.commons.manager.MoActivityManager;
 import com.moyang.mote.db.modao.bean.NoteBean;
+import com.moyang.mote.db.modao.bean.NoteListItem;
 import com.moyang.mote.db.repository.NoteRepository;
+import com.moyang.mote.home.sort.MoSortComparator;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.stream.Collectors;
 
 import io.reactivex.rxjava3.annotations.NonNull;
 
@@ -132,5 +135,9 @@ public class MoteHomeViewModel extends BaseViewModel {
             final String format = String.format(Locale.ROOT, listTitle, size);
             mListTitle.setObj(format);
         }
+    }
+
+    public List<NoteListItem> sortNoteList(List<NoteListItem> noteListItemList) {
+        return noteListItemList.stream().sorted(new MoSortComparator(null)).collect(Collectors.toList());
     }
 }

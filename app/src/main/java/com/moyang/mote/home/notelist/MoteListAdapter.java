@@ -35,6 +35,8 @@ import com.moyang.moui.widgets.MoImageView;
 import com.moyang.moui.widgets.SwipeInterface;
 import com.moyang.moui.widgets.SwipeItemLayout;
 
+import org.apache.commons.collections4.CollectionUtils;
+
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -209,7 +211,6 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
     }
 
     @Override
-    @SuppressLint("NotifyDataSetChanged")
     public boolean toCheckState(NoteListItem itemData) {
         Log.i(TAG, "toCheckState " + mIsCheckState);
         if (isCheckState()) {
@@ -218,13 +219,11 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
         this.mIsCheckState = true;
         mSelectedSet = new HashSet<>();
         mSelectedSet.add(itemData);
-        onSelectSetChange();
-        notifyDataSetChanged();
+        notifyNoteDataSetChanged();
         return true;
     }
 
     @Override
-    @SuppressLint("NotifyDataSetChanged")
     public void quitCheckState() {
         Log.i(TAG, "toCheckState " + mIsCheckState);
         if (!isCheckState()) {
@@ -232,12 +231,46 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
         }
         this.mIsCheckState = false;
         mSelectedSet = null;
+        notifyNoteDataSetChanged();
+    }
+
+    @Override
+    public void selectAllOrNone(Boolean isSelectAll) {
+        Log.i(TAG, "selectAllOrNone " + isSelectAll);
+        if (!isCheckState()) {
+            return;
+        }
+        if (isSelectAll && isSelectAll()) {
+            return;
+        }
+        if (!isSelectAll && CollectionUtils.isEmpty(mSelectedSet)) {
+            return;
+        }
+        final List<NoteListItem> normalNoteList = getNormalNoteList();
+        if (CollectionUtils.isEmpty(normalNoteList)) {
+            return;
+        }
+        if (!isSelectAll) {
+            mSelectedSet.clear();
+        } else {
+            for (NoteListItem itemData : normalNoteList) {
+                // 选中集合
+                if (mSelectedSet != null) {
+                    mSelectedSet.add(itemData);
+                }
+            }
+        }
+        notifyNoteDataSetChanged();
+    }
+
+    @SuppressLint("NotifyDataSetChanged")
+    private void notifyNoteDataSetChanged() {
         onSelectSetChange();
         notifyDataSetChanged();
     }
 
     private void onSelectSetChange() {
-        Log.i("moyang99","onSelectSetChange");
+        Log.i(TAG,"onSelectSetChange");
         if (mSelectListener != null) {
             mSelectListener.onSelectedChange(mSelectedSet, isSelectAll());
         }
@@ -251,6 +284,13 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
         return noteListSize == mSelectedSet.size();
     }
 
+    private List<NoteListItem> getNormalNoteList() {
+        if (mList == null) {
+            return null;
+        }
+        return mList.stream().filter(NoteListItem::isNormalType).collect(Collectors.toList());
+    }
+
     @Override
     public boolean isCheckState() {
         return mIsCheckState;
@@ -258,7 +298,7 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
 
     @Override
     public void swipeToOpen(SwipeItemLayout swipeItemLayout, boolean isLeft) {
-        Log.i("mono", "swipeToOpen " + isLeft);
+        Log.i(TAG, "swipeToOpen " + isLeft);
         if (mSwipedItem != null) {
             mSwipedItem.smoothCloseMenu();
         }

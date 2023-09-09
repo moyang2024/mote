@@ -28,8 +28,9 @@ import com.moyang.mote.databinding.FragmentMoteHomeBinding;
 import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.db.modao.bean.NoteListItem;
 import com.moyang.mote.edit.MoteEditActivity;
-import com.moyang.mote.home.folder.FolderListActivity;
+import com.moyang.mote.home.folder.MoteFolderListActivity;
 import com.moyang.mote.home.notelist.MoteListAdapter;
+import com.moyang.mote.home.notelist.select.MoBottomMenuBar;
 import com.moyang.mote.ui.main.MoCoordinatorToolBar;
 import com.moyang.mote.utils.ClipBoardUtils;
 import com.moyang.mote.utils.MoUtils;
@@ -91,7 +92,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
     public void onResume() {
         super.onResume();
         // 读取剪切板数据
-        mDataBinding.recyclerNoteList.post(this::getStoreUrl);
+        // mDataBinding.recyclerNoteList.post(this::getStoreUrl);
     }
 
     @Override
@@ -102,7 +103,6 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
 
     private void getStoreUrl() {
         String plainText = ClipBoardUtils.getClipboardPlainText();
-        Log.i("mono", "getStoreUrl " + plainText);
         if (plainText != null) {
             Matcher matcher = Patterns.WEB_URL.matcher(plainText);
             String value = mViewModel.getStoreUrl().getValue();
@@ -199,6 +199,17 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
                     mDataChangeCallBack.onSelectSetChange(checkState);
                 }
                 mDataBinding.moListBottomMenu.setVisibility(checkState ? View.VISIBLE : View.GONE);
+                mDataBinding.moListBottomMenu.initByCheckState(checkState, new MoBottomMenuBar.ListBottomMenuListener() {
+                    @Override
+                    public void onClickSelectAll(boolean selectAll) {
+                        moteListAdapter.selectAllOrNone(selectAll);
+                    }
+
+                    @Override
+                    public void quitSelect() {
+                        mViewModel.setSelectedState(false);
+                    }
+                });
             }
         });
     }
@@ -341,7 +352,6 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
     }
 
     private void addNoteListObserver(MoteListAdapter<NoteListItem> moteListAdapter) {
-        Log.i(TAG, "mono addNoteListObserver ......");
         // 监听数据库变化,更新笔记列表
         mViewModel.getNoteList().observe(getViewLifecycleOwner(), list -> {
             Log.i(TAG, "getNoteList observe onChanged");
@@ -351,6 +361,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
                 noteListItem.buildFromNote(listItem);
                 noteListItemList.add(noteListItem);
             }
+            noteListItemList = mViewModel.sortNoteList(noteListItemList);
             moteListAdapter.onItemDataChanged(noteListItemList);
             MutableLiveData<NoteBean> selectedItem = mViewModel.getSelectedItem();
             if (selectedItem.getValue() == null) {
@@ -388,7 +399,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
 
         public void backToFolderListActivity() {
             Log.i(TAG, "backToFolderActivity");
-            FolderListActivity.start(mContext);
+            MoteFolderListActivity.start(mContext);
         }
 
     }

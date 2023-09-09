@@ -3,6 +3,8 @@ package com.moyang.mote.db.modao.bean;
 import static com.moyang.mote.commons.ItemConstants.ITEM_TYPE_NOTE;
 import static com.moyang.mote.commons.ItemConstants.ITEM_TYPE_STORE;
 
+import androidx.annotation.NonNull;
+
 import java.util.Objects;
 
 /**
@@ -91,5 +93,33 @@ public class NoteListItem extends NoteBean {
     @Override
     public int hashCode() {
         return uuid.hashCode();
+    }
+
+    @NonNull
+    @Override
+    public String toString() {
+        return "NoteListItem{" +
+                "itemType=" + itemType +
+                ", headTitle='" + headTitle + '\'' +
+                ", storeUrl='" + storeUrl + '\'' +
+                ", id=" + id +
+                ", uuid='" + uuid + '\'' +
+                ", title='" + title + '\'' +
+                ", htmlContent='" + htmlContent + '\'' +
+                ", jsonContent='" + jsonContent + '\'' +
+                ", plainText='" + plainText + '\'' +
+                ", foldId=" + foldId +
+                ", foldName='" + foldName + '\'' +
+                ", noteType='" + noteType + '\'' +
+                ", sortIndex=" + sortIndex +
+                ", textCount=" + textCount +
+                ", checkListCount=" + checkListCount +
+                ", imageCount=" + imageCount +
+                ", tableCount=" + tableCount +
+                ", hasFavorite=" + hasFavorite +
+                ", createTime=" + createTime +
+                ", updateTime=" + updateTime +
+                ", deleted=" + deleted +
+                '}';
     }
 }

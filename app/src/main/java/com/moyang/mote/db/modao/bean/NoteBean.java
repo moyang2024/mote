@@ -98,5 +98,13 @@ public class NoteBean extends EntityNote {
         return this.textCount == 0 && this.imageCount == 0 && this.checkListCount == 0;
     }
 
+    /**
+     * 笔记是否置顶
+     * @return true 笔记置顶
+     */
+    public boolean isTop() {
+        return this.sortIndex < 0;
+    }
+
 
 }

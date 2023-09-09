@@ -161,4 +161,8 @@ public class MoUtils {
         }
         return URLUtil.isValidUrl(urlString) && Patterns.WEB_URL.matcher(urlString).matches();
     }
+
+    public static int getVisibilityValue(boolean flag) {
+        return flag ? View.VISIBLE : View.GONE;
+    }
 }

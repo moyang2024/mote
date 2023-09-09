@@ -6,9 +6,11 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.widget.LinearLayout;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.databinding.DataBindingUtil;
 
+import com.moyang.commons.rxjava.MoObserver;
 import com.moyang.mote.R;
 import com.moyang.mote.databinding.MoListBottomMenuBinding;
 import com.moyang.mote.db.modao.bean.NoteListItem;
@@ -28,6 +30,8 @@ public class MoBottomMenuBar extends LinearLayout {
 
     private HashSet<NoteListItem> mSelectedSet;
 
+    private BottomMenuViewModel mViewModel;
+
     public MoBottomMenuBar(Context context) {
         super(context);
     }
@@ -42,25 +46,73 @@ public class MoBottomMenuBar extends LinearLayout {
 
     @Override
     protected void onFinishInflate() {
-        Log.i("moyang99","onFinishInflate");
         mBinding = DataBindingUtil.inflate(LayoutInflater.from(getContext()), R.layout.mo_list_bottom_menu, this, true);
+        mViewModel = new BottomMenuViewModel();
+        mBinding.setViewModel(mViewModel);
         super.onFinishInflate();
-    }
-
-    @Override
-    protected void onAttachedToWindow() {
-        Log.i("moyang99","onAttachedToWindow");
-        super.onAttachedToWindow();
-    }
-
-    @Override
-    protected void onDetachedFromWindow() {
-        Log.i("moyang99","onDetachedFromWindow");
-        super.onDetachedFromWindow();
     }
 
     public void onSelectDataSetChange(HashSet<NoteListItem> selectedSet, boolean isSelectAll) {
         this.mSelectedSet = selectedSet;
+        mBinding.listMenuTop.setEnabled(!CollectionUtils.isEmpty(this.mSelectedSet));
+        mBinding.listMenuTop.setSelected(isAllTop(selectedSet));
+        mViewModel.onSelectIsTopChange(isAllTop(selectedSet));
+        mBinding.listMenuShare.setEnabled(!CollectionUtils.isEmpty(this.mSelectedSet));
+        mBinding.listMenuMove.setEnabled(!CollectionUtils.isEmpty(this.mSelectedSet));
         mBinding.listMenuDelete.setEnabled(!CollectionUtils.isEmpty(this.mSelectedSet));
+        mViewModel.onSelectAllChange(isSelectAll);
+        mBinding.listMenuSelectAll.setSelected(isSelectAll);
     }
+
+    private boolean isAllTop(HashSet<NoteListItem> selectedSet) {
+        if (CollectionUtils.isEmpty(selectedSet)) {
+            return false;
+        }
+        for (NoteListItem item : selectedSet) {
+            if (item.sortIndex >= 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public void initByCheckState(Boolean checkState,@NonNull ListBottomMenuListener bottomMenuListener) {
+        mBinding.listMenuTop.setOnClickListener(checkState ? v -> {
+            NoteOptionUseCase.markTop(this.mSelectedSet, !mViewModel.isAllTop(), new MoObserver<>() {
+                @Override
+                public void onNext(Object o) {
+                    bottomMenuListener.quitSelect();
+                }
+            });
+        } : null);
+        mBinding.listMenuShare.setOnClickListener(checkState ? v -> {
+            NoteOptionUseCase.showDeleteDialog(getContext(), this.mSelectedSet);
+        } : null);
+        mBinding.listMenuMove.setOnClickListener(checkState ? v -> {
+            NoteOptionUseCase.showDeleteDialog(getContext(), this.mSelectedSet);
+        } : null);
+        mBinding.listMenuDelete.setOnClickListener(checkState ? v -> {
+            NoteOptionUseCase.showDeleteDialog(getContext(), this.mSelectedSet);
+        } : null);
+        mBinding.listMenuSelectAll.setOnClickListener(checkState ? v -> {
+            final boolean selectAll = mViewModel.isSelectAll();
+            mBinding.listMenuSelectAll.setSelected(!selectAll);
+            mViewModel.onSelectAllChange(!selectAll);
+            bottomMenuListener.onClickSelectAll(!selectAll);
+        } : null);
+    }
+
+    public static interface ListBottomMenuListener {
+        /**
+         * 点击全选/取消全选按钮
+         * @param selectAll  是否全选 false取消全选
+         */
+        void onClickSelectAll(boolean selectAll);
+
+        /**
+         * 退出多选
+         */
+        void quitSelect();
+    }
+
 }
