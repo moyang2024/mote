@@ -98,9 +98,11 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
         if (getItemViewType(position) != ITEM_TYPE_NOTE) {
             makeOtherItemView(commonViewHolder.itemView, position);
         }
-        RecyclerView.LayoutParams lp = (RecyclerView.LayoutParams) commonViewHolder.itemView.getLayoutParams();
-        lp.bottomMargin = position == getItemCount() - 1 ? DensityUtils.dip2px(80) : 0;
-        commonViewHolder.itemView.setLayoutParams(lp);
+        if (CollectionUtils.isNotEmpty(mList)) {
+            RecyclerView.LayoutParams lp = (RecyclerView.LayoutParams) commonViewHolder.itemView.getLayoutParams();
+            lp.bottomMargin = position == getItemCount() - 1 ? DensityUtils.dip2px(80) : 0;
+            commonViewHolder.itemView.setLayoutParams(lp);
+        }
     }
 
     private void makeOtherItemView(View itemView, int position) {

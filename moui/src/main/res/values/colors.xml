@@ -35,5 +35,10 @@
     <color name="color_bg">#FFFFFFFF</color>
     <color name="color_menu_bg">@color/color_transparent</color>
     <color name="moui_color_press">#999E9E9E</color>
+    <color name="moui_color_disable">#939393</color>
+    <color name="color_bg_gray">#1A000000</color>
+    <color name="color_grey_light_1">#669E9E9E</color>
 
+    <color name="shadow_default_color">#1a000000</color>
+    <color name="shadow_card_default_color">#ffffff</color>
 </resources>

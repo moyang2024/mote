@@ -1,0 +1,7 @@
+<vector android:autoMirrored="true" android:height="24dp"
+    android:viewportHeight="1024" android:viewportWidth="1024"
+    android:width="24dp" xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="@color/moui_color_disable" android:pathData="M808.2,155.4L72.2,155.4C37.5,155.4 9.1,183.8 9.1,218.5v736c0,34.7 28.3,63.1 63.1,63.1h736c34.7,0 63.1,-28.3 63.1,-63.1L871.3,218.5c0,-34.7 -28.3,-63.1 -63.1,-63.1zM834.7,954.5c0,14.6 -11.9,26.5 -26.5,26.5L72.2,981c-14.6,0 -26.5,-11.9 -26.5,-26.5L45.7,218.5C45.7,203.9 57.6,192 72.2,192h736c14.6,0 26.5,11.9 26.5,26.5v736z"/>
+    <path android:fillColor="@color/moui_color_disable" android:pathData="M996.6,9.1H278.9c-10.1,0 -18.3,8.2 -18.3,18.3s8.2,18.3 18.3,18.3H978.3v699.4c0,10.1 8.2,18.3 18.3,18.3s18.3,-8.2 18.3,-18.3V27.4c0,-10.1 -8.2,-18.3 -18.3,-18.3z"/>
+    <path android:fillColor="@color/moui_color_disable" android:pathData="M676.6,356.6H210.3c-10.1,0 -18.3,8.2 -18.3,18.3s8.2,18.3 18.3,18.3h466.3c10.1,0 18.3,-8.2 18.3,-18.3s-8.2,-18.3 -18.3,-18.3zM676.6,566.9H210.3c-10.1,0 -18.3,8.2 -18.3,18.3s8.2,18.3 18.3,18.3h466.3c10.1,0 18.3,-8.2 18.3,-18.3s-8.2,-18.3 -18.3,-18.3zM676.6,768.9H210.3c-10.1,0 -18.3,8.2 -18.3,18.3s8.2,18.3 18.3,18.3h466.3c10.1,0 18.3,-8.2 18.3,-18.3s-8.2,-18.3 -18.3,-18.3z"/>
+</vector>

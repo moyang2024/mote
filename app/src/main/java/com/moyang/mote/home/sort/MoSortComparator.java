@@ -1,7 +1,5 @@
 package com.moyang.mote.home.sort;
 
-import android.util.Log;
-
 import com.moyang.mote.db.modao.bean.NoteListItem;
 
 import java.util.Comparator;

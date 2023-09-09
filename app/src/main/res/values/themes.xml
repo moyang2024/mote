@@ -17,4 +17,13 @@
 <!--        <item name="android:textSelectHandleRight">?android:attr/textSelectHandleRight</item>-->
 <!--        <item name="android:textSelectHandle">?android:attr/textSelectHandle</item>-->
     </style>
+    <!--弹出框的样式-->
+    <style name="Dialog_style" parent="android:Theme.Dialog">
+        <!-- 边框 -->
+        <item name="android:windowFrame">@null</item>
+        <!-- 无标题 -->
+        <item name="android:windowNoTitle">true</item>
+        <!-- 背景透明 -->
+        <item name="android:windowBackground">@color/color_bg_gray</item>
+    </style>
 </resources>

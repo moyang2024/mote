@@ -2,7 +2,6 @@ package com.moyang.mote.home.notelist.select;
 
 import android.content.Context;
 import android.util.AttributeSet;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.widget.LinearLayout;
 
@@ -86,13 +85,17 @@ public class MoBottomMenuBar extends LinearLayout {
             });
         } : null);
         mBinding.listMenuShare.setOnClickListener(checkState ? v -> {
-            NoteOptionUseCase.showDeleteDialog(getContext(), this.mSelectedSet);
+
         } : null);
         mBinding.listMenuMove.setOnClickListener(checkState ? v -> {
-            NoteOptionUseCase.showDeleteDialog(getContext(), this.mSelectedSet);
+
         } : null);
         mBinding.listMenuDelete.setOnClickListener(checkState ? v -> {
-            NoteOptionUseCase.showDeleteDialog(getContext(), this.mSelectedSet);
+            final HashSet<NoteListItem> selectedSet = this.mSelectedSet;
+            NoteOptionUseCase.showDeleteDialog(getContext(), () -> {
+                // 删除数据
+
+            });
         } : null);
         mBinding.listMenuSelectAll.setOnClickListener(checkState ? v -> {
             final boolean selectAll = mViewModel.isSelectAll();

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+    </data>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="@dimen/dimen_12">
+
+        <com.moyang.moui.widgets.MoShadowViewCard
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center|bottom"
+            app:shadowBottomHeight="@dimen/dimen_8"
+            app:shadowLeftHeight="@dimen/dimen_8"
+            app:shadowRightHeight="@dimen/dimen_8"
+            app:shadowRound="@dimen/dimen_12"
+            app:shadowTopHeight="@dimen/dimen_8">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="@dimen/dimen_16">
+
+                <TextView
+                    android:id="@+id/delete_item_tips"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/delete_note_tip"
+                    android:textColor="@color/color_black"
+                    android:textSize="@dimen/dimen_16sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dimen_24"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/dialog_cancel"
+                        style="?android:attr/buttonBarButtonStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@null"
+                        android:text="@string/cancel"
+                        android:clickable="true"
+                        android:textColor="@color/colorAccent" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/divider"
+                        android:textColor="@color/color_grey_light_1"
+                        android:textSize="@dimen/dimen_16sp" />
+
+                    <Button
+                        android:id="@+id/dialog_ok"
+                        style="?android:attr/buttonBarButtonStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@null"
+                        android:text="@string/delete"
+                        android:clickable="true"
+                        android:textColor="@color/color_red" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.moyang.moui.widgets.MoShadowViewCard>
+
+
+    </FrameLayout>
+</layout>

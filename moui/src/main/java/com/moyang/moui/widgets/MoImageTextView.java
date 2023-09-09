@@ -39,9 +39,9 @@ public class MoImageTextView extends LinearLayout {
         super(context, attrs, defStyleAttr);
         @SuppressLint("CustomViewStyleable")
         TypedArray typedArray = context.obtainStyledAttributes(attrs, R.styleable.MoImageTextView);
-        imageId = typedArray.getResourceId(R.styleable.MoImageTextView_image, -1);
-        textId = typedArray.getResourceId(R.styleable.MoImageTextView_text, -1);
-        textColorId = typedArray.getResourceId(R.styleable.MoImageTextView_textColor, -1);
+        imageId = typedArray.getResourceId(R.styleable.MoImageTextView_image, 0);
+        textId = typedArray.getResourceId(R.styleable.MoImageTextView_text, 0);
+        textColorId = typedArray.getResourceId(R.styleable.MoImageTextView_textColor, 0);
         typedArray.recycle();
         init(context);
     }

@@ -95,6 +95,14 @@
                     android:overScrollMode="never"
                     android:layout_marginHorizontal="@dimen/margin_card_default"
                     />
+
+                <include
+                    android:id="@+id/emptyView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone"
+                    layout="@layout/empty_note_list_view">
+                </include>
             </FrameLayout>
 
             <com.google.android.material.floatingactionbutton.FloatingActionButton

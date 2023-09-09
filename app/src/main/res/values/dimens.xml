@@ -41,4 +41,5 @@
     <dimen name="dimen_12dp">12dp</dimen>
     <dimen name="dimen_16dp">16dp</dimen>
     <dimen name="dimen_2">2dp</dimen>
+    <dimen name="dimen_14sp">14sp</dimen>
 </resources>

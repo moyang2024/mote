@@ -355,6 +355,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
         // 监听数据库变化,更新笔记列表
         mViewModel.getNoteList().observe(getViewLifecycleOwner(), list -> {
             Log.i(TAG, "getNoteList observe onChanged");
+            showEmptyView(CollectionUtils.isEmpty(list));
             List<NoteListItem> noteListItemList = new ArrayList<>();
             for (NoteBean listItem : list) {
                 NoteListItem noteListItem = new NoteListItem();
@@ -369,6 +370,11 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
             }
             // addSwipeListener(commonAdapter, list);
         });
+    }
+
+    private void showEmptyView(boolean empty) {
+        mDataBinding.recyclerNoteList.setVisibility(!empty ? View.VISIBLE : View.GONE);
+        mDataBinding.emptyView.setVisibility(empty ? View.VISIBLE : View.GONE);
     }
 
     /**

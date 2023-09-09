@@ -3,6 +3,7 @@
     <string name="search_note">搜索笔记</string>
     <string name="load_error">加载错误</string>
     <string name="add_new_note">新建笔记</string>
+    <string name="no_note">没有笔记</string>
     <string name="hint_input_title">请输入笔记标题</string>
     <string name="menu_undo">撤销</string>
     <string name="menu_redo">恢复</string>
@@ -62,4 +63,7 @@
     <string name="move">移动</string>
     <string name="cancel_select_all">取消全选</string>
     <string name="cancel_mark_top">取消置顶</string>
+    <string name="delete_note_tip">是否删除此笔记?</string>
+    <string name="cancel">取消</string>
+    <string name="divider">|</string>
 </resources>
