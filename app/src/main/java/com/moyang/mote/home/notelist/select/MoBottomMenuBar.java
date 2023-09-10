@@ -13,10 +13,15 @@ import com.moyang.commons.rxjava.MoObserver;
 import com.moyang.mote.R;
 import com.moyang.mote.databinding.MoListBottomMenuBinding;
 import com.moyang.mote.db.modao.bean.NoteListItem;
+import com.moyang.mote.home.notelist.MoteListRxManager;
+import com.moyang.mote.home.notelist.NoteOptionUseCase;
+import com.moyang.mote.utils.MoDataUtils;
 
 import org.apache.commons.collections4.CollectionUtils;
 
 import java.util.HashSet;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * @Description:
@@ -77,7 +82,8 @@ public class MoBottomMenuBar extends LinearLayout {
 
     public void initByCheckState(Boolean checkState,@NonNull ListBottomMenuListener bottomMenuListener) {
         mBinding.listMenuTop.setOnClickListener(checkState ? v -> {
-            NoteOptionUseCase.markTop(this.mSelectedSet, !mViewModel.isAllTop(), new MoObserver<>() {
+            final Set<String> uuids = mSelectedSet.stream().map(item -> item.uuid).collect(Collectors.toSet());
+            MoteListRxManager.markTop(uuids, !mViewModel.isAllTop(), new MoObserver<>() {
                 @Override
                 public void onNext(Object o) {
                     bottomMenuListener.quitSelect();
@@ -94,8 +100,14 @@ public class MoBottomMenuBar extends LinearLayout {
             final HashSet<NoteListItem> selectedSet = this.mSelectedSet;
             NoteOptionUseCase.showDeleteDialog(getContext(), () -> {
                 // 删除数据
-
-            });
+                final Set<String> uuids = mSelectedSet.stream().map(item -> item.uuid).collect(Collectors.toSet());
+                MoteListRxManager.markDelete(uuids, true, new MoObserver<>() {
+                    @Override
+                    public void onNext(Object o) {
+                        bottomMenuListener.quitSelect();
+                    }
+                });
+            }, MoDataUtils.getSetSize(selectedSet));
         } : null);
         mBinding.listMenuSelectAll.setOnClickListener(checkState ? v -> {
             final boolean selectAll = mViewModel.isSelectAll();

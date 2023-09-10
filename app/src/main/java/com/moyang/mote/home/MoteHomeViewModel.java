@@ -84,11 +84,11 @@ public class MoteHomeViewModel extends BaseViewModel {
     /**
      * 删除数据
      */
-    public void deleteNoteById(long noteId) {
+    public void deleteNoteByUuid(String noteUuid) {
         ThreadManager.getInstance().execute(new Runnable() {
             @Override
             public void run() {
-                mNoteRepository.updateNoteDeletedById(noteId);
+                mNoteRepository.updateNoteDeletedByUuid(noteUuid);
             }
         });
     }

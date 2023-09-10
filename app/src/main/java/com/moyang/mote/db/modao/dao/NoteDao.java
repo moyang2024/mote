@@ -74,18 +74,17 @@ public interface NoteDao {
      * 根据ID删除笔记信息
      * @param deleted 是否删除
      * @param now 更新时间
-     * @param noteIds 笔记Id
+     * @param noteUuids 笔记uuid
      */
-    @Query("update note set deleted = :deleted, update_time = :now  where id in (:noteIds)  ")
-    void updateNoteDeletedOrNotById(int deleted, long now, long... noteIds);
+    @Query("update note set deleted = :deleted, update_time = :now  where uuid in (:noteUuids)  ")
+    void updateNoteDeletedOrNotByUuId(int deleted, long now, Set<String> noteUuids);
 
 
     /**
      * 根据ID更新笔记排序
      * @param sortIndex 排序索引
-     * @param now 更新时间
      * @param noteUuIds 笔记Id
      */
-    @Query("update note set sort_index = :sortIndex, update_time = :now  where uuid in (:noteUuIds)  ")
-    void updateNoteSortIndexByUuid(int sortIndex, long now, Set<String> noteUuIds);
+    @Query("update note set sort_index = :sortIndex where uuid in (:noteUuIds)  ")
+    void updateNoteSortIndexByUuid(int sortIndex, Set<String> noteUuIds);
 }

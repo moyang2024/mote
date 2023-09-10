@@ -56,14 +56,15 @@
     <string name="yesterday">昨天</string>
     <string name="day_of_week">星期</string>
     <string name="uncheck_anyone">未选择</string>
-    <string name="check_some">已选择%1$d项</string>
+    <string name="check_some">已选择 %1$d 项</string>
     <string name="move_to_folder">移动文件夹</string>
     <string name="delete">删除</string>
     <string name="select_all">全选</string>
     <string name="move">移动</string>
     <string name="cancel_select_all">取消全选</string>
     <string name="cancel_mark_top">取消置顶</string>
-    <string name="delete_note_tip">是否删除此笔记?</string>
+    <string name="delete_note_tip">是否删除此笔记？</string>
     <string name="cancel">取消</string>
     <string name="divider">|</string>
+    <string name="delete_notes_tip">是否删除 %d 条笔记？</string>
 </resources>

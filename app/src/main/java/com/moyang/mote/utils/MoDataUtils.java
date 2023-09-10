@@ -2,6 +2,9 @@ package com.moyang.mote.utils;
 
 import android.text.TextUtils;
 
+import java.util.List;
+import java.util.Set;
+
 /**
  * @Description: 笔记数据处理
  * @author: moyang
@@ -31,4 +34,13 @@ public class MoDataUtils {
         }
         return paras[1];
     }
+
+    public static int getListSize(List<?> list) {
+        return list == null ? 0 : list.size();
+    }
+
+    public static int getSetSize(Set<?> set) {
+        return set == null ? 0 : set.size();
+    }
+
 }

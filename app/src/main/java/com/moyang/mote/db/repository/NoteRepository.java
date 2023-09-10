@@ -13,7 +13,10 @@ import com.moyang.mote.db.modao.entity.EntityNote;
 import org.apache.commons.collections4.CollectionUtils;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * @Description: 笔记数据仓库
@@ -69,8 +72,9 @@ public class NoteRepository {
         return noteBeanList;
     }
 
-    public void updateNoteDeletedById(long noteUuid) {
+    public void updateNoteDeletedByUuid(String noteUuid) {
         final NoteDao noteDao = AppDataBase.getInstance().noteDao();
-        noteDao.updateNoteDeletedOrNotById(YES, System.currentTimeMillis(), noteUuid);
+        Set<String> uuidSet = new HashSet<>(Collections.singleton(noteUuid));
+        noteDao.updateNoteDeletedOrNotByUuId(YES, System.currentTimeMillis(), uuidSet);
     }
 }

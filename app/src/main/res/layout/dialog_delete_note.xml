@@ -26,20 +26,20 @@
                 android:layout_height="match_parent"
                 android:gravity="center"
                 android:orientation="vertical"
-                android:paddingVertical="@dimen/dimen_16">
+                android:paddingTop="@dimen/dimen_16">
 
                 <TextView
                     android:id="@+id/delete_item_tips"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginVertical="@dimen/dimen_12"
                     android:text="@string/delete_note_tip"
                     android:textColor="@color/color_black"
-                    android:textSize="@dimen/dimen_16sp" />
+                    android:textSize="@dimen/dimen_14sp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/dimen_24"
                     android:orientation="horizontal">
 
                     <Button
@@ -48,10 +48,12 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:background="@null"
-                        android:text="@string/cancel"
+                        android:background="@drawable/shape_press"
                         android:clickable="true"
-                        android:textColor="@color/colorAccent" />
+                        android:paddingVertical="@dimen/dimen_12"
+                        android:text="@string/cancel"
+                        android:textColor="@color/colorAccent"
+                        android:textFontWeight="@integer/weight_h3" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -66,10 +68,12 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:background="@null"
-                        android:text="@string/delete"
+                        android:background="@drawable/shape_press"
                         android:clickable="true"
-                        android:textColor="@color/color_red" />
+                        android:paddingVertical="@dimen/dimen_12"
+                        android:text="@string/delete"
+                        android:textColor="@color/color_red"
+                        android:textFontWeight="@integer/weight_h3" />
                 </LinearLayout>
             </LinearLayout>
         </com.moyang.moui.widgets.MoShadowViewCard>

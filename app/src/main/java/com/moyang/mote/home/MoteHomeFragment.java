@@ -31,6 +31,8 @@ import com.moyang.mote.edit.MoteEditActivity;
 import com.moyang.mote.home.folder.MoteFolderListActivity;
 import com.moyang.mote.home.notelist.MoteListAdapter;
 import com.moyang.mote.home.notelist.select.MoBottomMenuBar;
+import com.moyang.mote.home.notelist.NoteOptionUseCase;
+import com.moyang.mote.ui.DeleteDialog;
 import com.moyang.mote.ui.main.MoCoordinatorToolBar;
 import com.moyang.mote.utils.ClipBoardUtils;
 import com.moyang.mote.utils.MoUtils;
@@ -214,10 +216,22 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
         });
     }
 
-    private void onNoteItemSwipeMenuClick(View listItemContainer, NoteListItem itemData) {
+    private void onNoteItemSwipeMenuClick(SwipeItemLayout listItemContainer,@NonNull NoteListItem itemData) {
         ImageView delete = listItemContainer.findViewById(R.id.delete_note_item);
         delete.setOnClickListener(listener -> {
-            mViewModel.deleteNoteById(itemData.id);
+            NoteOptionUseCase.showDeleteDialog(getContext(), new DeleteDialog.DialogClickListener() {
+                @Override
+                public void onOk() {
+                    listItemContainer.smoothCloseMenu();
+                    // ok
+                    mViewModel.deleteNoteByUuid(itemData.uuid);
+                }
+
+                @Override
+                public void onCancel() {
+                    listItemContainer.smoothCloseMenu();
+                }
+            }, 1);
         });
         ImageView share = listItemContainer.findViewById(R.id.share_note_item);
         share.setOnClickListener(listener -> {

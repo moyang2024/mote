@@ -1,11 +1,13 @@
 package com.moyang.mote.ui;
 
+import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.os.Bundle;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.TextView;
 
 import com.moyang.mote.R;
 
@@ -16,15 +18,10 @@ import com.moyang.mote.R;
  */
 public class DeleteDialog extends AlertDialog {
     private DialogClickListener mClickListener;
+    private int size;
     private Button btnOk;
     private Button btnCancel;
-    public DeleteDialog(Context context) {
-        super(context);
-    }
-
-    public DeleteDialog(Context context, boolean cancelable, OnCancelListener cancelListener) {
-        super(context, cancelable, cancelListener);
-    }
+    private TextView tipText;
 
     public DeleteDialog(Context context, int themeResId) {
         super(context, themeResId);
@@ -36,6 +33,7 @@ public class DeleteDialog extends AlertDialog {
         setContentView(R.layout.dialog_delete_note);
         this.btnOk = findViewById(R.id.dialog_ok);
         this.btnCancel = findViewById(R.id.dialog_cancel);
+        this.tipText = findViewById(R.id.delete_item_tips);
         initView();
         Window window = this.getWindow();
         if (window != null) {
@@ -44,16 +42,22 @@ public class DeleteDialog extends AlertDialog {
             window.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT);
             //背景全透明
             window.setDimAmount(0f);
-            window.setStatusBarColor(getContext().getColor(R.color.color_bg_gray));
-
         }
     }
 
-    public void setClickListener(DialogClickListener clickListener) {
+    public void setClickListener(DialogClickListener clickListener, int size) {
         this.mClickListener = clickListener;
+        this.size = size;
     }
 
+    @SuppressLint("StringFormatInvalid")
     private void initView() {
+        if (tipText != null && size > 0) {
+            String deleteTipStr = size != 1 ?
+                    getContext().getString(R.string.delete_notes_tip, size)
+                    : getContext().getString(R.string.delete_note_tip);
+            tipText.setText(deleteTipStr);
+        }
         if (btnOk != null) {
             btnOk.setOnClickListener(v -> {
                 if (mClickListener != null) {
