@@ -133,6 +133,8 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
             contentItem.setSelected(mLastSelectedPos == position);
         }
 
+        final View checkBoxBlock = noteItemView.getCheckBoxBlock();
+        checkBoxBlock.setVisibility(mIsCheckState ? View.VISIBLE : View.GONE);
         CheckBox checkBox = noteItemView.getCheckBox();
         checkBox.setVisibility(mIsCheckState ? View.VISIBLE : View.GONE);
         checkBox.setChecked(mSelectedSet != null && mSelectedSet.contains(mList.get(position)));
@@ -347,6 +349,34 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
         notifyItemMoved(fromPosition, toPosition);
     }
 
+    public int isChecked(int position) {
+        if (!isCheckState() || getItemViewType(position) != ITEM_TYPE_NOTE) {
+            return 0;
+        }
+        if (CollectionUtils.isEmpty(mList) || mSelectedSet == null) {
+            return 0;
+        }
+        final NoteListItem itemData = mList.get(position);
+        return mSelectedSet.contains(itemData) ? 1 : -1;
+    }
+
+    public void toggleCheckByPosition(int itemPosition, boolean toCheck) {
+        Log.i("mono","toggleCheckByPosition == " + itemPosition);
+        if (!isCheckState() || getItemViewType(itemPosition) != ITEM_TYPE_NOTE) {
+            return;
+        }
+        final NoteListItem itemData = mList.get(itemPosition);
+
+        // 选中集合
+        if (mSelectedSet != null && !mSelectedSet.contains(itemData) && toCheck) {
+            mSelectedSet.add(itemData);
+        } else if (mSelectedSet != null && !toCheck){
+            mSelectedSet.remove(itemData);
+        }
+        onSelectSetChange();
+        notifyItemChanged(itemPosition);
+    }
+
     public static class MoteListViewHolder extends CommonViewHolder{
         public MoteListViewHolder(@NonNull MoNoteListItemBinding binding) {
             super(new NoteItemView() {
@@ -374,6 +404,11 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
                 public CheckBox getCheckBox() {
                     return binding.noteCheck;
                 }
+
+                @Override
+                public View getCheckBoxBlock() {
+                    return binding.noteCheckBlock;
+                }
             }, binding);
         }
     }
@@ -384,6 +419,7 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
         LinearLayout getNoteItem();
         MoImageView getMoImageView();
         CheckBox getCheckBox();
+        default View getCheckBoxBlock(){ return null;}
     }
 
     public interface SelectListener {

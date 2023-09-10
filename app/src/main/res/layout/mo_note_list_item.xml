@@ -12,14 +12,14 @@
 
     <com.moyang.moui.widgets.SwipeItemLayout
         android:id="@+id/note_item_container"
-        app:leftMenuId="@+id/swipe_left"
-        app:rightMenuId="@+id/swipe_right"
-        app:itemId="@+id/note_item"
         android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/dimen_16"
-        android:padding="0dp"
         android:orientation="horizontal"
-        android:layout_height="wrap_content">
+        android:padding="0dp"
+        app:itemId="@+id/note_item"
+        app:leftMenuId="@+id/swipe_left"
+        app:rightMenuId="@+id/swipe_right">
 
         <com.moyang.moui.widgets.SwipeMenuView
             android:id="@+id/swipe_left"
@@ -30,10 +30,10 @@
                 android:id="@+id/top_note_item"
                 android:layout_width="@dimen/dimen_note_item_height"
                 android:layout_height="match_parent"
-                android:src="@drawable/ic_moui_top"
                 android:background="@drawable/note_menu_left_radius"
+                android:contentDescription="@string/mark_top"
                 android:scaleType="center"
-                android:contentDescription="@string/mark_top">
+                android:src="@drawable/ic_moui_top">
             </ImageView>
         </com.moyang.moui.widgets.SwipeMenuView>
 
@@ -41,12 +41,12 @@
             android:id="@+id/note_item"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@drawable/note_item_selector"
+            android:clickable="true"
             android:minHeight="@dimen/dimen_56"
             android:orientation="horizontal"
-            android:paddingVertical="@dimen/dimen_10"
             android:paddingHorizontal="@dimen/dimen_12"
-            android:background="@drawable/note_item_selector"
-            android:clickable="true">
+            android:paddingVertical="@dimen/dimen_10">
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -57,13 +57,13 @@
                     android:id="@+id/note_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textSize="16sp"
                     android:ellipsize="end"
                     android:lines="1"
                     android:maxEms="16"
-                    android:textStyle="bold"
                     android:text="@{NoteItem.title}"
-                    android:textColor="@color/text_black_87"/>
+                    android:textColor="@color/text_black_87"
+                    android:textSize="16sp"
+                    android:textStyle="bold"/>
 
                 <LinearLayout
                     android:id="@+id/note_edit_desc_container"
@@ -77,29 +77,29 @@
                         android:layout_gravity="center"
                         android:layout_marginHorizontal="@dimen/dimen_4"
                         android:layout_marginTop="@dimen/dimen_2"
-                        android:backgroundTint="@color/colorAccent"
                         android:background="@drawable/ic_moui_top"
-                        android:visibility="@{MoUtils.getVisibilityValue(NoteItem.isTop())}"
-                        android:contentDescription="@string/mark_top">
+                        android:backgroundTint="@color/colorAccent"
+                        android:contentDescription="@string/mark_top"
+                        android:visibility="@{MoUtils.getVisibilityValue(NoteItem.isTop())}">
                     </ImageView>
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textSize="14sp"
-                        android:visibility="visible"
                         android:text="@{NoteItem.formatUpdateDate()}"
-                        android:textColor="@color/moui_text_second_title"/>
+                        android:textColor="@color/moui_text_second_title"
+                        android:textSize="14sp"
+                        android:visibility="visible"/>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginHorizontal="@dimen/dimen_12"
-                        android:textSize="14sp"
-                        android:text="@{NoteItem.getDescription()}"
-                        android:lines="1"
                         android:ellipsize="end"
+                        android:lines="1"
                         android:maxEms="48"
-                        android:textColor="@color/moui_text_second_title"/>
+                        android:text="@{NoteItem.getDescription()}"
+                        android:textColor="@color/moui_text_second_title"
+                        android:textSize="14sp"/>
 
                 </LinearLayout>
 
@@ -109,54 +109,62 @@
                 android:id="@+id/note_thumbnail"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:visibility="gone"
-                app:moRadius="20"
+                android:contentDescription="@string/note_thumbnail_desc"
                 android:scaleType="centerCrop"
-                android:contentDescription="@string/note_thumbnail_desc" />
-
-            <CheckBox
-                android:id="@+id/note_check"
                 android:visibility="gone"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:clickable="false"
-                android:button="@drawable/check_selector">
-            </CheckBox>
+                app:moRadius="20" />
+
+            <FrameLayout
+                android:id="@+id/note_check_block"
+                android:layout_width="@dimen/dimen_48"
+                android:layout_height="@dimen/dimen_48"
+                android:visibility="gone">
+                <CheckBox
+                    android:id="@+id/note_check"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center|end"
+                    android:button="@drawable/check_selector"
+                    android:clickable="false"
+                    android:visibility="gone">
+                </CheckBox>
+            </FrameLayout>
+
         </LinearLayout>
 
         <com.moyang.moui.widgets.SwipeMenuView
             android:id="@+id/swipe_right"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
+            android:clickable="true"
             android:orientation="horizontal"
-            android:visibility="visible"
-            android:clickable="true">
+            android:visibility="visible">
             <ImageView
                 android:id="@+id/share_note_item"
                 android:layout_width="@dimen/dimen_note_item_height"
                 android:layout_height="match_parent"
-                android:src="@drawable/ic_moui_share"
                 android:background="@color/color_purple"
+                android:contentDescription="@string/share_note"
                 android:scaleType="center"
-                android:contentDescription="@string/share_note">
+                android:src="@drawable/ic_moui_share">
             </ImageView>
             <ImageView
                 android:id="@+id/fold_note_item"
                 android:layout_width="@dimen/dimen_note_item_height"
                 android:layout_height="match_parent"
-                android:src="@drawable/ic_moui_move_folder"
                 android:background="@color/color_blue"
+                android:contentDescription="@string/move_to_folder"
                 android:scaleType="center"
-                android:contentDescription="@string/move_to_folder">
+                android:src="@drawable/ic_moui_move_folder">
             </ImageView>
             <ImageView
                 android:id="@+id/delete_note_item"
                 android:layout_width="@dimen/dimen_note_item_height"
                 android:layout_height="match_parent"
-                android:src="@drawable/ic_moui_delete"
-                android:scaleType="center"
                 android:background="@drawable/note_menu_right_radius"
-                android:contentDescription="@string/delete">
+                android:contentDescription="@string/delete"
+                android:scaleType="center"
+                android:src="@drawable/ic_moui_delete">
             </ImageView>
         </com.moyang.moui.widgets.SwipeMenuView>
     </com.moyang.moui.widgets.SwipeItemLayout>

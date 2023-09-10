@@ -30,8 +30,8 @@ import com.moyang.mote.db.modao.bean.NoteListItem;
 import com.moyang.mote.edit.MoteEditActivity;
 import com.moyang.mote.home.folder.MoteFolderListActivity;
 import com.moyang.mote.home.notelist.MoteListAdapter;
-import com.moyang.mote.home.notelist.select.MoBottomMenuBar;
 import com.moyang.mote.home.notelist.NoteOptionUseCase;
+import com.moyang.mote.home.notelist.select.MoBottomMenuBar;
 import com.moyang.mote.ui.DeleteDialog;
 import com.moyang.mote.ui.main.MoCoordinatorToolBar;
 import com.moyang.mote.utils.ClipBoardUtils;
@@ -54,6 +54,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
     private static final String TAG = "MoteHomeFragment";
     private ProxyClick mProxyClick;
     private DataChangeCallBack mDataChangeCallBack;
+    MoteListAdapter<NoteListItem> mMoteListAdapter;
 
     /**
      * 初始化实例
@@ -88,6 +89,14 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
         initFolder();
         initRecyclerView();
         mViewModel.initObserver(getViewLifecycleOwner());
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        if (mMoteListAdapter != null) {
+            mMoteListAdapter.closeSwipedItem();
+        }
     }
 
     @Override
@@ -150,7 +159,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
     }
 
     private void initRecyclerView() {
-        MoteListAdapter<NoteListItem> moteListAdapter = new MoteListAdapter<>(R.layout.mo_note_list_item, BR.NoteItem) {
+        mMoteListAdapter = new MoteListAdapter<>(R.layout.mo_note_list_item, BR.NoteItem) {
             @Override
             public void addListener(@NonNull View root, @NonNull NoteListItem itemData, int position) {
                 if (itemData.isNormalType()) {
@@ -165,7 +174,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
                 }
             }
         };
-        mDataBinding.recyclerNoteList.setAdapter(moteListAdapter);
+        mDataBinding.recyclerNoteList.setAdapter(mMoteListAdapter);
         mDataBinding.recyclerNoteList.setLayoutManager(new LinearLayoutManager(getContext()));
         // 设置长按拖拽
 //        MoItemTouchCallBack touchCallBack = new MoItemTouchCallBack();
@@ -173,13 +182,13 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
 //        ItemTouchHelper itemTouchHelper = new ItemTouchHelper(touchCallBack);
 //        itemTouchHelper.attachToRecyclerView(mDataBinding.recyclerNoteList);
         // 1. 监听笔记列表数据库变化
-        addNoteListObserver(moteListAdapter);
+        addNoteListObserver(mMoteListAdapter);
         // 2. 监听收藏的连接变化(剪切板)
-        addStoreUrlObserver(moteListAdapter);
+        addStoreUrlObserver(mMoteListAdapter);
         if (ScreenUtils.isPad(requireContext())) {
             initPadList();
         }
-        addSelectedStateObserver(moteListAdapter);
+        addSelectedStateObserver(mMoteListAdapter);
     }
 
     private void addSelectedStateObserver(MoteListAdapter<NoteListItem> moteListAdapter) {
