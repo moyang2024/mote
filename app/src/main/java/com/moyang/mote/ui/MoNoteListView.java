@@ -103,7 +103,7 @@ public class MoNoteListView extends RecyclerView {
     private int hotspotTopBoundEnd;
     private int hotspotBottomBoundStart;
     private int hotspotBottomBoundEnd;
-    private int hotspotOffsetTop;
+    private boolean isAutoScroll;
     private int hotspotHeight;
 
 
@@ -147,7 +147,8 @@ public class MoNoteListView extends RecyclerView {
                 Log.i("mono","hotspotTopBoundStart == " + hotspotTopBoundStart);
                 Log.i("mono","hotspotTopBoundEnd == " + hotspotTopBoundEnd);
                 Log.i("mono","dy == " + dy);
-                if (Math.abs(dy) >= MOVE_DISTANCE && mListAdapter != null && mListAdapter.isCheckState()) {
+                if ((Math.abs(dy) >= MOVE_DISTANCE || isAutoScroll)
+                        && mListAdapter != null && mListAdapter.isCheckState()) {
                     if (isAboveTopItem(event.getY())) {
                         autoScrollHandler.removeMessages(SCROLL_TOP);
                         Message message = new Message();
@@ -156,6 +157,7 @@ public class MoNoteListView extends RecyclerView {
                         float simulatedY = event.getY() - hotspotTopBoundStart;
                         message.arg1 = (int) ((simulatedFactor - simulatedY) / 2);
                         autoScrollHandler.sendMessage(message);
+                        isAutoScroll = true;
                     } else if (isBelowBottomItem(event.getY())) {
                         autoScrollHandler.removeMessages(SCROLL_BOTTOM);
                         Message message = new Message();
@@ -164,6 +166,7 @@ public class MoNoteListView extends RecyclerView {
                         float simulatedFactor = hotspotBottomBoundEnd + hotspotBottomBoundStart;
                         message.arg1 = (int) ((simulatedY - simulatedFactor) / 2);
                         autoScrollHandler.sendMessage(message);
+                        isAutoScroll = true;
                     }
                     final int itemPosition = getItemPosition(event);
                     Log.i("mono","itemPosition == " + itemPosition);
@@ -180,16 +183,17 @@ public class MoNoteListView extends RecyclerView {
                         }
                         boolean toCheck = mFirstChecked <= 0;
                         mListAdapter.toggleCheckByPosition(itemPosition, toCheck);
-                        setNestedScrollingEnabled(false);
                     }
                     mLastX = (int) event.getRawX();
                     mLastY = (int) event.getRawY();
                 }
                 break;
             case MotionEvent.ACTION_UP:
+            case MotionEvent.ACTION_CANCEL:
                 mLastCheckPosition = -1;
                 mFirstChecked = 0;
                 autoScrollHandler.removeCallbacksAndMessages(null);
+                isAutoScroll = false;
                 break;
             default:
                 break;
