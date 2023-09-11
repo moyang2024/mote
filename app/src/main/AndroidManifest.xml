@@ -6,8 +6,8 @@
         android:name="android.hardware.camera"
         android:required="false" />
 
-    <uses-permission android:name="android.permission.CAMERA"/>
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
@@ -21,7 +21,7 @@
         <activity
             android:name=".edit.MoteEditActivity"
             android:windowSoftInputMode="adjustPan"
-            android:exported="true" />
+            android:exported="false" />
         <activity
             android:name=".home.MoteHomeActivity"
             android:windowSoftInputMode="adjustPan|stateHidden"
@@ -32,14 +32,41 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!--文件夹-->
         <activity
             android:name=".home.folder.MoteFolderListActivity"
             android:windowSoftInputMode="adjustPan"
             android:exported="false" />
+        <!--搜索-->
         <activity
             android:name=".home.search.MoteSearchActivity"
             android:windowSoftInputMode="adjustPan"
             android:exported="false" />
+        <!--分享-->
+        <activity
+            android:name=".send.MoteSendActivity"
+            android:windowSoftInputMode="adjustPan"
+            android:exported="false">
+        </activity>
+
+        <activity
+            android:name=".send.MoteReceiveSendActivity"
+            android:windowSoftInputMode="adjustPan"
+            android:theme="@style/MoTranslucentStyle"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:scheme="http"
+                    android:host="zero.moyang.pro"
+                    android:pathPrefix="/room/mote" />
+            </intent-filter>
+        </activity>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileProvider"
