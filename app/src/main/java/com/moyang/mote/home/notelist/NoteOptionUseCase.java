@@ -3,7 +3,11 @@ package com.moyang.mote.home.notelist;
 import android.content.Context;
 
 import com.moyang.mote.R;
+import com.moyang.mote.db.modao.bean.NoteListItem;
 import com.moyang.mote.ui.DeleteDialog;
+import com.moyang.mote.ui.MoBottomSheetDialog;
+
+import java.util.HashSet;
 
 /**
  * @Description:
@@ -19,4 +23,8 @@ public class NoteOptionUseCase {
     }
 
 
+    public static void showShareDialog(Context context, HashSet<NoteListItem> selectedSet) {
+        MoBottomSheetDialog dialog = new MoBottomSheetDialog(context, R.style.Dialog_style);
+        dialog.show();
+    }
 }

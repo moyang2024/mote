@@ -91,7 +91,8 @@ public class MoBottomMenuBar extends LinearLayout {
             });
         } : null);
         mBinding.listMenuShare.setOnClickListener(checkState ? v -> {
-
+            final HashSet<NoteListItem> selectedSet = this.mSelectedSet;
+            NoteOptionUseCase.showShareDialog(getContext(), selectedSet);
         } : null);
         mBinding.listMenuMove.setOnClickListener(checkState ? v -> {
 
