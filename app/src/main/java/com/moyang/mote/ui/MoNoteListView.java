@@ -18,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.moyang.mote.R;
 import com.moyang.mote.home.notelist.MoteListAdapter;
+import com.moyang.mote.ui.main.MoListTouchListener;
 
 
 /**
@@ -34,23 +35,26 @@ public class MoNoteListView extends RecyclerView {
         super(context);
         mContext = context;
         hotspotHeight = getResources().getDimensionPixelSize(R.dimen.note_item_height);
+        init(context);
     }
 
     public MoNoteListView(@NonNull Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
         mContext = context;
         hotspotHeight = getResources().getDimensionPixelSize(R.dimen.note_item_height);
+        init(context);
     }
 
     public MoNoteListView(@NonNull Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
         mContext = context;
-        initSwipe(context);
+        init(context);
         hotspotHeight = getResources().getDimensionPixelSize(R.dimen.note_item_height);
     }
 
-    private void initSwipe(Context context) {
-        Log.i(TAG, "initSwipe ...");
+    private void init(Context context) {
+        Log.i(TAG, "init ...");
+        addOnItemTouchListener(new MoListTouchListener());
     }
 
     @Override
@@ -76,10 +80,11 @@ public class MoNoteListView extends RecyclerView {
                 mLastX = (int) event.getRawX();
                 mLastY = (int) event.getRawY();
                 final var adapter = getAdapter();
-                Log.i("mono","ACTION_DOWN == " + adapter);
                 if (adapter instanceof MoteListAdapter<?>) {
                     mListAdapter = (MoteListAdapter<?>) adapter;
                 }
+                setNestedScrollingEnabled(true);
+                mIsOnCheck  = false;
                 break;
             default:
                 break;
@@ -131,6 +136,7 @@ public class MoNoteListView extends RecyclerView {
             }
         }
     };
+    private boolean mIsOnCheck;
 
     @Override
     public boolean onTouchEvent(MotionEvent event) {
@@ -142,11 +148,6 @@ public class MoNoteListView extends RecyclerView {
                 int dx = (int) (rawX - mLastX);
                 int dy = (int) (rawY - mLastY);
                 // 如果滑动距离大于设置的距离并且在item的checkBox上，我们认为是在滑动勾选
-                Log.i("mono","rawY == " + rawY);
-                Log.i("mono","y == " + event.getY());
-                Log.i("mono","hotspotTopBoundStart == " + hotspotTopBoundStart);
-                Log.i("mono","hotspotTopBoundEnd == " + hotspotTopBoundEnd);
-                Log.i("mono","dy == " + dy);
                 if ((Math.abs(dy) >= MOVE_DISTANCE || isAutoScroll)
                         && mListAdapter != null && mListAdapter.isCheckState()) {
                     if (isAboveTopItem(event.getY())) {
@@ -169,12 +170,10 @@ public class MoNoteListView extends RecyclerView {
                         isAutoScroll = true;
                     }
                     final int itemPosition = getItemPosition(event);
-                    Log.i("mono","itemPosition == " + itemPosition);
                     if (itemPosition == NO_POSITION || mLastCheckPosition == itemPosition) {
                         return super.onTouchEvent(event);
                     }
                     final View checkBox = findCheckBox(itemPosition);
-                    Log.i("mono","checkBox == " + checkBox);
                     if (isOnCheckBox(checkBox, rawX, rawY)) {
                         mLastCheckPosition = itemPosition;
                         final int checked = mListAdapter.isChecked(itemPosition);
@@ -183,6 +182,8 @@ public class MoNoteListView extends RecyclerView {
                         }
                         boolean toCheck = mFirstChecked <= 0;
                         mListAdapter.toggleCheckByPosition(itemPosition, toCheck);
+                        setNestedScrollingEnabled(false);
+                        mIsOnCheck  = true;
                     }
                     mLastX = (int) event.getRawX();
                     mLastY = (int) event.getRawY();
@@ -194,6 +195,8 @@ public class MoNoteListView extends RecyclerView {
                 mFirstChecked = 0;
                 autoScrollHandler.removeCallbacksAndMessages(null);
                 isAutoScroll = false;
+                setNestedScrollingEnabled(true);
+                mIsOnCheck  = false;
                 break;
             default:
                 break;
@@ -232,9 +235,6 @@ public class MoNoteListView extends RecyclerView {
         rect.top = rect.top - MOVE_DISTANCE;
         rect.bottom = rect.bottom + MOVE_DISTANCE;
         rect.right = rect.right + MOVE_DISTANCE;
-        Log.i("mono","rect == " + rect);
-        Log.i("mono","isOnCheckBox rawX == " + rawX + " rawY === " + rawY);
-        Log.i("mono","rect == " + rect.contains(rawX, rawY));
         return rect.contains(rawX, rawY);
     }
 
@@ -254,4 +254,7 @@ public class MoNoteListView extends RecyclerView {
         return viewUnder == null ? RecyclerView.NO_POSITION : getChildAdapterPosition(viewUnder);
     }
 
+    public boolean isTouchOnCheck() {
+        return mIsOnCheck;
+    }
 }

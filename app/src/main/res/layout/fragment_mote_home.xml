@@ -27,7 +27,7 @@
             android:layout_marginBottom="@dimen/toolbar_bar_top"
             bind:viewModel="@{viewModel}"
             bind:click="@{click}"/>
-        <androidx.coordinatorlayout.widget.CoordinatorLayout
+        <com.moyang.mote.ui.main.MoCoordinatorLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
@@ -87,7 +87,7 @@
                 android:id="@+id/recycler_note_list_container"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                app:layout_behavior="@string/appbar_scrolling_view_behavior">
+                app:layout_behavior="@string/mo_appbar_scrolling_behavior">
                 <com.moyang.mote.ui.MoNoteListView
                     android:id="@+id/recycler_note_list"
                     android:layout_width="match_parent"
@@ -120,7 +120,7 @@
                 android:fitsSystemWindows="false">
             </com.google.android.material.floatingactionbutton.FloatingActionButton>
 
-        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+        </com.moyang.mote.ui.main.MoCoordinatorLayout>
 
         <com.moyang.mote.home.notelist.select.MoBottomMenuBar
             android:id="@+id/moListBottomMenu"

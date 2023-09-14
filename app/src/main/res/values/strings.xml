@@ -67,4 +67,6 @@
     <string name="cancel">取消</string>
     <string name="divider">|</string>
     <string name="delete_notes_tip">是否删除 %d 条笔记？</string>
+
+    <string name="mo_appbar_scrolling_behavior">com.moyang.mote.ui.main.MoScrollingViewBehavior</string>
 </resources>

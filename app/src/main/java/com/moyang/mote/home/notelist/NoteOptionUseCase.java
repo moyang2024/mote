@@ -24,7 +24,7 @@ public class NoteOptionUseCase {
 
 
     public static void showShareDialog(Context context, HashSet<NoteListItem> selectedSet) {
-        MoBottomSheetDialog dialog = new MoBottomSheetDialog(context, R.style.Dialog_style);
+        MoBottomSheetDialog dialog = new MoBottomSheetDialog(context, R.style.BottomSheetDialog);
         dialog.show();
     }
 }

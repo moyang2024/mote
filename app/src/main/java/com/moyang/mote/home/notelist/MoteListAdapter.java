@@ -361,7 +361,6 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
     }
 
     public void toggleCheckByPosition(int itemPosition, boolean toCheck) {
-        Log.i("mono","toggleCheckByPosition == " + itemPosition);
         if (!isCheckState() || getItemViewType(itemPosition) != ITEM_TYPE_NOTE) {
             return;
         }
