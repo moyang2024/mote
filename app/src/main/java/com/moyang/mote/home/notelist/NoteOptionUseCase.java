@@ -5,7 +5,7 @@ import android.content.Context;
 import com.moyang.mote.R;
 import com.moyang.mote.db.modao.bean.NoteListItem;
 import com.moyang.mote.ui.DeleteDialog;
-import com.moyang.mote.ui.MoBottomSheetDialog;
+import com.moyang.mote.send.MoBottomSheetDialog;
 
 import java.util.HashSet;
 

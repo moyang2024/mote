@@ -1,7 +1,91 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/share_dialog_root"
     android:layout_width="match_parent"
-    android:layout_height="400dp"
-    android:background="@drawable/shape_sheet_dialog_bg">
+    android:layout_height="wrap_content"
+    android:background="@drawable/shape_sheet_dialog_bg"
+    android:orientation="vertical">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <ImageView
+        android:id="@+id/share_icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/ic_dropup_flat"
+        android:contentDescription="@string/drop" />
+
+    <RelativeLayout
+        android:id="@+id/header_share"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:paddingHorizontal="@dimen/dimen_12dp">
+
+        <com.moyang.moui.widgets.MoShadowViewCard
+            android:id="@+id/mote_share_icon"
+            android:layout_width="@dimen/dimen_60"
+            android:layout_height="@dimen/dimen_60"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="@dimen/dimen_12dp"
+            app:shadowBottomHeight="@dimen/dimen_4"
+            app:shadowLeftHeight="@dimen/dimen_4"
+            app:shadowRightHeight="@dimen/dimen_4"
+            app:shadowRound="@dimen/dimen_8"
+            app:shadowTopHeight="@dimen/dimen_4">
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:background="@mipmap/ic_launcher_foreground"
+                android:contentDescription="@string/app_name"
+                android:scaleType="centerCrop">
+            </ImageView>
+        </com.moyang.moui.widgets.MoShadowViewCard>
+
+        <TextView
+            android:id="@+id/share_mote_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dimen_12dp"
+            android:layout_toEndOf="@+id/mote_share_icon"
+            android:gravity="start"
+            android:text="@string/default_my_note"
+            android:textColor="@color/color_black"
+            android:textStyle="bold">
+        </TextView>
+        <Spinner
+            android:id="@+id/share_type_spinner"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/share_mote_title"
+            android:layout_toEndOf="@+id/mote_share_icon"
+            android:gravity="start"
+            android:spinnerMode="dropdown">
+        </Spinner>
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/contact_share"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:background="@color/colorAccent">
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/app_share"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:background="@color/color_purple">
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/option_share"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/color_blue"
+        android:minHeight="420dp">
+
+    </RelativeLayout>
+</LinearLayout>

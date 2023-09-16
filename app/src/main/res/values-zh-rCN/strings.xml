@@ -68,4 +68,9 @@
     <string name="divider">|</string>
     <string name="delete_notes_tip">是否删除 %d 条笔记？</string>
     <string name="mo_appbar_scrolling_behavior">com.moyang.mote.ui.main.MoScrollingViewBehavior</string>
+    <string name="drop">拉</string>
+    <string name="pdf">PDF文档</string>
+    <string name="html">HTML</string>
+    <string name="word">word格式</string>
+    <string name="share_type">分享类型</string>
 </resources>
