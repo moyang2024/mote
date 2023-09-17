@@ -68,24 +68,41 @@
         android:id="@+id/contact_share"
         android:layout_width="match_parent"
         android:layout_height="120dp"
+        android:visibility="gone"
         android:background="@color/colorAccent">
 
     </RelativeLayout>
 
+    <com.google.android.material.divider.MaterialDivider
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_1"
+        app:dividerColor="@color/color_grey_light_1">
+    </com.google.android.material.divider.MaterialDivider>
     <RelativeLayout
         android:id="@+id/app_share"
-        android:layout_width="match_parent"
-        android:layout_height="120dp"
-        android:background="@color/color_purple">
-
+        android:layout_width="wrap_content"
+        android:layout_height="120dp">
+        <com.moyang.mote.send.MoGridListView
+            android:id="@+id/app_grid_list"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent">
+        </com.moyang.mote.send.MoGridListView>
     </RelativeLayout>
-
+    <com.google.android.material.divider.MaterialDivider
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_1"
+        app:dividerColor="@color/color_grey_light_1">
+    </com.google.android.material.divider.MaterialDivider>
     <RelativeLayout
         android:id="@+id/option_share"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/color_blue"
-        android:minHeight="420dp">
-
+        android:minHeight="320dp">
+        <com.moyang.mote.send.MoGroupListView
+            android:id="@+id/share_option_list"
+            android:layout_marginHorizontal="@dimen/dimen_8"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+        </com.moyang.mote.send.MoGroupListView>
     </RelativeLayout>
 </LinearLayout>

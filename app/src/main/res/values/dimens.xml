@@ -43,4 +43,7 @@
     <dimen name="dimen_2">2dp</dimen>
     <dimen name="dimen_14sp">14sp</dimen>
     <dimen name="note_item_height">56dp</dimen>
+    <dimen name="dimen_1">1dp</dimen>
+    <dimen name="dimen_54">54dp</dimen>
+    <dimen name="radius_default">8dp</dimen>
 </resources>

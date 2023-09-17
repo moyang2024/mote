@@ -74,4 +74,8 @@
     <string name="html">HTML</string>
     <string name="word">word格式</string>
     <string name="share_type">分享类型</string>
+    <string name="copy">复制</string>
+    <string name="save_file">保存到文件</string>
+    <string name="print">打印</string>
+    <string name="copy_link">复制链接</string>
 </resources>

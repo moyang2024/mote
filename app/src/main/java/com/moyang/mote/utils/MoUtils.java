@@ -2,6 +2,11 @@ package com.moyang.mote.utils;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.text.TextUtils;
 import android.util.Log;
@@ -11,8 +16,11 @@ import android.view.inputmethod.InputMethodManager;
 import android.webkit.URLUtil;
 
 import com.moyang.mote.commons.manager.MoActivityManager;
+import com.moyang.mote.send.MoAppInfo;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -164,5 +172,22 @@ public class MoUtils {
 
     public static int getVisibilityValue(boolean flag) {
         return flag ? View.VISIBLE : View.GONE;
+    }
+
+    public static List<MoAppInfo> getShareApps(Context context) {
+        List<MoAppInfo> mApps = new ArrayList<>();
+        Intent sharingIntent = new Intent(Intent.ACTION_SEND, null);
+        sharingIntent.setType("*/*");
+        PackageManager packageManager = context.getPackageManager();
+        final List<ResolveInfo> resolveInfoList = packageManager.queryIntentActivities(sharingIntent, 0);
+        for (ResolveInfo app : resolveInfoList) {
+            final ApplicationInfo applicationInfo = app.activityInfo.applicationInfo;
+            final Drawable appIcon = applicationInfo.loadIcon(packageManager);
+            final String packageName = applicationInfo.packageName;
+            final String label = applicationInfo.loadLabel(packageManager).toString();
+            MoAppInfo moAppInfo = new MoAppInfo(appIcon, packageName, label);
+            mApps.add(moAppInfo);
+        }
+        return mApps;
     }
 }

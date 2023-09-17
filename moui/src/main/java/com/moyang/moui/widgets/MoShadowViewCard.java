@@ -9,6 +9,8 @@ import android.graphics.RectF;
 import android.util.AttributeSet;
 import android.widget.LinearLayout;
 
+import androidx.annotation.DimenRes;
+
 import com.moyang.moui.R;
 
 /**
@@ -100,6 +102,16 @@ public class MoShadowViewCard extends LinearLayout {
         canvas.drawRoundRect(rectF, shadowRound, shadowRound, shadowPaint);
         canvas.save();
         super.dispatchDraw(canvas);
+    }
+
+    public void setShadowTopRadius(@DimenRes int topRadiusResId) {
+        shadowTopHeight = getResources().getDimensionPixelSize(topRadiusResId);
+        invalidate();
+    }
+
+    public void setShadowBottomRadius(@DimenRes int topRadiusResId) {
+        shadowBottomHeight = getResources().getDimensionPixelSize(topRadiusResId);
+        invalidate();
     }
 }
 
