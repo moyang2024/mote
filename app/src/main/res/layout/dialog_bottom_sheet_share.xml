@@ -46,22 +46,22 @@
             android:id="@+id/share_mote_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/dimen_12dp"
+            android:layout_marginTop="@dimen/dimen_6"
             android:layout_toEndOf="@+id/mote_share_icon"
             android:gravity="start"
             android:text="@string/default_my_note"
             android:textColor="@color/color_black"
             android:textStyle="bold">
         </TextView>
-        <Spinner
+        <com.moyang.mote.send.MoSpinner
             android:id="@+id/share_type_spinner"
+            android:layout_marginTop="@dimen/dimen_8"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_below="@+id/share_mote_title"
             android:layout_toEndOf="@+id/mote_share_icon"
-            android:gravity="start"
-            android:spinnerMode="dropdown">
-        </Spinner>
+            android:gravity="start">
+        </com.moyang.mote.send.MoSpinner>
     </RelativeLayout>
 
     <RelativeLayout

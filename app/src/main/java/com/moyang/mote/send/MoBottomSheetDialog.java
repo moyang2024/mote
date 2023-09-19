@@ -9,13 +9,11 @@ import android.app.Activity;
 import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.Spinner;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.content.res.AppCompatResources;
@@ -41,7 +39,7 @@ public class MoBottomSheetDialog extends BottomSheetDialog {
 
     private ImageView mIcon;
 
-    private Spinner mSpinner;
+    private MoSpinner mSpinner;
 
     private MoGridListView mAppListView;
 
@@ -137,8 +135,8 @@ public class MoBottomSheetDialog extends BottomSheetDialog {
     }
 
     private void initShareType() {
-        ShareTypeAdapter shareTypeAdapter = new ShareTypeAdapter(getContext());
-        mSpinner.setAdapter(shareTypeAdapter);
+//        ShareTypeAdapter shareTypeAdapter = new ShareTypeAdapter(getContext());
+//        mSpinner.setAdapter(shareTypeAdapter);
     }
 
     private void initByBehavior(@NonNull BottomSheetBehavior<FrameLayout> behavior) {
@@ -152,7 +150,6 @@ public class MoBottomSheetDialog extends BottomSheetDialog {
                 } else if (newState == BottomSheetBehavior.STATE_EXPANDED){
                     mIcon.setRotation(180);
                 }
-                Log.i("mono", "onStateChanged === " + newState);
             }
 
             @Override

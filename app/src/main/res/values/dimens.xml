@@ -46,4 +46,6 @@
     <dimen name="dimen_1">1dp</dimen>
     <dimen name="dimen_54">54dp</dimen>
     <dimen name="radius_default">8dp</dimen>
+    <dimen name="item_card_height">64dp</dimen>
+    <dimen name="spinner_item_height">24dp</dimen>
 </resources>

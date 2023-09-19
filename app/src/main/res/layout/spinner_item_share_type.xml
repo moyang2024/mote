@@ -1,17 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="wrap_content"
     android:layout_height="match_parent"
     android:orientation="horizontal"
-    tools:ignore="UseCompoundDrawables">
+    android:background="@drawable/note_item_selector"
+    android:paddingHorizontal="@dimen/dimen_12"
+    android:paddingVertical="@dimen/dimen_4">
 
 
     <ImageView
         android:id="@+id/share_type_icon"
         android:layout_width="@dimen/dimen_18"
         android:layout_height="@dimen/dimen_18"
+        android:layout_marginEnd="@dimen/dimen_4"
         android:scaleType="centerCrop"
         android:layout_gravity="center"
         android:contentDescription="@string/share_type" />
@@ -22,5 +24,5 @@
         android:layout_height="wrap_content"
         android:textColor="@color/text_black_54"
         android:gravity="center"
-        android:textSize="12sp" />
+        android:textSize="14sp" />
 </LinearLayout>

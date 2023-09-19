@@ -68,7 +68,6 @@ public class MoShareOptionAdapter extends RecyclerView.Adapter<MoShareOptionAdap
         final int[] groupXY = getGroupXY(shareOption);
         final int groupType = groupXY[1];
         itemView.setTag(groupType);
-        Log.i("mono" ,"groupType == " + groupType);
         switch (groupType) {
             case GROUP_TYPE_TOP:
                 final RecyclerView.LayoutParams params1 = (RecyclerView.LayoutParams) itemView.getLayoutParams();
@@ -125,7 +124,6 @@ public class MoShareOptionAdapter extends RecyclerView.Adapter<MoShareOptionAdap
 
     @Override
     public int getItemCount() {
-        Log.i("mono", "mOptionList == " + mOptionList.size());
         return MoDataUtils.getListSize(mOptionList);
     }
 

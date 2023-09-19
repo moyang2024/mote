@@ -1,15 +1,18 @@
 package com.moyang.mote.send;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.BaseAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
 import com.moyang.mote.R;
+
+import org.apache.commons.collections4.CollectionUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,10 +22,12 @@ import java.util.List;
  * @author: moyang
  * @date: 2023/9/17 1:20
  */
-public class ShareTypeAdapter extends BaseAdapter {
+public class ShareTypeAdapter extends RecyclerView.Adapter<ShareTypeAdapter.SpinnerViewHolder> {
     private final Context mContext;
 
     private final List<MoTextImageData> mList = new ArrayList<>();
+
+    private int mSelectedPos = 0;
 
     public ShareTypeAdapter(Context context) {
         mContext = context;
@@ -31,14 +36,17 @@ public class ShareTypeAdapter extends BaseAdapter {
         mList.add(new MoTextImageData(R.string.pdf, R.drawable.ic_pdf_type));
     }
 
+    @NonNull
     @Override
-    public int getCount() {
-        return mList.size();
+    public SpinnerViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View convertView = LayoutInflater.from(mContext).inflate(R.layout.spinner_item_share_type, null, false);
+        return new SpinnerViewHolder(convertView);
     }
 
     @Override
-    public Object getItem(int position) {
-        return mList.get(position);
+    public void onBindViewHolder(@NonNull SpinnerViewHolder holder, int position) {
+        holder.textView.setText(mList.get(position).getTitle());
+        holder.imageView.setImageResource(mList.get(position).getImgResId());
     }
 
     @Override
@@ -46,29 +54,26 @@ public class ShareTypeAdapter extends BaseAdapter {
         return position;
     }
 
-    @SuppressLint("ViewHolder")
     @Override
-    public View getView(int position, View convertView, ViewGroup parent) {
-        if (mContext == null) {
-            return null;
-        }
-        ViewHolder viewHolder;
-        if (convertView == null) {
-            viewHolder = new ViewHolder();
-            convertView = LayoutInflater.from(mContext).inflate(R.layout.spinner_item_share_type, null);
-            viewHolder.textView = convertView.findViewById(R.id.share_type_des);
-            viewHolder.imageView = convertView.findViewById(R.id.share_type_icon);
-            convertView.setTag(viewHolder);
-        } else {
-            viewHolder = (ViewHolder) convertView.getTag();
-        }
-        viewHolder.textView.setText(mList.get(position).getTitle());
-        viewHolder.imageView.setImageResource(mList.get(position).getImgResId());
-        return convertView;
+    public int getItemCount() {
+        return mList.size();
     }
 
-    private static final class ViewHolder {
+    public MoTextImageData getSelectedItemData() {
+        if (CollectionUtils.isEmpty(mList)) {
+            return null;
+        }
+        return mList.get(mSelectedPos);
+    }
+
+    public static final class SpinnerViewHolder extends RecyclerView.ViewHolder {
         ImageView imageView;
         TextView textView;
+
+        public SpinnerViewHolder(@NonNull View itemView) {
+            super(itemView);
+            textView = itemView.findViewById(R.id.share_type_des);
+            imageView = itemView.findViewById(R.id.share_type_icon);
+        }
     }
 }
