@@ -57,7 +57,7 @@
     </item>
     <item>
         <shape>
-            <solid android:color="#ffFFFF" />
+            <solid android:color="@color/item_bg" />
             <corners android:topLeftRadius="@dimen/radius_default"
                 android:topRightRadius="@dimen/radius_default"/>
         </shape>

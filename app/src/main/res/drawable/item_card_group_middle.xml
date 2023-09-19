@@ -47,7 +47,7 @@
     </item>
     <item>
         <shape>
-            <solid android:color="#ffFFFF" />
+            <solid android:color="@color/item_bg" />
         </shape>
     </item>
 </layer-list>

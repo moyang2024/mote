@@ -5,6 +5,7 @@ import android.content.Context;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.Window;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
@@ -64,7 +65,10 @@ public class MoSpinner extends LinearLayout {
 
         final Activity currentActivity = MoActivityManager.getInstance().getCurrentActivity();
         final View contentView = LayoutInflater.from(currentActivity).inflate(R.layout.moui_spinner_popup, null, false);
-        popupWindow = new PopupWindow(contentView, LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
+        final Window window = currentActivity.getWindow();
+        final View decorView = window.getDecorView();
+        final int measuredWidth = decorView.getMeasuredWidth();
+        popupWindow = new PopupWindow(contentView, measuredWidth / 2, LayoutParams.WRAP_CONTENT);
         popupWindow.setOutsideTouchable(false);
         popupWindow.setFocusable(true);
         popupWindow.setOnDismissListener(new PopupWindow.OnDismissListener() {

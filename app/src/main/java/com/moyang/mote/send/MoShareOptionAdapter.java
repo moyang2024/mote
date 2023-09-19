@@ -73,23 +73,23 @@ public class MoShareOptionAdapter extends RecyclerView.Adapter<MoShareOptionAdap
                 final RecyclerView.LayoutParams params1 = (RecyclerView.LayoutParams) itemView.getLayoutParams();
                 params1.topMargin = itemView.getContext().getResources().getDimensionPixelSize(R.dimen.dimen_6);
                 itemView.setLayoutParams(params1);
-                itemView.setBackgroundResource(R.drawable.item_card_group_top);
+                itemView.setBackgroundResource(R.drawable.item_card_selector_top);
                 break;
             case GROUP_TYPE_MIDDLE:
-                itemView.setBackgroundResource(R.drawable.item_card_group_middle);
+                itemView.setBackgroundResource(R.drawable.item_card_selector_middle);
                 break;
             case GROUP_TYPE_BOTTOM:
                 final RecyclerView.LayoutParams params2 = (RecyclerView.LayoutParams) itemView.getLayoutParams();
                 params2.bottomMargin = itemView.getContext().getResources().getDimensionPixelSize(R.dimen.dimen_6);
                 itemView.setLayoutParams(params2);
-                itemView.setBackgroundResource(R.drawable.item_card_group_bottom);
+                itemView.setBackgroundResource(R.drawable.item_card_selector_bottom);
                 break;
             default:
                 final RecyclerView.LayoutParams params = (RecyclerView.LayoutParams) itemView.getLayoutParams();
                 params.bottomMargin = itemView.getContext().getResources().getDimensionPixelSize(R.dimen.dimen_6);
                 params.topMargin = itemView.getContext().getResources().getDimensionPixelSize(R.dimen.dimen_6);
                 itemView.setLayoutParams(params);
-                itemView.setBackgroundResource(R.drawable.item_card_group_one);
+                itemView.setBackgroundResource(R.drawable.item_card_selector_one);
                 break;
 
         }

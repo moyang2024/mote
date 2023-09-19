@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <padding
+                android:left="1dp"
+                android:right="1dp"
+                android:top="1dp" />
+            <solid android:color="#0DCCCCCC" />
+            <corners android:topLeftRadius="@dimen/radius_default"
+                android:topRightRadius="@dimen/radius_default"/>
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <padding
+                android:left="1dp"
+                android:right="1dp"
+                android:top="1dp" />
+            <solid android:color="#10CCCCCC" />
+            <corners android:topLeftRadius="@dimen/radius_default"
+                android:topRightRadius="@dimen/radius_default"/>
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <padding
+                android:left="1dp"
+                android:right="1dp"
+                android:top="1dp" />
+            <solid android:color="#15CCCCCC" />
+            <corners android:topLeftRadius="@dimen/radius_default"
+                android:topRightRadius="@dimen/radius_default"/>
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <padding
+                android:left="1dp"
+                android:right="1dp"
+                android:top="1dp" />
+            <solid android:color="#20CCCCCC" />
+            <corners android:topLeftRadius="@dimen/radius_default"
+                android:topRightRadius="@dimen/radius_default"/>
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <padding
+                android:left="1dp"
+                android:right="1dp"
+                android:top="1dp" />
+            <solid android:color="#30CCCCCC" />
+            <corners android:topLeftRadius="@dimen/radius_default"
+                android:topRightRadius="@dimen/radius_default"/>
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <solid android:color="@color/item_bg_press" />
+            <corners android:topLeftRadius="@dimen/radius_default"
+                android:topRightRadius="@dimen/radius_default"/>
+        </shape>
+    </item>
+</layer-list>

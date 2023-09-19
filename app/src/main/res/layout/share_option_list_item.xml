@@ -3,6 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="@dimen/dimen_48"
     android:orientation="horizontal"
+    android:clickable="true"
     android:background="@drawable/item_card_group_one">
 
     <TextView

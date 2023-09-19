@@ -39,12 +39,19 @@ public class ShareTypeAdapter extends RecyclerView.Adapter<ShareTypeAdapter.Spin
     @NonNull
     @Override
     public SpinnerViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View convertView = LayoutInflater.from(mContext).inflate(R.layout.spinner_item_share_type, null, false);
+        View convertView = LayoutInflater.from(mContext).inflate(R.layout.spinner_item_share_type, parent, false);
         return new SpinnerViewHolder(convertView);
     }
 
     @Override
     public void onBindViewHolder(@NonNull SpinnerViewHolder holder, int position) {
+        if (position == 0) {
+            holder.itemView.setBackgroundResource(R.drawable.popup_item_selector_top);
+        } else if (position == getItemCount()) {
+            holder.itemView.setBackgroundResource(R.drawable.popup_item_selector_bottom);
+        } else {
+            holder.itemView.setBackgroundResource(R.drawable.popup_item_selector);
+        }
         holder.textView.setText(mList.get(position).getTitle());
         holder.imageView.setImageResource(mList.get(position).getImgResId());
     }
