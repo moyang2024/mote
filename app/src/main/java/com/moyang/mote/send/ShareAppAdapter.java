@@ -23,10 +23,17 @@ import java.util.List;
  */
 public class ShareAppAdapter extends RecyclerView.Adapter<ShareAppAdapter.AppViewHolder> {
 
-    private List<MoAppInfo> mShareAppList;
+    private final List<MoAppInfo> mShareAppList;
+
+    private MoActionListener mListener;
 
     public ShareAppAdapter(List<MoAppInfo> shareAppList) {
         this.mShareAppList = shareAppList;
+    }
+
+    public ShareAppAdapter(List<MoAppInfo> shareAppList, MoActionListener moActionListener) {
+        this(shareAppList);
+        this.mListener = moActionListener;
     }
 
     @NonNull
@@ -41,6 +48,12 @@ public class ShareAppAdapter extends RecyclerView.Adapter<ShareAppAdapter.AppVie
         if (CollectionUtils.isEmpty(mShareAppList)) {
             return;
         }
+        holder.itemView.setOnClickListener(v -> {
+            if (mListener != null) {
+                mListener.moClick(mShareAppList.get(position));
+            }
+        });
+
         holder.setAppInfo(mShareAppList.get(position));
     }
 

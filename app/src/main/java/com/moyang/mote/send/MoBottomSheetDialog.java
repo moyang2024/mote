@@ -45,16 +45,8 @@ public class MoBottomSheetDialog extends BottomSheetDialog {
 
     private MoGroupListView mOptionListView;
 
-    public MoBottomSheetDialog(@NonNull Context context) {
-        super(context);
-    }
-
     public MoBottomSheetDialog(@NonNull Context context, int theme) {
         super(context, theme);
-    }
-
-    protected MoBottomSheetDialog(@NonNull Context context, boolean cancelable, OnCancelListener cancelListener) {
-        super(context, cancelable, cancelListener);
     }
 
     @Override
@@ -73,8 +65,7 @@ public class MoBottomSheetDialog extends BottomSheetDialog {
         mSpinner = findViewById(R.id.share_type_spinner);
         mAppListView = findViewById(R.id.app_grid_list);
         mOptionListView = findViewById(R.id.share_option_list);
-        
-        initShareType();
+
         initShareAppList();
         initShareOptionList();
         final BottomSheetBehavior<FrameLayout> behavior = getBehavior();
@@ -127,16 +118,14 @@ public class MoBottomSheetDialog extends BottomSheetDialog {
             return;
         }
         List<MoAppInfo> moAppInfoList = MoUtils.getShareApps(getContext());
-        ShareAppAdapter appAdapter = new ShareAppAdapter(moAppInfoList);
+        ShareAppAdapter appAdapter = new ShareAppAdapter(moAppInfoList, appInfo -> {
+            MoShareManager.shareByApp(appInfo);
+        });
         final LinearLayoutManager linearLayoutManager = new LinearLayoutManager(getContext());
         linearLayoutManager.setOrientation(LinearLayoutManager.HORIZONTAL);
         mAppListView.setLayoutManager(linearLayoutManager);
         mAppListView.setAdapter(appAdapter);
-    }
 
-    private void initShareType() {
-//        ShareTypeAdapter shareTypeAdapter = new ShareTypeAdapter(getContext());
-//        mSpinner.setAdapter(shareTypeAdapter);
     }
 
     private void initByBehavior(@NonNull BottomSheetBehavior<FrameLayout> behavior) {
