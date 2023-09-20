@@ -77,4 +77,7 @@
     <string name="save_file">保存到文件</string>
     <string name="print">打印</string>
     <string name="copy_link">复制链接</string>
+    <string name="txt">纯文本</string>
+    <string name="copy_success">复制成功</string>
+    <string name="option_fail">操作失败</string>
 </resources>

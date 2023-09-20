@@ -77,8 +77,4 @@ public class DeleteDialog extends AlertDialog {
 
     }
 
-    public static interface DialogClickListener {
-        void onOk();
-        default void onCancel() {}
-    }
 }

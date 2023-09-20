@@ -20,6 +20,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.google.android.material.appbar.AppBarLayout;
+import com.moyang.commons.rxjava.MoObserver;
 import com.moyang.mote.BR;
 import com.moyang.mote.R;
 import com.moyang.mote.base.BaseFragment;
@@ -30,9 +31,10 @@ import com.moyang.mote.db.modao.bean.NoteListItem;
 import com.moyang.mote.edit.MoteEditActivity;
 import com.moyang.mote.home.folder.MoteFolderListActivity;
 import com.moyang.mote.home.notelist.MoteListAdapter;
+import com.moyang.mote.home.notelist.MoteListRxManager;
 import com.moyang.mote.home.notelist.NoteOptionUseCase;
 import com.moyang.mote.home.notelist.select.MoBottomMenuBar;
-import com.moyang.mote.ui.DeleteDialog;
+import com.moyang.mote.ui.DialogClickListener;
 import com.moyang.mote.ui.main.MoCoordinatorToolBar;
 import com.moyang.mote.utils.ClipBoardUtils;
 import com.moyang.mote.utils.MoUtils;
@@ -42,6 +44,7 @@ import com.moyang.moui.widgets.SwipeItemLayout;
 import org.apache.commons.collections4.CollectionUtils;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -228,7 +231,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
     private void onNoteItemSwipeMenuClick(SwipeItemLayout listItemContainer,@NonNull NoteListItem itemData) {
         ImageView delete = listItemContainer.findViewById(R.id.delete_note_item);
         delete.setOnClickListener(listener -> {
-            NoteOptionUseCase.showDeleteDialog(getContext(), new DeleteDialog.DialogClickListener() {
+            NoteOptionUseCase.showDeleteDialog(getContext(), new DialogClickListener() {
                 @Override
                 public void onOk() {
                     listItemContainer.smoothCloseMenu();
@@ -244,7 +247,17 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
         });
         ImageView share = listItemContainer.findViewById(R.id.share_note_item);
         share.setOnClickListener(listener -> {
-            Toast.makeText(getContext(), R.string.not_support_the_function, Toast.LENGTH_LONG).show();
+            NoteOptionUseCase.showShareDialog(getContext(), itemData, new DialogClickListener() {
+                @Override
+                public void onOk() {
+                    listItemContainer.smoothCloseMenu();
+                }
+
+                @Override
+                public void onCancel() {
+                    listItemContainer.smoothCloseMenu();
+                }
+            });
         });
         ImageView fold = listItemContainer.findViewById(R.id.fold_note_item);
         fold.setOnClickListener(listener -> {
@@ -252,7 +265,12 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
         });
         ImageView top = listItemContainer.findViewById(R.id.top_note_item);
         top.setOnClickListener(listener -> {
-            Toast.makeText(getContext(), R.string.not_support_the_function, Toast.LENGTH_LONG).show();
+            MoteListRxManager.markTop(new HashSet<>(Collections.singleton(itemData.uuid)), !itemData.isTop(), new MoObserver<>() {
+                @Override
+                public void onNext(Object o) {
+                    listItemContainer.smoothCloseMenu();
+                }
+            });
         });
     }
 

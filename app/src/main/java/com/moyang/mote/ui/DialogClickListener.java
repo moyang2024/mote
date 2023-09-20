@@ -1,0 +1,19 @@
+package com.moyang.mote.ui;
+
+/**
+ * @Description: 对话窗点击事件
+ * @author: moyang
+ * @date: 2023/9/21 0:11
+ */
+public interface DialogClickListener {
+
+    /**
+     * OK
+     */
+    default void onOk() {}
+
+    /**
+     * cancel
+     */
+    default void onCancel() {}
+}

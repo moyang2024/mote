@@ -14,6 +14,7 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.content.res.AppCompatResources;
@@ -23,7 +24,9 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.moyang.mote.R;
 import com.moyang.mote.commons.manager.MoActivityManager;
-import com.moyang.mote.utils.MoUtils;
+import com.moyang.mote.db.modao.bean.NoteBean;
+import com.moyang.mote.db.modao.bean.NoteListItem;
+import com.moyang.mote.ui.DialogClickListener;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,11 +44,18 @@ public class MoBottomSheetDialog extends BottomSheetDialog {
 
     private MoSpinner mSpinner;
 
+    private TextView mNoteTitleView;
+
     private MoGridListView mAppListView;
 
     private MoGroupListView mOptionListView;
 
-    public MoBottomSheetDialog(@NonNull Context context, int theme) {
+    @NonNull
+    private NoteBean mNoteData;
+
+    private DialogClickListener mClickListener;
+
+    public MoBottomSheetDialog(@NonNull Context context,  int theme) {
         super(context, theme);
     }
 
@@ -63,9 +73,13 @@ public class MoBottomSheetDialog extends BottomSheetDialog {
         }
         mIcon = findViewById(R.id.share_icon);
         mSpinner = findViewById(R.id.share_type_spinner);
+        mNoteTitleView = findViewById(R.id.share_mote_title);
         mAppListView = findViewById(R.id.app_grid_list);
         mOptionListView = findViewById(R.id.share_option_list);
-
+        mNoteTitleView.setText(mNoteData.title);
+        mSpinner.setOnDataSelectChange(shareType -> {
+            initShareAppList();
+        });
         initShareAppList();
         initShareOptionList();
         final BottomSheetBehavior<FrameLayout> behavior = getBehavior();
@@ -104,6 +118,14 @@ public class MoBottomSheetDialog extends BottomSheetDialog {
         groupList.add(extendGroup);
 
         MoShareOptionAdapter optionAdapter = new MoShareOptionAdapter(groupList);
+        optionAdapter.setMoActionListener(item -> {
+            final int shareType = mSpinner.getShareType();
+            MoShareManager.shareOnOption(shareType, item.getOptId(), mNoteData);
+            if (this.mClickListener != null) {
+                this.mClickListener.onOk();
+            }
+            this.dismiss();
+        });
         final LinearLayoutManager linearLayoutManager = new LinearLayoutManager(getContext());
         linearLayoutManager.setOrientation(LinearLayoutManager.VERTICAL);
         mOptionListView.setLayoutManager(linearLayoutManager);
@@ -117,15 +139,17 @@ public class MoBottomSheetDialog extends BottomSheetDialog {
         if (mAppListView == null) {
             return;
         }
-        List<MoAppInfo> moAppInfoList = MoUtils.getShareApps(getContext());
+        final int shareType = mSpinner.getShareType();
+        String sendIntentType = MoShareManager.getMimeType(shareType);
+        // 优化数据加载速度
+        List<MoAppInfo> moAppInfoList = MoShareManager.getShareApps(getContext(), sendIntentType);
         ShareAppAdapter appAdapter = new ShareAppAdapter(moAppInfoList, appInfo -> {
-            MoShareManager.shareByApp(appInfo);
+            MoShareManager.shareByApp(shareType, appInfo, mNoteData);
         });
         final LinearLayoutManager linearLayoutManager = new LinearLayoutManager(getContext());
         linearLayoutManager.setOrientation(LinearLayoutManager.HORIZONTAL);
         mAppListView.setLayoutManager(linearLayoutManager);
         mAppListView.setAdapter(appAdapter);
-
     }
 
     private void initByBehavior(@NonNull BottomSheetBehavior<FrameLayout> behavior) {
@@ -150,5 +174,15 @@ public class MoBottomSheetDialog extends BottomSheetDialog {
     @Override
     protected void onStart() {
         super.onStart();
+    }
+
+    public void setClickListener(DialogClickListener dialogClickListener,@NonNull NoteListItem noteData) {
+        this.mNoteData = noteData;
+        this.mClickListener = dialogClickListener;
+        this.setOnCancelListener(dialog -> {
+            if (this.mClickListener != null) {
+                this.mClickListener.onCancel();
+            }
+        });
     }
 }

@@ -15,11 +15,13 @@ import com.moyang.mote.databinding.MoListBottomMenuBinding;
 import com.moyang.mote.db.modao.bean.NoteListItem;
 import com.moyang.mote.home.notelist.MoteListRxManager;
 import com.moyang.mote.home.notelist.NoteOptionUseCase;
+import com.moyang.mote.ui.DialogClickListener;
 import com.moyang.mote.utils.MoDataUtils;
 
 import org.apache.commons.collections4.CollectionUtils;
 
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -61,7 +63,7 @@ public class MoBottomMenuBar extends LinearLayout {
         mBinding.listMenuTop.setEnabled(!CollectionUtils.isEmpty(this.mSelectedSet));
         mBinding.listMenuTop.setSelected(isAllTop(selectedSet));
         mViewModel.onSelectIsTopChange(isAllTop(selectedSet));
-        mBinding.listMenuShare.setEnabled(!CollectionUtils.isEmpty(this.mSelectedSet));
+        SelectViewHelper.setEnableOnClickView(mBinding.listMenuShare, MoDataUtils.getSetSize(selectedSet) == 1);
         mBinding.listMenuMove.setEnabled(!CollectionUtils.isEmpty(this.mSelectedSet));
         mBinding.listMenuDelete.setEnabled(!CollectionUtils.isEmpty(this.mSelectedSet));
         mViewModel.onSelectAllChange(isSelectAll);
@@ -92,22 +94,34 @@ public class MoBottomMenuBar extends LinearLayout {
         } : null);
         mBinding.listMenuShare.setOnClickListener(checkState ? v -> {
             final HashSet<NoteListItem> selectedSet = this.mSelectedSet;
-            NoteOptionUseCase.showShareDialog(getContext(), selectedSet);
+            Iterator<NoteListItem> it = selectedSet.iterator();
+            if(it.hasNext()) {
+                final NoteListItem item = it.next();
+                NoteOptionUseCase.showShareDialog(getContext(), item, new DialogClickListener() {
+                    @Override
+                    public void onOk() {
+                        bottomMenuListener.quitSelect();
+                    }
+                });
+            }
         } : null);
         mBinding.listMenuMove.setOnClickListener(checkState ? v -> {
 
         } : null);
         mBinding.listMenuDelete.setOnClickListener(checkState ? v -> {
             final HashSet<NoteListItem> selectedSet = this.mSelectedSet;
-            NoteOptionUseCase.showDeleteDialog(getContext(), () -> {
-                // 删除数据
-                final Set<String> uuids = mSelectedSet.stream().map(item -> item.uuid).collect(Collectors.toSet());
-                MoteListRxManager.markDelete(uuids, true, new MoObserver<>() {
-                    @Override
-                    public void onNext(Object o) {
-                        bottomMenuListener.quitSelect();
-                    }
-                });
+            NoteOptionUseCase.showDeleteDialog(getContext(), new DialogClickListener() {
+                @Override
+                public void onOk() {
+                    // 删除数据
+                    final Set<String> uuids = mSelectedSet.stream().map(item -> item.uuid).collect(Collectors.toSet());
+                    MoteListRxManager.markDelete(uuids, true, new MoObserver<>() {
+                        @Override
+                        public void onNext(Object o) {
+                            bottomMenuListener.quitSelect();
+                        }
+                    });
+                }
             }, MoDataUtils.getSetSize(selectedSet));
         } : null);
         mBinding.listMenuSelectAll.setOnClickListener(checkState ? v -> {

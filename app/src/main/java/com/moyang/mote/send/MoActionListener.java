@@ -5,14 +5,14 @@ package com.moyang.mote.send;
  * @author: moyang
  * @date: 2023/9/20 0:40
  */
-public interface MoActionListener {
+public interface MoActionListener<T> {
 
     /**
      * 点击事件
      *
-     * @param appInfo 应用信息
+     * @param item item信息
      */
-    void moClick(MoAppInfo appInfo);
+    void moClick(T item);
 
     /**
      * 长按事件

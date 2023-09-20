@@ -2,25 +2,21 @@ package com.moyang.mote.utils;
 
 import android.app.Activity;
 import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.text.TextUtils;
+import android.text.format.DateUtils;
 import android.util.Log;
 import android.util.Patterns;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.webkit.URLUtil;
+import android.widget.Toast;
 
+import com.moyang.mote.MoteApplication;
+import com.moyang.mote.R;
 import com.moyang.mote.commons.manager.MoActivityManager;
-import com.moyang.mote.send.MoAppInfo;
 
 import java.io.File;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.UUID;
 
 /**
@@ -29,6 +25,8 @@ import java.util.UUID;
  * @date: 2022/7/21 0:29
  */
 public class MoUtils {
+
+    private static long lastToastTime = -1;
 
     /**
      * 软键盘拉起与退去时间
@@ -174,20 +172,18 @@ public class MoUtils {
         return flag ? View.VISIBLE : View.GONE;
     }
 
-    public static List<MoAppInfo> getShareApps(Context context) {
-        List<MoAppInfo> mApps = new ArrayList<>();
-        Intent sharingIntent = new Intent(Intent.ACTION_SEND, null);
-        sharingIntent.setType("*/*");
-        PackageManager packageManager = context.getPackageManager();
-        final List<ResolveInfo> resolveInfoList = packageManager.queryIntentActivities(sharingIntent, 0);
-        for (ResolveInfo app : resolveInfoList) {
-            final ApplicationInfo applicationInfo = app.activityInfo.applicationInfo;
-            final Drawable appIcon = applicationInfo.loadIcon(packageManager);
-            final String packageName = applicationInfo.packageName;
-            final String label = applicationInfo.loadLabel(packageManager).toString();
-            MoAppInfo moAppInfo = new MoAppInfo(appIcon, packageName, label);
-            mApps.add(moAppInfo);
+    public static String getAppLabel() {
+        return MoteApplication.getContext().getString(R.string.app_name);
+    }
+
+    public static boolean showToast(String content) {
+        long now = System.currentTimeMillis();
+        if (now - lastToastTime > DateUtils.SECOND_IN_MILLIS) {
+            Toast.makeText(MoteApplication.getContext(), content, Toast.LENGTH_SHORT).show();
+            lastToastTime = now;
+            return true;
+        } else {
+            return false;
         }
-        return mApps;
     }
 }

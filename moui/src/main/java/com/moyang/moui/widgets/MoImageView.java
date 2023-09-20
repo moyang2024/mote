@@ -24,7 +24,7 @@ public class MoImageView extends AppCompatImageView {
 
     private Path mClipPath;
     private RectF mRectF;
-    private int mRadius;
+    private final int mRadius;
     private Paint mPaint;
 
     public MoImageView(Context context) {

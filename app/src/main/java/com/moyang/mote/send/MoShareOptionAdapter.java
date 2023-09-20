@@ -40,10 +40,16 @@ public class MoShareOptionAdapter extends RecyclerView.Adapter<MoShareOptionAdap
 
     private final List<MoShareOption> mOptionList = new ArrayList<>();
 
+    private MoActionListener<MoShareOption> mListener;
+
     public MoShareOptionAdapter(@NonNull List<MoGroupItem<MoShareOption>> itemList) {
         this.mGroupList = itemList;
         mOptionList.clear();
         mGroupList.forEach(groupItem -> mOptionList.addAll(groupItem.getSubItemList().stream().distinct().collect(Collectors.toList())));
+    }
+
+    public void setMoActionListener(MoActionListener<MoShareOption> moActionListener) {
+        this.mListener = moActionListener;
     }
 
     @NonNull
@@ -60,6 +66,11 @@ public class MoShareOptionAdapter extends RecyclerView.Adapter<MoShareOptionAdap
         }
         final View itemView = holder.itemView;
         final MoShareOption shareOption = mOptionList.get(position);
+        itemView.setOnClickListener(v -> {
+            if (this.mListener != null && shareOption != null) {
+                this.mListener.moClick(shareOption);
+            }
+        });
         buildGroup(itemView, shareOption);
         holder.setOption(shareOption);
     }

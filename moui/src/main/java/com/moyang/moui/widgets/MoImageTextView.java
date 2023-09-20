@@ -74,11 +74,7 @@ public class MoImageTextView extends LinearLayout {
      * @param resourceID 图片ID
      */
     private void setImgResource(int resourceID) {
-        if (resourceID == 0) {
-            this.mImageView.setImageResource(0);
-        } else {
-            this.mImageView.setImageResource(resourceID);
-        }
+        this.mImageView.setImageResource(resourceID);
     }
 
     /**

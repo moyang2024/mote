@@ -1,5 +1,7 @@
 package com.moyang.mote.send;
 
+import static com.moyang.mote.commons.CommonConstants.ShareType.TYPE_TXT;
+
 import android.app.Activity;
 import android.content.Context;
 import android.util.AttributeSet;
@@ -40,6 +42,8 @@ public class MoSpinner extends LinearLayout {
 
     private ShareTypeAdapter mAdapter;
 
+    private MoSpinnerSelectedInterface mSelectedInterface;
+
     public MoSpinner(Context context) {
         this(context, null);
     }
@@ -58,10 +62,18 @@ public class MoSpinner extends LinearLayout {
         init(getContext());
     }
 
-
-
     private void init(Context context) {
-        mAdapter = new ShareTypeAdapter(getContext());
+        mAdapter = new ShareTypeAdapter(getContext(), itemInfo -> {
+            this.mTextImageData = itemInfo;
+            updateSelectedView();
+            if (popupWindow != null) {
+                popupWindow.dismiss();
+            }
+            // 更新分享的app列表
+            if (mSelectedInterface != null) {
+                mSelectedInterface.onChange(getShareType());
+            }
+        });
 
         final Activity currentActivity = MoActivityManager.getInstance().getCurrentActivity();
         final View contentView = LayoutInflater.from(currentActivity).inflate(R.layout.moui_spinner_popup, null, false);
@@ -96,16 +108,34 @@ public class MoSpinner extends LinearLayout {
                 popupWindow.showAsDropDown(selectedView);
             }
         });
+        mTextImageData = mAdapter.getSelectedItemData();
         updateSelectedView();
     }
 
     private void updateSelectedView() {
-        if (mAdapter == null) {
+        if (mAdapter == null || mTextImageData == null) {
             return;
         }
-        mTextImageData = mAdapter.getSelectedItemData();
         mTypeIcon.setBackgroundResource(mTextImageData.getImgResId());
         mTypeTextView.setText(mTextImageData.getTitle());
     }
 
+    public int getShareType() {
+        if (mTextImageData == null) {
+            return TYPE_TXT;
+        }
+        return mTextImageData.getShareType();
+    }
+
+    public void setOnDataSelectChange(MoSpinnerSelectedInterface selectedInterface) {
+        this.mSelectedInterface = selectedInterface;
+    }
+
+    public static interface MoSpinnerSelectedInterface {
+        /**
+         * 分享类型change
+         * @param shareType 分享类型
+         */
+        void onChange(int shareType);
+    }
 }

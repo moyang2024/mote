@@ -13,6 +13,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
@@ -20,6 +21,7 @@ import androidx.databinding.DataBindingUtil;
 import androidx.databinding.ViewDataBinding;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.moyang.mote.MoteApplication;
 import com.moyang.mote.R;
 import com.moyang.mote.commons.CommonAdapter;
 import com.moyang.mote.commons.CommonViewHolder;
@@ -125,7 +127,11 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
             swipeLayout.setEnableSwipe(getItemViewType(position) == ITEM_TYPE_NOTE && !isCheckState());
             swipeLayout.setSwipeListener(this);
         }
-
+        final NoteListItem listItem = mList.get(position);
+        ImageView topMenu = noteItemView.getMenuTop();
+        String desTop = MoteApplication.getContext().getString(listItem.isTop() ? R.string.cancel_mark_top : R.string.mark_top);
+        topMenu.setContentDescription(desTop);
+        topMenu.setImageResource(listItem.isTop() ? R.drawable.ic_moui_not_top : R.drawable.ic_moui_top);
         LinearLayout contentItem = noteItemView.getNoteItem();
         boolean isPad = ScreenUtils.isPad(contentItem.getContext());
         // 手机形态不支持选中item
@@ -137,9 +143,9 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
         checkBoxBlock.setVisibility(mIsCheckState ? View.VISIBLE : View.GONE);
         CheckBox checkBox = noteItemView.getCheckBox();
         checkBox.setVisibility(mIsCheckState ? View.VISIBLE : View.GONE);
-        checkBox.setChecked(mSelectedSet != null && mSelectedSet.contains(mList.get(position)));
+        checkBox.setChecked(mSelectedSet != null && mSelectedSet.contains(listItem));
         MoImageView moImageView = noteItemView.getMoImageView();
-        showImageThumbnail(moImageView, mList.get(position));
+        showImageThumbnail(moImageView, listItem);
 
     }
 
@@ -405,6 +411,11 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
                 }
 
                 @Override
+                public ImageView getMenuTop() {
+                    return binding.topNoteItem;
+                }
+
+                @Override
                 public View getCheckBoxBlock() {
                     return binding.noteCheckBlock;
                 }
@@ -418,6 +429,7 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
         LinearLayout getNoteItem();
         MoImageView getMoImageView();
         CheckBox getCheckBox();
+        ImageView getMenuTop();
         default View getCheckBoxBlock(){ return null;}
     }
 

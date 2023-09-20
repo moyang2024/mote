@@ -9,13 +9,16 @@ import androidx.annotation.IdRes;
  */
 public class MoTextImageData {
 
+    private final int shareType;
+
     @IdRes
     private int titleResId;
 
     @IdRes
     private int imgResId;
 
-    public MoTextImageData(int titleResId, int imgResId) {
+    public MoTextImageData(int shareType, int titleResId, int imgResId) {
+        this.shareType = shareType;
         this.titleResId = titleResId;
         this.imgResId = imgResId;
     }
@@ -34,5 +37,9 @@ public class MoTextImageData {
 
     public void setImgResId(int imgResId) {
         this.imgResId = imgResId;
+    }
+
+    public int getShareType() {
+        return shareType;
     }
 }

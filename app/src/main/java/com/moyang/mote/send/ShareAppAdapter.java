@@ -1,5 +1,6 @@
 package com.moyang.mote.send;
 
+import android.annotation.SuppressLint;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -25,15 +26,25 @@ public class ShareAppAdapter extends RecyclerView.Adapter<ShareAppAdapter.AppVie
 
     private final List<MoAppInfo> mShareAppList;
 
-    private MoActionListener mListener;
+    private MoActionListener<MoAppInfo> mListener;
 
     public ShareAppAdapter(List<MoAppInfo> shareAppList) {
         this.mShareAppList = shareAppList;
     }
 
-    public ShareAppAdapter(List<MoAppInfo> shareAppList, MoActionListener moActionListener) {
+    public ShareAppAdapter(List<MoAppInfo> shareAppList, MoActionListener<MoAppInfo> moActionListener) {
         this(shareAppList);
         this.mListener = moActionListener;
+    }
+
+    @SuppressLint("NotifyDataSetChanged")
+    public void updateDataList(List<MoAppInfo> shareAppList) {
+        if (this.mShareAppList == null) {
+            return;
+        }
+        this.mShareAppList.clear();
+        this.mShareAppList.addAll(shareAppList);
+        notifyDataSetChanged();
     }
 
     @NonNull

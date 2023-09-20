@@ -1,5 +1,11 @@
 package com.moyang.mote.send;
 
+import static com.moyang.mote.commons.CommonConstants.ShareType.TYPE_DOC;
+import static com.moyang.mote.commons.CommonConstants.ShareType.TYPE_HTML;
+import static com.moyang.mote.commons.CommonConstants.ShareType.TYPE_PDF;
+import static com.moyang.mote.commons.CommonConstants.ShareType.TYPE_TXT;
+
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -29,11 +35,15 @@ public class ShareTypeAdapter extends RecyclerView.Adapter<ShareTypeAdapter.Spin
 
     private int mSelectedPos = 0;
 
-    public ShareTypeAdapter(Context context) {
+    private final MoActionListener<MoTextImageData> mListener;
+
+    public ShareTypeAdapter(Context context, MoActionListener<MoTextImageData> moActionListener) {
         mContext = context;
-        mList.add(new MoTextImageData(R.string.html, R.drawable.ic_html_type));
-        mList.add(new MoTextImageData(R.string.word, R.drawable.ic_word_type));
-        mList.add(new MoTextImageData(R.string.pdf, R.drawable.ic_pdf_type));
+        mList.add(new MoTextImageData(TYPE_TXT, R.string.txt, R.drawable.ic_txt_type));
+        mList.add(new MoTextImageData(TYPE_HTML, R.string.html, R.drawable.ic_html_type));
+        mList.add(new MoTextImageData(TYPE_DOC, R.string.word, R.drawable.ic_word_type));
+        mList.add(new MoTextImageData(TYPE_PDF, R.string.pdf, R.drawable.ic_pdf_type));
+        this.mListener = moActionListener;
     }
 
     @NonNull
@@ -44,7 +54,7 @@ public class ShareTypeAdapter extends RecyclerView.Adapter<ShareTypeAdapter.Spin
     }
 
     @Override
-    public void onBindViewHolder(@NonNull SpinnerViewHolder holder, int position) {
+    public void onBindViewHolder(@NonNull SpinnerViewHolder holder, @SuppressLint("RecyclerView") int position) {
         if (position == 0) {
             holder.itemView.setBackgroundResource(R.drawable.popup_item_selector_top);
         } else if (position == getItemCount()) {
@@ -54,6 +64,14 @@ public class ShareTypeAdapter extends RecyclerView.Adapter<ShareTypeAdapter.Spin
         }
         holder.textView.setText(mList.get(position).getTitle());
         holder.imageView.setImageResource(mList.get(position).getImgResId());
+        holder.itemView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (mListener != null) {
+                    mListener.moClick(mList.get(position));
+                }
+            }
+        });
     }
 
     @Override
