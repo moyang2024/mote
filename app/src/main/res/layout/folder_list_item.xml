@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <variable
+            name="folderItem"
+            type="com.moyang.mote.db.modao.bean.FolderItem" />
+    </data>
+
+    <com.moyang.moui.widgets.SwipeItemLayout
+        android:id="@+id/note_item_container"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/item_card_height"
+        android:layout_marginTop="@dimen/dimen_16"
+        android:orientation="horizontal"
+        android:padding="0dp"
+        app:itemId="@+id/note_item"
+        app:leftMenuId="@+id/swipe_left"
+        app:rightMenuId="@+id/swipe_right">
+
+
+        <LinearLayout
+            android:id="@+id/note_item"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/note_item_selector"
+            android:clickable="true"
+            android:minHeight="@dimen/dimen_56"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/dimen_12"
+            android:paddingVertical="@dimen/dimen_10">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/ic_folder">
+                </ImageView>
+                <TextView
+                    android:id="@+id/folder_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:lines="1"
+                    android:maxEms="16"
+                    android:text="@{folderItem.name}"
+                    android:textColor="@color/text_black_87"
+                    android:textSize="16sp"
+                    android:textStyle="bold"/>
+
+            </LinearLayout>
+
+            <FrameLayout
+                android:id="@+id/folder_expand_block"
+                android:layout_width="@dimen/dimen_48"
+                android:layout_height="@dimen/dimen_48"
+                android:visibility="gone">
+                <CheckBox
+                    android:id="@+id/note_check"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center|end"
+                    android:button="@drawable/ic_folder_expand"
+                    android:clickable="false">
+                </CheckBox>
+            </FrameLayout>
+
+        </LinearLayout>
+
+        <com.moyang.moui.widgets.SwipeMenuView
+            android:id="@+id/swipe_right"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:clickable="true"
+            android:orientation="horizontal"
+            android:visibility="visible">
+            <ImageView
+                android:id="@+id/share_note_item"
+                android:layout_width="@dimen/dimen_note_item_height"
+                android:layout_height="match_parent"
+                android:background="@color/color_purple"
+                android:contentDescription="@string/share_note"
+                android:scaleType="center"
+                android:src="@drawable/ic_moui_share">
+            </ImageView>
+            <ImageView
+                android:id="@+id/fold_note_item"
+                android:layout_width="@dimen/dimen_note_item_height"
+                android:layout_height="match_parent"
+                android:background="@color/color_blue"
+                android:contentDescription="@string/move_to_folder"
+                android:scaleType="center"
+                android:src="@drawable/ic_moui_move_folder">
+            </ImageView>
+            <ImageView
+                android:id="@+id/delete_note_item"
+                android:layout_width="@dimen/dimen_note_item_height"
+                android:layout_height="match_parent"
+                android:background="@drawable/note_menu_right_radius"
+                android:contentDescription="@string/delete"
+                android:scaleType="center"
+                android:src="@drawable/ic_moui_delete">
+            </ImageView>
+        </com.moyang.moui.widgets.SwipeMenuView>
+    </com.moyang.moui.widgets.SwipeItemLayout>
+</layout>

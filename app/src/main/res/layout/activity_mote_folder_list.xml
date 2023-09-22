@@ -1,10 +1,96 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/folder_label">
-    </TextView>
-</LinearLayout>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fitsSystemWindows="true"
+        android:orientation="vertical">
+
+        <include
+            android:id="@+id/folder_toolbar_layout"
+            layout="@layout/folder_toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/toolbar_min_height"
+            android:layout_marginTop="@dimen/toolbar_bar_top"
+            android:layout_marginBottom="@dimen/toolbar_bar_top" />
+
+        <com.moyang.mote.ui.main.MoCoordinatorLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@color/color_transparent">
+
+            <com.google.android.material.appbar.AppBarLayout
+                android:id="@+id/appbar_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/color_transparent">
+
+                <com.google.android.material.appbar.CollapsingToolbarLayout
+                    app:contentScrim="@color/color_transparent"
+                    app:layout_scrollFlags="scroll|enterAlwaysCollapsed"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:id="@+id/list_title"
+                        app:layout_collapseMode="pin"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="@dimen/dimen_8"
+                        android:layout_marginStart="@dimen/default_margin_dimen"
+                        android:layout_marginEnd="@dimen/default_margin_dimen"
+                        android:text="@string/folder_label"
+                        android:textColor="@color/color_black"
+                        android:textSize="@dimen/title_h1"
+                        android:textStyle="bold" />
+                </com.google.android.material.appbar.CollapsingToolbarLayout>
+
+                <FrameLayout
+                    android:id="@+id/search_bar"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dimen_48"
+                    android:orientation="vertical">
+
+                    <com.moyang.mote.home.search.MoSearchEditText
+                        android:id="@+id/mo_search_edittext"
+                        android:layout_width="match_parent"
+                        android:layout_height="32dp"
+                        android:layout_marginHorizontal="@dimen/margin_card_default"
+                        android:background="@drawable/rounded_search_edittext"
+                        android:drawableStart="@drawable/ic_baseline_search_24"
+                        android:drawablePadding="5dp"
+                        android:hint="@string/search_note"
+                        android:imeOptions="actionSearch"
+                        android:inputType="text"
+                        android:paddingStart="@dimen/mo_card_padding"
+                        android:paddingEnd="@dimen/mo_card_padding"
+                        android:singleLine="true"
+                        android:textSize="14sp" />
+                </FrameLayout>
+
+            </com.google.android.material.appbar.AppBarLayout>
+
+            <FrameLayout
+                android:id="@+id/recycler_note_list_container"
+                app:layout_behavior="@string/mo_appbar_scrolling_behavior"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recycler_note_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginHorizontal="@dimen/margin_card_default"
+                    android:overScrollMode="never" />
+            </FrameLayout>
+
+        </com.moyang.mote.ui.main.MoCoordinatorLayout>
+    </LinearLayout>
+</layout>

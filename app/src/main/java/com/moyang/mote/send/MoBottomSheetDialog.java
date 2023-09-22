@@ -1,7 +1,6 @@
 package com.moyang.mote.send;
 
 import static com.moyang.mote.commons.CommonConstants.ShareOption.OPTION_COPY;
-import static com.moyang.mote.commons.CommonConstants.ShareOption.OPTION_LINK;
 import static com.moyang.mote.commons.CommonConstants.ShareOption.OPTION_PRINT;
 import static com.moyang.mote.commons.CommonConstants.ShareOption.OPTION_SAVE_FILE;
 
@@ -97,11 +96,11 @@ public class MoBottomSheetDialog extends BottomSheetDialog {
         Drawable drawableLink = AppCompatResources.getDrawable(getContext(), R.drawable.ic_moui_link);
         MoShareOption copyOption = new MoShareOption(OPTION_COPY, optionCopy);
         copyOption.setOptIcon(drawableCopy);
-        MoShareOption linkOption = new MoShareOption(OPTION_LINK, optionLink);
-        linkOption.setOptIcon(drawableLink);
+        // MoShareOption linkOption = new MoShareOption(OPTION_LINK, optionLink);
+        // linkOption.setOptIcon(drawableLink);
         MoGroupItem<MoShareOption> commonGroup = new MoGroupItem<>(0);
         commonGroup.addGroupItem(copyOption);
-        commonGroup.addGroupItem(linkOption);
+        // commonGroup.addGroupItem(linkOption);
         groupList.add(commonGroup);
 
         String optionPrint = getContext().getString(R.string.print);

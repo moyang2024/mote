@@ -1,0 +1,44 @@
+package com.moyang.mote.home.folder;
+
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
+
+import com.moyang.mote.base.BaseViewModel;
+import com.moyang.mote.db.modao.bean.FolderBean;
+import com.moyang.mote.db.modao.bean.FolderItem;
+import com.moyang.mote.db.repository.FolderRepository;
+
+import java.util.List;
+
+/**
+ * @Description:
+ * @author: moyang
+ * @date: 2023/9/21 22:39
+ */
+public class FolderViewModel extends BaseViewModel {
+
+    private MutableLiveData<List<FolderBean>> mFolderList;
+
+    private final FolderRepository mFolderRepository;
+
+    public FolderViewModel() {
+        mFolderList = new MutableLiveData<>();
+        mFolderRepository = new FolderRepository();
+    }
+
+    /**
+     * 获取文件夹列表数据
+     * @return 文件夹列表数据
+     */
+    public LiveData<List<FolderBean>> getFolderList() {
+        return mFolderList;
+    }
+
+    public void loadData() {
+        mFolderList = (MutableLiveData<List<FolderBean>>) mFolderRepository.getAllFolder();
+    }
+
+    public List<FolderItem> sortFolderList(List<FolderItem> folderItemList) {
+        return folderItemList;
+    }
+}

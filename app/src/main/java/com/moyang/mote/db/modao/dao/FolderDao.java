@@ -1,6 +1,9 @@
 package com.moyang.mote.db.modao.dao;
 
+import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
+import androidx.room.Insert;
+import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 
 import com.moyang.mote.db.modao.entity.EntityFolder;
@@ -17,8 +20,16 @@ public interface FolderDao {
 
     /**
      * 查询所有文件夹信息
-     * @return 笔记文件夹列表
+     * @return 文件夹列表
      */
     @Query("SELECT * FROM folder")
-    public List<EntityFolder> loadAllFolders();
+    public LiveData<List<EntityFolder>> loadAllFolders();
+
+    /**
+     * 插入文件夹信息
+     * @param folder 文件夹信息
+     * @return folderId 文件夹ID
+     */
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    long insertFolder(EntityFolder folder);
 }

@@ -40,7 +40,7 @@
         <LinearLayout
             android:id="@+id/note_item"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:background="@drawable/note_item_selector"
             android:clickable="true"
             android:minHeight="@dimen/dimen_56"

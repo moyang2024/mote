@@ -36,10 +36,13 @@ public class MoSearchEditText extends androidx.appcompat.widget.AppCompatEditTex
     }
 
     private void init() {
-        setOnClickListener(new OnClickListener() {
+        setOnFocusChangeListener(new OnFocusChangeListener() {
             @Override
-            public void onClick(View v) {
-                startSearch();
+            public void onFocusChange(View v, boolean hasFocus) {
+                if (hasFocus) {
+                    clearFocus();
+                    startSearch();
+                }
             }
         });
     }
@@ -67,4 +70,6 @@ public class MoSearchEditText extends androidx.appcompat.widget.AppCompatEditTex
         this.mEnable = enable;
         SelectViewHelper.setEnableOnClickView(this, enable);
     }
+
+
 }
