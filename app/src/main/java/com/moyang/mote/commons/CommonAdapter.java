@@ -18,7 +18,7 @@ import java.util.List;
  *
  * @author devel
  */
-public class CommonAdapter<T> extends RecyclerView.Adapter<CommonViewHolder> {
+public abstract class CommonAdapter<T> extends RecyclerView.Adapter<CommonViewHolder> {
 
 
     protected List<T> mList;
@@ -134,7 +134,7 @@ public class CommonAdapter<T> extends RecyclerView.Adapter<CommonViewHolder> {
     @Override
     public CommonViewHolder onCreateViewHolder(@NonNull ViewGroup viewGroup, int viewType) {
         ViewDataBinding dataBinding = DataBindingUtil.inflate(LayoutInflater.from(viewGroup.getContext()), viewType, viewGroup, false);
-        return new CommonViewHolder(null, dataBinding);
+        return new CommonViewHolder(dataBinding);
     }
 
     @Override

@@ -94,8 +94,8 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
         if (mList == null || mList.isEmpty() || mList.get(position) == null) {
             return;
         }
-        if (getItemViewType(position) == ITEM_TYPE_NOTE) {
-            makeNoteItemView(commonViewHolder.noteItemView, position);
+        if (getItemViewType(position) == ITEM_TYPE_NOTE && commonViewHolder instanceof MoteListViewHolder) {
+            makeNoteItemView((NoteItemView) commonViewHolder.getBindItemView(), position);
         }
         if (getItemViewType(position) != ITEM_TYPE_NOTE) {
             makeOtherItemView(commonViewHolder.itemView, position);
@@ -182,7 +182,7 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
             case ITEM_TYPE_STORE:
                 ViewDataBinding dataBindingStore = DataBindingUtil.inflate(LayoutInflater.from(viewGroup.getContext()),
                         R.layout.mo_note_store_item, viewGroup, false);
-                return new CommonViewHolder(null, dataBindingStore);
+                return new CommonViewHolder(dataBindingStore);
             default:
                 break;
         }
@@ -383,8 +383,10 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
     }
 
     public static class MoteListViewHolder extends CommonViewHolder{
+        public final NoteItemView noteItemView;
         public MoteListViewHolder(@NonNull MoNoteListItemBinding binding) {
-            super(new NoteItemView() {
+            super(binding);
+            noteItemView = new NoteItemView() {
                 @Override
                 public View getRoot() {
                     return binding.getRoot();
@@ -419,11 +421,16 @@ public class MoteListAdapter<N extends NoteBean> extends CommonAdapter<NoteListI
                 public View getCheckBoxBlock() {
                     return binding.noteCheckBlock;
                 }
-            }, binding);
+            };
+        }
+
+        @Override
+        public BaseItemView getBindItemView() {
+            return noteItemView;
         }
     }
 
-    public interface NoteItemView {
+    public interface NoteItemView extends CommonViewHolder.BaseItemView{
         View getRoot();
         SwipeItemLayout getSwipeItemLayout();
         LinearLayout getNoteItem();

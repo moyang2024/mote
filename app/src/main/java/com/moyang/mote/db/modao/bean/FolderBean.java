@@ -1,6 +1,11 @@
 package com.moyang.mote.db.modao.bean;
 
+import static com.moyang.commons.constant.DbConstant.NO;
+import static com.moyang.commons.constant.DbConstant.YES;
+
+import com.moyang.mote.R;
 import com.moyang.mote.db.modao.entity.EntityFolder;
+import com.moyang.mote.utils.MoUtils;
 
 /**
  * @Description:
@@ -8,6 +13,23 @@ import com.moyang.mote.db.modao.entity.EntityFolder;
  * @date: 2023/9/22 23:45
  */
 public class FolderBean extends EntityFolder {
+
+    public void markDeleteFolder() {
+        this.updateTime = System.currentTimeMillis();
+        this.deleted = YES;
+    }
+
+    public void updateFolder() {
+        this.updateTime = System.currentTimeMillis();
+        this.deleted = NO;
+    }
+
+    public void createNewFolder() {
+        long now = System.currentTimeMillis();
+        this.createTime = now;
+        this.updateTime = now;
+        this.deleted = NO;
+    }
 
     public void syncFolder(EntityFolder folder) {
         if (folder != null) {
@@ -20,4 +42,25 @@ public class FolderBean extends EntityFolder {
             this.deleted = folder.deleted;
         }
     }
+
+    public static FolderBean buildDefaultFolderAll() {
+        FolderBean allFolder = new FolderBean();
+        allFolder.id = 1;
+        allFolder.name = MoUtils.getString(R.string.default_folder_all);
+        allFolder.noteCount = 0;
+        allFolder.color = 0;
+        allFolder.createNewFolder();
+        return allFolder;
+    }
+
+    public static FolderBean buildDefaultFolderMine() {
+        FolderBean myFolder = new FolderBean();
+        myFolder.id = 2;
+        myFolder.name = MoUtils.getString(R.string.default_folder_mine);
+        myFolder.noteCount = 0;
+        myFolder.color = 0;
+        myFolder.createNewFolder();
+        return myFolder;
+    }
+
 }

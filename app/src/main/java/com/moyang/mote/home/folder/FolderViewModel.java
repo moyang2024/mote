@@ -17,6 +17,7 @@ import java.util.List;
  */
 public class FolderViewModel extends BaseViewModel {
 
+    private static final String TAG = "FolderViewModel";
     private MutableLiveData<List<FolderBean>> mFolderList;
 
     private final FolderRepository mFolderRepository;

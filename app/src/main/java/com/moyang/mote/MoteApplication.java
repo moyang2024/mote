@@ -1,5 +1,7 @@
 package com.moyang.mote;
 
+import static com.moyang.mote.commons.manager.FolderConstants.SP_KEY_FOLDER_INIT;
+
 import android.app.Activity;
 import android.app.Application;
 import android.content.ContentProvider;
@@ -8,7 +10,11 @@ import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 
+import com.moyang.commons.async.ThreadManager;
 import com.moyang.mote.commons.manager.MoActivityManager;
+import com.moyang.mote.db.datasource.MoSharePreference;
+import com.moyang.mote.db.modao.AppDataBase;
+import com.moyang.mote.db.modao.bean.FolderBean;
 
 /**
  * @Description: 应用程序
@@ -44,6 +50,30 @@ public class MoteApplication extends Application {
         super.onCreate();
         mContext = this;
         initActivityManager();
+        initFolderData();
+    }
+
+    private void initFolderData() {
+        final boolean isInitFolder = MoSharePreference.getInstance().getBoolean(SP_KEY_FOLDER_INIT);
+        if (!isInitFolder) {
+            initDefaultFolder();
+            MoSharePreference.getInstance().put(SP_KEY_FOLDER_INIT, true);
+        }
+    }
+
+    private void initDefaultFolder() {
+        Log.i(TAG, "initDefaultFolder");
+        ThreadManager.getInstance().execute(new Runnable() {
+            @Override
+            public void run() {
+                final FolderBean folderAll = FolderBean.buildDefaultFolderAll();
+                long id1 =  AppDataBase.getInstance().folderDao().insertFolder(folderAll);
+                Log.i("moyang99", "id1 ==== " + id1);
+                final FolderBean folderMine = FolderBean.buildDefaultFolderMine();
+                long id2 = AppDataBase.getInstance().folderDao().insertFolder(folderMine);
+                Log.i("moyang99", "id2 ==== " + id2);
+            }
+        });
     }
 
     public static Context getContext() {

@@ -1,15 +1,22 @@
 package com.moyang.mote.home.folder;
 
+import android.view.LayoutInflater;
+import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
+import androidx.databinding.DataBindingUtil;
 
+import com.moyang.mote.R;
 import com.moyang.mote.commons.CommonAdapter;
 import com.moyang.mote.commons.CommonViewHolder;
+import com.moyang.mote.databinding.FolderListItemBinding;
 import com.moyang.mote.db.modao.bean.FolderBean;
 import com.moyang.mote.db.modao.bean.FolderItem;
 import com.moyang.mote.home.notelist.MoItemTouchCallBack;
 import com.moyang.mote.utils.MoDataUtils;
+import com.moyang.moui.widgets.SwipeItemLayout;
 
 import java.util.List;
 
@@ -40,7 +47,9 @@ public class FolderListAdapter<N extends FolderBean> extends CommonAdapter<Folde
     @NonNull
     @Override
     public CommonViewHolder onCreateViewHolder(@NonNull ViewGroup viewGroup, int viewType) {
-        return super.onCreateViewHolder(viewGroup, viewType);
+        FolderListItemBinding dataBinding = DataBindingUtil.inflate(LayoutInflater.from(viewGroup.getContext()),
+                R.layout.folder_list_item, viewGroup, false);
+        return new MoFolderViewHolder(dataBinding);
     }
 
     @Override
@@ -56,5 +65,39 @@ public class FolderListAdapter<N extends FolderBean> extends CommonAdapter<Folde
     @Override
     public void onMove(int fromPosition, int toPosition) {
 
+    }
+
+    public static class MoFolderViewHolder extends CommonViewHolder{
+        public final FolderItemView folderItemView;
+        public MoFolderViewHolder(@NonNull FolderListItemBinding binding) {
+            super(binding);
+            folderItemView = new FolderItemView() {
+                @Override
+                public View getRoot() {
+                    return binding.getRoot();
+                }
+
+                @Override
+                public SwipeItemLayout getSwipeItemLayout() {
+                    return binding.folderItemContainer;
+                }
+
+                @Override
+                public LinearLayout getFolderItem() {
+                    return binding.folderItem;
+                }
+            };
+        }
+
+        @Override
+        public BaseItemView getBindItemView() {
+            return null;
+        }
+    }
+
+    public interface FolderItemView extends CommonViewHolder.BaseItemView{
+        View getRoot();
+        SwipeItemLayout getSwipeItemLayout();
+        LinearLayout getFolderItem();
     }
 }

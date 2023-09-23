@@ -9,66 +9,63 @@
     </data>
 
     <com.moyang.moui.widgets.SwipeItemLayout
-        android:id="@+id/note_item_container"
+        android:id="@+id/folder_item_container"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/item_card_height"
-        android:layout_marginTop="@dimen/dimen_16"
+        android:layout_height="@dimen/dimen_folder_item_height"
         android:orientation="horizontal"
         android:padding="0dp"
-        app:itemId="@+id/note_item"
+        app:itemId="@+id/folder_item"
         app:leftMenuId="@+id/swipe_left"
         app:rightMenuId="@+id/swipe_right">
 
 
         <LinearLayout
-            android:id="@+id/note_item"
+            android:id="@+id/folder_item"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@drawable/note_item_selector"
+            android:background="@drawable/folder_item_selector"
             android:clickable="true"
             android:minHeight="@dimen/dimen_56"
             android:orientation="horizontal"
-            android:paddingHorizontal="@dimen/dimen_12"
+            android:paddingHorizontal="@dimen/dimen_8"
             android:paddingVertical="@dimen/dimen_10">
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
+                android:gravity="center_vertical"
                 android:orientation="horizontal">
                 <ImageView
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
+                    android:layout_marginEnd="@dimen/dimen_8"
                     android:src="@drawable/ic_folder">
                 </ImageView>
                 <TextView
                     android:id="@+id/folder_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
                     android:ellipsize="end"
                     android:lines="1"
                     android:maxEms="16"
                     android:text="@{folderItem.name}"
                     android:textColor="@color/text_black_87"
-                    android:textSize="16sp"
-                    android:textStyle="bold"/>
+                    android:textSize="14sp"/>
 
             </LinearLayout>
 
-            <FrameLayout
-                android:id="@+id/folder_expand_block"
-                android:layout_width="@dimen/dimen_48"
-                android:layout_height="@dimen/dimen_48"
-                android:visibility="gone">
-                <CheckBox
-                    android:id="@+id/note_check"
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="center|end"
-                    android:button="@drawable/ic_folder_expand"
-                    android:clickable="false">
-                </CheckBox>
-            </FrameLayout>
+            <ImageView
+                android:id="@+id/folder_expand_icon"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:paddingVertical="@dimen/dimen_8"
+                android:layout_gravity="end|center_vertical"
+                android:src="@drawable/ic_folder_expand"
+                android:clickable="false"
+                android:contentDescription="@string/folder_label">
+            </ImageView>
 
         </LinearLayout>
 
@@ -80,8 +77,8 @@
             android:orientation="horizontal"
             android:visibility="visible">
             <ImageView
-                android:id="@+id/share_note_item"
-                android:layout_width="@dimen/dimen_note_item_height"
+                android:id="@+id/share_folder_item"
+                android:layout_width="@dimen/dimen_folder_item_height"
                 android:layout_height="match_parent"
                 android:background="@color/color_purple"
                 android:contentDescription="@string/share_note"

@@ -43,6 +43,11 @@ public class FolderRepository {
         return folderBeanList;
     }
 
+    /**
+     * 插入文件文件夹
+     * @param folderBean 文件及数据
+     * @return 文件夹id
+     */
     public long insertOrReplaceNote(FolderBean folderBean) {
         final FolderDao folderDao = AppDataBase.getInstance().folderDao();
         return folderDao.insertFolder(folderBean);

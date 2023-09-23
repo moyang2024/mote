@@ -77,7 +77,7 @@ public class MoteFolderListActivity extends BaseActivity {
     }
 
     private void initRecyclerView() {
-        FolderListAdapter<FolderItem> folderListAdapter = new FolderListAdapter<>(R.layout.folder_list_item, BR.NoteItem) {
+        FolderListAdapter<FolderItem> folderListAdapter = new FolderListAdapter<>(R.layout.folder_list_item, BR.folderItem) {
         };
         mDataBinding.recyclerNoteList.setAdapter(folderListAdapter);
         mDataBinding.recyclerNoteList.setLayoutManager(new LinearLayoutManager(this));

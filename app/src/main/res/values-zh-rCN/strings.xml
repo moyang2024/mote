@@ -81,4 +81,6 @@
     <string name="copy_success">复制成功</string>
     <string name="option_fail">操作失败</string>
     <string name="text_edit">编辑</string>
+    <string name="default_folder_all">全部笔记</string>
+    <string name="default_folder_mine">我的笔记</string>
 </resources>

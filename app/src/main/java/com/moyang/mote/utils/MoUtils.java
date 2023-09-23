@@ -12,6 +12,8 @@ import android.view.inputmethod.InputMethodManager;
 import android.webkit.URLUtil;
 import android.widget.Toast;
 
+import androidx.annotation.StringRes;
+
 import com.moyang.mote.MoteApplication;
 import com.moyang.mote.R;
 import com.moyang.mote.commons.manager.MoActivityManager;
@@ -185,5 +187,9 @@ public class MoUtils {
         } else {
             return false;
         }
+    }
+
+    public static String getString(@StringRes int strId) {
+        return MoteApplication.getContext().getString(strId);
     }
 }
