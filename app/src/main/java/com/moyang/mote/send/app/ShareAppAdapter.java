@@ -1,4 +1,4 @@
-package com.moyang.mote.send;
+package com.moyang.mote.send.app;
 
 import android.annotation.SuppressLint;
 import android.view.LayoutInflater;
@@ -11,6 +11,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.moyang.mote.R;
+import com.moyang.mote.send.MoActionListener;
 import com.moyang.mote.utils.MoDataUtils;
 
 import org.apache.commons.collections4.CollectionUtils;

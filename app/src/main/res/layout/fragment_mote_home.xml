@@ -17,6 +17,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
+        android:background="@color/moui_bg_color"
         android:fitsSystemWindows="true">
         <include
             android:id="@+id/toolbar_layout"
@@ -31,18 +32,17 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:background="@color/color_transparent"
             tools:context=".home.MoteHomeFragment">
             <com.google.android.material.appbar.AppBarLayout
                 android:id="@+id/appbar_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/color_transparent">
+                android:background="@color/moui_bg_color">
 
                 <com.google.android.material.appbar.CollapsingToolbarLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:contentScrim="@color/color_transparent"
+                    app:contentScrim="@color/moui_bg_color"
                     app:layout_scrollFlags="scroll|enterAlwaysCollapsed">
                     <TextView
                         android:id="@+id/list_title"
@@ -112,11 +112,12 @@
                 android:layout_gravity="end|bottom"
                 android:layout_marginEnd="@dimen/margin_default"
                 android:layout_marginBottom="@dimen/margin_default"
+                app:borderWidth="@dimen/dimen_0"
                 android:background="@drawable/shape_circle"
-                android:backgroundTint="@color/colorAccent"
+                android:backgroundTint="@color/color_white"
                 android:contentDescription="@string/add_new_note"
                 android:onClick="@{() -> click.addNewNote()}"
-                android:src="@drawable/ic_baseline_add_24"
+                android:src="@drawable/ic_new_mote"
                 android:fitsSystemWindows="false">
             </com.google.android.material.floatingactionbutton.FloatingActionButton>
 

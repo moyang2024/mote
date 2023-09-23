@@ -1,6 +1,6 @@
 package com.moyang.mote;
 
-import static com.moyang.mote.commons.manager.FolderConstants.SP_KEY_FOLDER_INIT;
+import static com.moyang.mote.commons.FolderConstants.SP_KEY_FOLDER_INIT;
 
 import android.app.Activity;
 import android.app.Application;
@@ -63,16 +63,11 @@ public class MoteApplication extends Application {
 
     private void initDefaultFolder() {
         Log.i(TAG, "initDefaultFolder");
-        ThreadManager.getInstance().execute(new Runnable() {
-            @Override
-            public void run() {
-                final FolderBean folderAll = FolderBean.buildDefaultFolderAll();
-                long id1 =  AppDataBase.getInstance().folderDao().insertFolder(folderAll);
-                Log.i("moyang99", "id1 ==== " + id1);
-                final FolderBean folderMine = FolderBean.buildDefaultFolderMine();
-                long id2 = AppDataBase.getInstance().folderDao().insertFolder(folderMine);
-                Log.i("moyang99", "id2 ==== " + id2);
-            }
+        ThreadManager.getInstance().execute(() -> {
+            final FolderBean folderAll = FolderBean.buildDefaultFolderAll();
+            AppDataBase.getInstance().folderDao().insertFolder(folderAll);
+            final FolderBean folderMine = FolderBean.buildDefaultFolderMine();
+            AppDataBase.getInstance().folderDao().insertFolder(folderMine);
         });
     }
 

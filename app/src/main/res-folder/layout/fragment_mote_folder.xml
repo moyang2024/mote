@@ -3,13 +3,16 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
-
+        <variable
+            name="ViewModel"
+            type="com.moyang.mote.home.folder.FolderViewModel" />
     </data>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fitsSystemWindows="true"
+        android:background="@color/moui_bg_color"
         android:orientation="vertical">
 
         <include
@@ -92,5 +95,31 @@
             </FrameLayout>
 
         </com.moyang.mote.ui.main.MoCoordinatorLayout>
+        <RelativeLayout
+            android:id="@+id/folder_bottom_menu"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dimen_48"
+            android:layout_marginHorizontal="@dimen/dimen_24"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <ImageView
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:scaleType="centerCrop"
+                android:layout_alignParentStart="true"
+                android:background="@drawable/ic_new_folder"
+                android:clickable="true"
+                android:contentDescription="@string/add_new_folder">
+            </ImageView>
+            <ImageView
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:scaleType="centerCrop"
+                android:layout_alignParentEnd="true"
+                android:background="@drawable/ic_new_mote"
+                android:clickable="true"
+                android:contentDescription="@string/add_new_note">
+            </ImageView>
+        </RelativeLayout>
     </LinearLayout>
 </layout>

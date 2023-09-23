@@ -56,7 +56,7 @@
             android:textColor="@color/color_black"
             android:textStyle="bold">
         </TextView>
-        <com.moyang.mote.send.MoSpinner
+        <com.moyang.mote.send.type.MoSpinner
             android:id="@+id/share_type_spinner"
             android:layout_marginTop="@dimen/dimen_8"
             android:layout_width="wrap_content"
@@ -64,7 +64,7 @@
             android:layout_below="@+id/share_mote_title"
             android:layout_toEndOf="@+id/mote_share_icon"
             android:gravity="start">
-        </com.moyang.mote.send.MoSpinner>
+        </com.moyang.mote.send.type.MoSpinner>
     </RelativeLayout>
 
     <RelativeLayout
@@ -85,11 +85,11 @@
         android:id="@+id/app_share"
         android:layout_width="wrap_content"
         android:layout_height="120dp">
-        <com.moyang.mote.send.MoGridListView
+        <com.moyang.mote.send.app.MoGridListView
             android:id="@+id/app_grid_list"
             android:layout_width="wrap_content"
             android:layout_height="match_parent">
-        </com.moyang.mote.send.MoGridListView>
+        </com.moyang.mote.send.app.MoGridListView>
     </RelativeLayout>
     <com.google.android.material.divider.MaterialDivider
         android:layout_width="match_parent"
@@ -101,11 +101,11 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:minHeight="320dp">
-        <com.moyang.mote.send.MoGroupListView
+        <com.moyang.mote.send.option.MoGroupListView
             android:id="@+id/share_option_list"
             android:layout_marginHorizontal="@dimen/dimen_8"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
-        </com.moyang.mote.send.MoGroupListView>
+        </com.moyang.mote.send.option.MoGroupListView>
     </RelativeLayout>
 </LinearLayout>

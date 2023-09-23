@@ -1,4 +1,4 @@
-package com.moyang.mote.send;
+package com.moyang.mote.send.type;
 
 import androidx.annotation.IdRes;
 

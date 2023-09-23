@@ -29,7 +29,7 @@ import com.moyang.mote.databinding.FragmentMoteHomeBinding;
 import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.db.modao.bean.NoteListItem;
 import com.moyang.mote.edit.MoteEditActivity;
-import com.moyang.mote.home.folder.MoteFolderListActivity;
+import com.moyang.mote.home.folder.MoteFolderActivity;
 import com.moyang.mote.home.notelist.MoteListAdapter;
 import com.moyang.mote.home.notelist.MoteListRxManager;
 import com.moyang.mote.home.notelist.NoteOptionUseCase;
@@ -446,7 +446,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
 
         public void backToFolderListActivity() {
             Log.i(TAG, "backToFolderActivity");
-            MoteFolderListActivity.start(mContext);
+            MoteFolderActivity.start(mContext);
         }
 
     }

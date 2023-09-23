@@ -1,4 +1,4 @@
-package com.moyang.mote.send;
+package com.moyang.mote.send.type;
 
 import static com.moyang.mote.commons.CommonConstants.ShareType.TYPE_DOC;
 import static com.moyang.mote.commons.CommonConstants.ShareType.TYPE_HTML;
@@ -17,6 +17,8 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.moyang.mote.R;
+import com.moyang.mote.send.MoActionListener;
+import com.moyang.mote.utils.MoDataUtils;
 
 import org.apache.commons.collections4.CollectionUtils;
 
@@ -57,7 +59,7 @@ public class ShareTypeAdapter extends RecyclerView.Adapter<ShareTypeAdapter.Spin
     public void onBindViewHolder(@NonNull SpinnerViewHolder holder, @SuppressLint("RecyclerView") int position) {
         if (position == 0) {
             holder.itemView.setBackgroundResource(R.drawable.popup_item_selector_top);
-        } else if (position == getItemCount()) {
+        } else if (position == getItemCount() - 1) {
             holder.itemView.setBackgroundResource(R.drawable.popup_item_selector_bottom);
         } else {
             holder.itemView.setBackgroundResource(R.drawable.popup_item_selector);
@@ -81,7 +83,7 @@ public class ShareTypeAdapter extends RecyclerView.Adapter<ShareTypeAdapter.Spin
 
     @Override
     public int getItemCount() {
-        return mList.size();
+        return MoDataUtils.getListSize(mList);
     }
 
     public MoTextImageData getSelectedItemData() {

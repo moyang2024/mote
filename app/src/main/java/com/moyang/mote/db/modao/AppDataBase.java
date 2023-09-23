@@ -1,5 +1,7 @@
 package com.moyang.mote.db.modao;
 
+import static com.moyang.mote.db.modao.AppDataBase.DATABASE_VERSION;
+
 import android.content.Context;
 import android.util.Log;
 
@@ -22,10 +24,14 @@ import com.moyang.mote.db.modao.entity.EntityNote;
  * @author: moyang
  * @date: 2022/8/13 2:07
  */
-@Database(entities = {EntityNote.class, EntityAttachment.class, EntityFolder.class}, version = 3, exportSchema = false)
+@Database(entities = {EntityNote.class, EntityAttachment.class, EntityFolder.class}, version = DATABASE_VERSION, exportSchema = false)
 public abstract class AppDataBase extends RoomDatabase {
 
     private final static String DATABASE_NAME = "mote";
+    /**
+     * 更新为新的版本号
+     */
+    public static final int DATABASE_VERSION = 4;
 
     private static final String TAG = "AppDataBase";
 
@@ -49,11 +55,18 @@ public abstract class AppDataBase extends RoomDatabase {
 
     private static AppDataBase buildDataBase(Context context) {
         return Room.databaseBuilder(context, AppDataBase.class, DATABASE_NAME)
+                .addMigrations(MoMigration.MIGRATION_3_4)
                 .addCallback(new Callback() {
                     @Override
                     public void onCreate(@NonNull SupportSQLiteDatabase db) {
                         Log.d(TAG, "DataBase onCreate init ...... ");
                         super.onCreate(db);
+                    }
+
+                    @Override
+                    public void onDestructiveMigration(@NonNull SupportSQLiteDatabase db) {
+                        Log.i(TAG, "DataBase onDestructiveMigration init ...... ");
+                        super.onDestructiveMigration(db);
                     }
                 })
                 .build();

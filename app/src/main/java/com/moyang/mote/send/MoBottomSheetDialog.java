@@ -25,6 +25,14 @@ import com.moyang.mote.R;
 import com.moyang.mote.commons.manager.MoActivityManager;
 import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.db.modao.bean.NoteListItem;
+import com.moyang.mote.send.app.MoAppInfo;
+import com.moyang.mote.send.app.MoGridListView;
+import com.moyang.mote.send.app.ShareAppAdapter;
+import com.moyang.mote.send.option.MoGroupItem;
+import com.moyang.mote.send.option.MoGroupListView;
+import com.moyang.mote.send.option.MoShareOption;
+import com.moyang.mote.send.option.MoShareOptionAdapter;
+import com.moyang.mote.send.type.MoSpinner;
 import com.moyang.mote.ui.DialogClickListener;
 
 import java.util.ArrayList;

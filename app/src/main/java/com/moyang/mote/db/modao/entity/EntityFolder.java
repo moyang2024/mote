@@ -24,6 +24,12 @@ public class EntityFolder {
     @ColumnInfo(name = "color")
     public int color;
 
+    @ColumnInfo(name = "type")
+    public int type;
+
+    @ColumnInfo(name = "sort_index")
+    public int sortIndex;
+
     @ColumnInfo(name = "create_time")
     public long createTime;
 

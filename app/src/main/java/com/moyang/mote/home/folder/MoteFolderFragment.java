@@ -1,54 +1,60 @@
 package com.moyang.mote.home.folder;
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.databinding.DataBindingUtil;
-import androidx.recyclerview.widget.ItemTouchHelper;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.moyang.mote.BR;
 import com.moyang.mote.R;
-import com.moyang.mote.base.BaseActivity;
-import com.moyang.mote.databinding.ActivityMoteFolderListBinding;
+import com.moyang.mote.base.BaseFragment;
+import com.moyang.mote.databinding.FragmentMoteFolderBinding;
 import com.moyang.mote.db.modao.bean.FolderBean;
 import com.moyang.mote.db.modao.bean.FolderItem;
-import com.moyang.mote.home.notelist.MoItemTouchCallBack;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * @Description: 文件夹活动
+ * @Description:
  * @author: moyang
- * @date: 2023/9/6 19:54
+ * @date: 2023/9/23 21:59
  */
-public class MoteFolderListActivity extends BaseActivity {
-    private static final String TAG = "MoteFolderListActivity";
+public class MoteFolderFragment extends BaseFragment<FragmentMoteFolderBinding, FolderViewModel> {
 
-    public static void start(Context context) {
-        if (context == null) {
-            Log.d(TAG, "start: context is null");
-            return;
-        }
-        Intent intent = new Intent(context, MoteFolderListActivity.class);
-        context.startActivity(intent);
+    private static final String TAG = "MoteFolderFragment";
+
+    /**
+     * 初始化实例
+     *
+     * @return 新实例
+     */
+    public static MoteFolderFragment newInstance() {
+        return new MoteFolderFragment();
     }
 
-    private ActivityMoteFolderListBinding mDataBinding;
-
-    private FolderViewModel mViewModel;
+    @Override
+    protected int getLayoutResId() {
+        return R.layout.fragment_mote_folder;
+    }
 
     @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
-        mDataBinding = DataBindingUtil.setContentView(this, R.layout.activity_mote_folder_list);
-        overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
-        mViewModel = new FolderViewModel();
+    protected void initViewModel() {
+        mViewModel = new ViewModelProvider(this).get(FolderViewModel.class);
+
+    }
+
+    @Override
+    protected void bindViewModel() {
+        mDataBinding.setViewModel(mViewModel);
+    }
+
+    @Override
+    protected void init() {
         mDataBinding.appbarLayout.addOnOffsetChangedListener((appBarLayout, verticalOffset) -> {
             if (Math.abs(verticalOffset) >= appBarLayout.getTotalScrollRange()) {
                 mDataBinding.folderToolbarLayout.folderToolbarTitle.setVisibility(View.VISIBLE);
@@ -59,35 +65,30 @@ public class MoteFolderListActivity extends BaseActivity {
                 mDataBinding.folderToolbarLayout.folderToolbarTitle.setVisibility(View.INVISIBLE);
             }
         });
-        super.onCreate(savedInstanceState);
-    }
-
-    @Override
-    protected void handleIntent(Intent intent) {
-        super.handleIntent(intent);
         mViewModel.loadData();
         initRecyclerView();
     }
 
-
-
-    @Override
-    protected boolean isNoActionBar() {
-        return super.isNoActionBar();
-    }
-
     private void initRecyclerView() {
         FolderListAdapter<FolderItem> folderListAdapter = new FolderListAdapter<>(R.layout.folder_list_item, BR.folderItem) {
+
+            @Override
+            public void addListener(View root, FolderItem itemData, int position) {
+                final LinearLayout linearLayout = root.findViewById(R.id.folder_item);
+                linearLayout.setOnClickListener(v -> onFolderItemClick(this, itemData, position));
+            }
         };
         mDataBinding.recyclerNoteList.setAdapter(folderListAdapter);
-        mDataBinding.recyclerNoteList.setLayoutManager(new LinearLayoutManager(this));
-        // 设置长按拖拽
-        MoItemTouchCallBack touchCallBack = new MoItemTouchCallBack();
-        touchCallBack.setOnItemTouchListener(folderListAdapter);
-        ItemTouchHelper itemTouchHelper = new ItemTouchHelper(touchCallBack);
-        itemTouchHelper.attachToRecyclerView(mDataBinding.recyclerNoteList);
+        mDataBinding.recyclerNoteList.setLayoutManager(new LinearLayoutManager(getContext()));
+        mDataBinding.recyclerNoteList.addItemDecoration(new
+                FolderListAdapter.FolderItemDecoration(requireActivity(), DividerItemDecoration.VERTICAL));
         // 1. 监听文件夹列表数据库变化
         addFolderListObserver(folderListAdapter);
+
+    }
+
+    private void onFolderItemClick(FolderListAdapter<FolderItem> folderListAdapter, FolderItem itemData, int position) {
+
 
     }
 

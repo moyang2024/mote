@@ -1,4 +1,4 @@
-package com.moyang.mote.send;
+package com.moyang.mote.send.app;
 
 import android.content.Context;
 import android.util.AttributeSet;

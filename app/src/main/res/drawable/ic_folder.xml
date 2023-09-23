@@ -1,6 +1,0 @@
-<vector android:autoMirrored="true" android:height="@dimen/dimen_note_item_icon"
-    android:viewportHeight="1024" android:viewportWidth="1024"
-    android:width="@dimen/dimen_note_item_icon" xmlns:android="http://schemas.android.com/apk/res/android">
-    <path android:fillColor="@color/colorAccent" android:pathData="M860.2,869.3H163.8a84.5,84.5 0,0 1,-84.5 -84.4V239.1A84.5,84.5 0,0 1,163.8 154.7h300.6a120.6,120.6 0,0 1,94.9 46.6l46.9,60.7a65.4,65.4 0,0 0,51.2 25.2H860.2a84.5,84.5 0,0 1,84.5 84.4v413.3a84.5,84.5 0,0 1,-84.5 84.4zM163.8,200.8a38.4,38.4 0,0 0,-38.4 38.3v545.8a38.4,38.4 0,0 0,38.4 38.3h696.3a38.4,38.4 0,0 0,38.3 -38.3V371.6a38.4,38.4 0,0 0,-38.3 -38.3h-202.5a111.7,111.7 0,0 1,-87.9 -43.2l-46.9,-60.7a74.3,74.3 0,0 0,-58.4 -28.7z"/>
-    <path android:fillColor="@color/colorAccent" android:pathData="M819.2,429.6H114.4a23,23 0,1 1,0 -46.1H819.2a23,23 0,0 1,0 46.1z"/>
-</vector>

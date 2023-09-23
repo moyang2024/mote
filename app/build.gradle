@@ -31,6 +31,16 @@ android {
             signingConfig signingConfigs.config
         }
     }
+
+    sourceSets{
+        main{
+            res.srcDirs = ['src/main/res',
+                           'src/main/res-folder',
+                           'src/main/res-editor',
+                           'src/main/res-share']
+        }
+    }
+
     compileOptions {
         encoding "UTF-8"
         sourceCompatibility JavaVersion.VERSION_11

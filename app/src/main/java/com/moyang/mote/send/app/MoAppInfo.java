@@ -1,4 +1,4 @@
-package com.moyang.mote.send;
+package com.moyang.mote.send.app;
 
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;

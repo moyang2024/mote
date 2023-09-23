@@ -39,7 +39,7 @@
         </activity>
         <!--文件夹-->
         <activity
-            android:name=".home.folder.MoteFolderListActivity"
+            android:name=".home.folder.MoteFolderActivity"
             android:windowSoftInputMode="adjustPan"
             android:exported="false" />
         <!--搜索-->

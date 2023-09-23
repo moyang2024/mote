@@ -2,6 +2,7 @@ package com.moyang.mote.db.modao.bean;
 
 import static com.moyang.commons.constant.DbConstant.NO;
 import static com.moyang.commons.constant.DbConstant.YES;
+import static com.moyang.mote.commons.FolderConstants.FolderType.TYPE_DEFAULT;
 
 import com.moyang.mote.R;
 import com.moyang.mote.db.modao.entity.EntityFolder;
@@ -49,6 +50,8 @@ public class FolderBean extends EntityFolder {
         allFolder.name = MoUtils.getString(R.string.default_folder_all);
         allFolder.noteCount = 0;
         allFolder.color = 0;
+        allFolder.type = TYPE_DEFAULT;
+        allFolder.sortIndex = 0;
         allFolder.createNewFolder();
         return allFolder;
     }
@@ -59,6 +62,8 @@ public class FolderBean extends EntityFolder {
         myFolder.name = MoUtils.getString(R.string.default_folder_mine);
         myFolder.noteCount = 0;
         myFolder.color = 0;
+        myFolder.type = TYPE_DEFAULT;
+        myFolder.sortIndex = 0;
         myFolder.createNewFolder();
         return myFolder;
     }

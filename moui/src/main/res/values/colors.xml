@@ -42,7 +42,8 @@
     <color name="shadow_default_color">#1a000000</color>
     <color name="shadow_card_default_color">#ffffff</color>
 
-    <color name="moui_bg_color">@color/color_transparent</color>
+    <color name="moui_bg_color">#F1F1F6</color>
+    <color name="moui_white_color">#FEFEFE</color>
     <color name="moui_bg_press_color">#F5F5F4</color>
     <color name="color_accent_press">#1AFF9800</color>
 </resources>

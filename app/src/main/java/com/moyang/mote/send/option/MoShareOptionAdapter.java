@@ -1,4 +1,9 @@
-package com.moyang.mote.send;
+package com.moyang.mote.send.option;
+
+import static com.moyang.mote.commons.CommonConstants.GroupType.GROUP_TYPE_BOTTOM;
+import static com.moyang.mote.commons.CommonConstants.GroupType.GROUP_TYPE_MIDDLE;
+import static com.moyang.mote.commons.CommonConstants.GroupType.GROUP_TYPE_ONE;
+import static com.moyang.mote.commons.CommonConstants.GroupType.GROUP_TYPE_TOP;
 
 import android.content.Context;
 import android.content.res.TypedArray;
@@ -16,6 +21,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.moyang.mote.R;
+import com.moyang.mote.send.MoActionListener;
 import com.moyang.mote.utils.MoDataUtils;
 
 import org.apache.commons.collections4.CollectionUtils;
@@ -31,10 +37,7 @@ import java.util.stream.Collectors;
  */
 public class MoShareOptionAdapter extends RecyclerView.Adapter<MoShareOptionAdapter.OptionViewHolder> {
 
-    private static final int GROUP_TYPE_TOP = 1;
-    private static final int GROUP_TYPE_ONE = 0;
-    private static final int GROUP_TYPE_MIDDLE = 2;
-    private static final int GROUP_TYPE_BOTTOM = 3;
+
 
     private final List<MoGroupItem<MoShareOption>> mGroupList;
 

@@ -29,6 +29,7 @@ import com.moyang.mote.MoteApplication;
 import com.moyang.mote.R;
 import com.moyang.mote.commons.manager.MoActivityManager;
 import com.moyang.mote.db.modao.bean.NoteBean;
+import com.moyang.mote.send.app.MoAppInfo;
 import com.moyang.mote.utils.MoUtils;
 
 import java.io.File;

@@ -49,4 +49,5 @@
     <dimen name="item_card_height">64dp</dimen>
     <dimen name="spinner_item_height">24dp</dimen>
     <dimen name="dimen_folder_item_height">48dp</dimen>
+    <dimen name="list_item_radius">10dp</dimen>
 </resources>

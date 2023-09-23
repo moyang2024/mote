@@ -1,5 +1,10 @@
 package com.moyang.mote.db.modao.bean;
 
+import com.moyang.mote.db.modao.entity.EntityFolder;
+
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+
 /**
  * @Description: 文件夹视图渲染item数据
  * @author: moyang
@@ -17,5 +22,24 @@ public class FolderItem extends FolderBean {
             this.updateTime = bean.updateTime;
             this.deleted = bean.deleted;
         }
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof EntityFolder)) {
+            return false;
+        }
+        EntityFolder folder = (EntityFolder) o;
+        return new EqualsBuilder().append(id, folder.id)
+                .isEquals();
+    }
+
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(id).toHashCode();
     }
 }

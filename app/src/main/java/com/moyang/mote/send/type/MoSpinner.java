@@ -1,4 +1,4 @@
-package com.moyang.mote.send;
+package com.moyang.mote.send.type;
 
 import static com.moyang.mote.commons.CommonConstants.ShareType.TYPE_TXT;
 
