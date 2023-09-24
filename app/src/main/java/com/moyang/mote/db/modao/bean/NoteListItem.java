@@ -28,7 +28,7 @@ public class NoteListItem extends NoteBean {
             this.htmlContent = bean.htmlContent;
             this.plainText = bean.plainText;
             this.jsonContent = bean.jsonContent;
-            this.foldId = bean.foldId;
+            this.foldUuid = bean.foldUuid;
             this.foldName = bean.foldName;
             this.noteType = bean.noteType;
             this.sortIndex = bean.sortIndex;
@@ -108,7 +108,7 @@ public class NoteListItem extends NoteBean {
                 ", htmlContent='" + htmlContent + '\'' +
                 ", jsonContent='" + jsonContent + '\'' +
                 ", plainText='" + plainText + '\'' +
-                ", foldId=" + foldId +
+                ", foldUuid=" + foldUuid +
                 ", foldName='" + foldName + '\'' +
                 ", noteType='" + noteType + '\'' +
                 ", sortIndex=" + sortIndex +

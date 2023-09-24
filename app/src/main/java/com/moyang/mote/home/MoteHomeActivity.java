@@ -1,7 +1,13 @@
 package com.moyang.mote.home;
 
+import static com.moyang.commons.constant.Constants.IntentKey.FOLDER_NAME;
+import static com.moyang.commons.constant.Constants.IntentKey.FOLDER_UUID;
+
+import android.content.Context;
+import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 
 import androidx.annotation.NonNull;
@@ -19,6 +25,7 @@ import com.moyang.mote.utils.ScreenUtils;
  */
 public class MoteHomeActivity extends BaseActivity {
 
+    private static final String TAG = "MoteHomeActivity";
     private MoteHomeFragment mHomeFragment;
 
     private PerBrandFragment mBrandFragment;
@@ -26,6 +33,17 @@ public class MoteHomeActivity extends BaseActivity {
     private MoteEditFragment mEditFragment;
 
     MoBottomNavigationView mNavView;
+
+    public static void start(Context context, String folderUuid, String name) {
+        if (context == null) {
+            Log.d(TAG, "start: context is null");
+            return;
+        }
+        Intent intent = new Intent(context, MoteHomeActivity.class);
+        intent.putExtra(FOLDER_UUID, folderUuid);
+        intent.putExtra(FOLDER_NAME, name);
+        context.startActivity(intent);
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -86,6 +104,8 @@ public class MoteHomeActivity extends BaseActivity {
         if (mHomeFragment == null) {
             mHomeFragment = MoteHomeFragment.newInstance();
         }
+        final Intent intent = getIntent();
+        mHomeFragment.setArguments(intent.getExtras());
         FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
         transaction.replace(R.id.list_fragment_container, mHomeFragment);
         transaction.commit();

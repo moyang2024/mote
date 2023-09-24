@@ -12,6 +12,7 @@ public final class Constants {
         public static final String EDIT_STATUS = "editStatus";
         public static final String NEW_NOTE = "newNote";
         public static final String FOLDER_UUID = "folderUuid";
+        public static final String FOLDER_NAME = "folderName";
     }
 
     public static final class NoteEditStatus {

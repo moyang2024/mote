@@ -15,6 +15,8 @@ import com.moyang.mote.base.BaseFragment;
 import com.moyang.mote.databinding.FragmentMoteFolderBinding;
 import com.moyang.mote.db.modao.bean.FolderBean;
 import com.moyang.mote.db.modao.bean.FolderItem;
+import com.moyang.mote.home.MoteHomeActivity;
+import com.moyang.mote.utils.ScreenUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -88,8 +90,9 @@ public class MoteFolderFragment extends BaseFragment<FragmentMoteFolderBinding, 
     }
 
     private void onFolderItemClick(FolderListAdapter<FolderItem> folderListAdapter, FolderItem itemData, int position) {
-
-
+        if (!ScreenUtils.isPad(requireActivity())) {
+            MoteHomeActivity.start(requireActivity(), itemData.uuid, itemData.name);
+        }
     }
 
     private void addFolderListObserver(@NonNull FolderListAdapter<FolderItem> folderListAdapter) {
@@ -103,6 +106,11 @@ public class MoteFolderFragment extends BaseFragment<FragmentMoteFolderBinding, 
                 folderItemList.add(folderItem);
             }
             folderItemList = mViewModel.sortFolderList(folderItemList);
+            // 添加全部笔记
+            final FolderBean folderAll = FolderBean.buildDefaultFolderAll();
+            FolderItem folderItem = new FolderItem();
+            folderItem.syncFolder(folderAll);
+            folderItemList.add(0, folderItem);
             folderListAdapter.onItemDataChanged(folderItemList);
         });
     }

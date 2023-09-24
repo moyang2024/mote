@@ -4,6 +4,8 @@ import static android.content.pm.PackageManager.PERMISSION_GRANTED;
 import static com.moyang.commons.constant.Constants.ActivityResult.CODE_SELECT_PICTURE;
 import static com.moyang.commons.constant.Constants.ActivityResult.CODE_TAKE_PHOTO;
 import static com.moyang.commons.constant.Constants.IntentKey.EDIT_STATUS;
+import static com.moyang.commons.constant.Constants.IntentKey.FOLDER_NAME;
+import static com.moyang.commons.constant.Constants.IntentKey.FOLDER_UUID;
 import static com.moyang.commons.constant.Constants.IntentKey.NEW_NOTE;
 import static com.moyang.commons.constant.Constants.IntentKey.NOTE_UUID;
 import static com.moyang.commons.constant.Constants.NoteEditStatus.EDIT;
@@ -34,17 +36,6 @@ public class MoteEditActivity extends BaseActivity {
 
     private MoteEditFragment mEditFragment;
 
-    public static void start(Context context) {
-        if (context == null) {
-            Log.d(TAG, "start: context is null");
-            return;
-        }
-        Intent intent = new Intent(context, MoteEditActivity.class);
-        intent.putExtra(EDIT_STATUS, EDIT);
-        intent.putExtra(NEW_NOTE, true);
-        context.startActivity(intent);
-    }
-
     public static void start(Context context, String uuid) {
         if (context == null) {
             Log.d(TAG, "start: context is null");
@@ -53,6 +44,32 @@ public class MoteEditActivity extends BaseActivity {
         Intent intent = new Intent(context, MoteEditActivity.class);
         intent.putExtra(NOTE_UUID, uuid);
         intent.putExtra(EDIT_STATUS, SHOW_DETAIL);
+        context.startActivity(intent);
+    }
+
+    public static void start(Context context, String folderUuid, String folderName) {
+        if (context == null) {
+            Log.d(TAG, "start: context is null");
+            return;
+        }
+        Intent intent = new Intent(context, MoteEditActivity.class);
+        intent.putExtra(EDIT_STATUS, EDIT);
+        intent.putExtra(NEW_NOTE, true);
+        intent.putExtra(FOLDER_UUID, folderUuid);
+        intent.putExtra(FOLDER_NAME, folderName);
+        context.startActivity(intent);
+    }
+
+    public static void start(Context context, String uuid, String folderUuid, String folderName) {
+        if (context == null) {
+            Log.d(TAG, "start: context is null");
+            return;
+        }
+        Intent intent = new Intent(context, MoteEditActivity.class);
+        intent.putExtra(NOTE_UUID, uuid);
+        intent.putExtra(EDIT_STATUS, SHOW_DETAIL);
+        intent.putExtra(FOLDER_UUID, folderUuid);
+        intent.putExtra(FOLDER_NAME, folderName);
         context.startActivity(intent);
     }
 
@@ -67,6 +84,8 @@ public class MoteEditActivity extends BaseActivity {
         if (mEditFragment == null) {
             mEditFragment = MoteEditFragment.newInstance();
         }
+        final Intent intent = getIntent();
+        mEditFragment.setArguments(intent.getExtras());
         FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
         transaction.replace(R.id.edit_fragment_container, mEditFragment);
         transaction.commit();

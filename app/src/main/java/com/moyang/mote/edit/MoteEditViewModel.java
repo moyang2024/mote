@@ -1,10 +1,14 @@
 package com.moyang.mote.edit;
 
+import static com.moyang.mote.commons.FolderConstants.FOLDER_ALL_UUID;
+import static com.moyang.mote.commons.FolderConstants.FOLDER_MINE_UUID;
+
 import android.text.TextUtils;
 import android.util.Log;
 
 import com.moyang.commons.async.MoAsyncTask;
 import com.moyang.commons.async.ThreadManager;
+import com.moyang.mote.R;
 import com.moyang.mote.base.BaseViewModel;
 import com.moyang.mote.commons.manager.MoActivityManager;
 import com.moyang.mote.db.modao.bean.NoteBean;
@@ -28,6 +32,10 @@ public class MoteEditViewModel extends BaseViewModel {
     private IEditCallBack mEditCallBack;
 
     private String mNoteUuid = "";
+
+    private String mFolderUuid;
+
+    private String mFolderName;
 
     private boolean mIsAddNote = false;
 
@@ -61,6 +69,11 @@ public class MoteEditViewModel extends BaseViewModel {
     public void createNote() {
         mIsAddNote = true;
         this.mNoteUuid = MoUtils.getMoteUuid();
+    }
+
+    public void setFolderInfo(String folderUuid, String folderName) {
+        mFolderUuid = folderUuid;
+        mFolderName = folderName;
     }
 
     public void loadNoteByUuid(String noteUuid) {
@@ -120,8 +133,8 @@ public class MoteEditViewModel extends BaseViewModel {
             note.createNewNote();
         }
         note.uuid = mNoteUuid;
-        note.foldId = 0;
-        note.foldName = "全部笔记";
+        note.foldUuid = getFolderUuid();
+        note.foldName = getFolderName();
         note.noteType = "";
         note.title = noteBean.title;
         note.plainText = noteBean.plainText;
@@ -172,5 +185,19 @@ public class MoteEditViewModel extends BaseViewModel {
 
     public UndoRedoViewModel getUndoRedoViewModel() {
         return mUndoRedoViewModel;
+    }
+
+    public String getFolderUuid() {
+        if (TextUtils.isEmpty(mFolderUuid) || TextUtils.equals(mFolderUuid, FOLDER_ALL_UUID)) {
+            return FOLDER_MINE_UUID;
+        }
+        return mFolderUuid;
+    }
+
+    public String getFolderName() {
+        if (TextUtils.isEmpty(mFolderUuid) || TextUtils.equals(mFolderUuid, FOLDER_ALL_UUID)) {
+            return MoUtils.getString(R.string.default_folder_mine);
+        }
+        return mFolderName;
     }
 }

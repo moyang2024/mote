@@ -30,8 +30,8 @@ public class EntityNote {
     @ColumnInfo(name = "plain_text")
     public String plainText;
 
-    @ColumnInfo(name = "fold_id")
-    public long foldId;
+    @ColumnInfo(name = "fold_uuid")
+    public String foldUuid;
 
     @ColumnInfo(name = "fold_name")
     public String foldName;

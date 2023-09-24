@@ -19,6 +19,10 @@ public class FolderConstants {
 
     public static final String SP_KEY_FOLDER_INIT = "folder_init";
 
+    public static final String FOLDER_ALL_UUID = "FOLDER_00000000";
+
+    public static final String FOLDER_MINE_UUID = "FOLDER_11111111";
+
     @IntDef({TYPE_DEFAULT, TYPE_USER, TYPE_SMART, TYPE_RECENT_DELETE})
     //表示注解所存活的时间,在运行时,而不会存在. class 文件.
     @Retention(RetentionPolicy.SOURCE)

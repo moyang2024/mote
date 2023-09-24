@@ -2,6 +2,8 @@ package com.moyang.mote.db.modao.bean;
 
 import static com.moyang.commons.constant.DbConstant.NO;
 import static com.moyang.commons.constant.DbConstant.YES;
+import static com.moyang.mote.commons.FolderConstants.FOLDER_ALL_UUID;
+import static com.moyang.mote.commons.FolderConstants.FOLDER_MINE_UUID;
 import static com.moyang.mote.commons.FolderConstants.FolderType.TYPE_DEFAULT;
 
 import com.moyang.mote.R;
@@ -35,9 +37,12 @@ public class FolderBean extends EntityFolder {
     public void syncFolder(EntityFolder folder) {
         if (folder != null) {
             this.id = folder.id;
+            this.uuid = folder.uuid;
             this.name = folder.name;
             this.noteCount = folder.noteCount;
             this.color = folder.color;
+            this.type = folder.type;
+            this.sortIndex = folder.sortIndex;
             this.createTime = folder.createTime;
             this.updateTime = folder.updateTime;
             this.deleted = folder.deleted;
@@ -46,7 +51,8 @@ public class FolderBean extends EntityFolder {
 
     public static FolderBean buildDefaultFolderAll() {
         FolderBean allFolder = new FolderBean();
-        allFolder.id = 1;
+        allFolder.id = 0;
+        allFolder.uuid = FOLDER_ALL_UUID;
         allFolder.name = MoUtils.getString(R.string.default_folder_all);
         allFolder.noteCount = 0;
         allFolder.color = 0;
@@ -58,7 +64,8 @@ public class FolderBean extends EntityFolder {
 
     public static FolderBean buildDefaultFolderMine() {
         FolderBean myFolder = new FolderBean();
-        myFolder.id = 2;
+        myFolder.id = 1;
+        myFolder.uuid = FOLDER_MINE_UUID;
         myFolder.name = MoUtils.getString(R.string.default_folder_mine);
         myFolder.noteCount = 0;
         myFolder.color = 0;

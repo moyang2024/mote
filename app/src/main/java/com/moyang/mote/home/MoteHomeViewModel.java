@@ -1,10 +1,14 @@
 package com.moyang.mote.home;
 
+import static com.moyang.mote.commons.FolderConstants.FOLDER_ALL_UUID;
+
 import android.annotation.SuppressLint;
+import android.text.TextUtils;
 
 import androidx.lifecycle.LifecycleOwner;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.Observer;
 
 import com.moyang.commons.async.ThreadManager;
 import com.moyang.mote.R;
@@ -15,6 +19,7 @@ import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.db.modao.bean.NoteListItem;
 import com.moyang.mote.db.repository.NoteRepository;
 import com.moyang.mote.home.sort.MoSortComparator;
+import com.moyang.mote.utils.MoUtils;
 
 import java.util.List;
 import java.util.Locale;
@@ -29,7 +34,7 @@ public class MoteHomeViewModel extends BaseViewModel {
 
     private MutableLiveData<String> mSearchText;
 
-    private MutableLiveData<Long> mFolderId;
+    private MutableLiveData<String> mFolderUuid;
 
     private MutableLiveData<String> mFolderName;
 
@@ -48,9 +53,11 @@ public class MoteHomeViewModel extends BaseViewModel {
     public MoteHomeViewModel() {
         mHomeNoteList = new MutableLiveData<>();
         mNoteRepository = new NoteRepository();
+        mFolderUuid = new MutableLiveData<>(FOLDER_ALL_UUID);
+        mFolderName = new MutableLiveData<>(MoUtils.getString(R.string.default_folder_all));
         mStoreUrl = new MutableLiveData<>();
         mSelectedItem = new MutableLiveData<>();
-        mMultiSelectedState = new MutableLiveData<>();
+        mMultiSelectedState = new MutableLiveData<>(false);
         mListTitle = new ObservableData<>(getFolderName());
     }
 
@@ -78,7 +85,12 @@ public class MoteHomeViewModel extends BaseViewModel {
      * 查询数据
      */
     public void loadData() {
-        mHomeNoteList = (MutableLiveData<List<NoteBean>>) mNoteRepository.getNoteListByFolderId(0);
+        final String folderUuidValue = getFolderUuid();
+        if (TextUtils.equals(folderUuidValue, FOLDER_ALL_UUID)) {
+            mHomeNoteList = (MutableLiveData<List<NoteBean>>) mNoteRepository.getAllNote();
+            return;
+        }
+        mHomeNoteList = (MutableLiveData<List<NoteBean>>) mNoteRepository.getNoteListByFolderUuid(folderUuidValue);
     }
 
     /**
@@ -98,11 +110,19 @@ public class MoteHomeViewModel extends BaseViewModel {
     }
 
     public String getFolderName() {
-        return MoActivityManager.getInstance().getCurrentActivity().getString(R.string.default_my_note);
+        return mFolderName.getValue();
     }
 
-    public Long getFolderId() {
-        return mFolderId.getValue();
+    public String getFolderUuid() {
+        return mFolderUuid.getValue();
+    }
+
+    public void setFolderInfo(String folderUuid, String folderName) {
+        mFolderUuid.setValue(folderUuid);
+        mFolderName.setValue(folderName);
+        if (Boolean.FALSE.equals(mMultiSelectedState.getValue())) {
+            mListTitle.setObj(getFolderName());
+        }
     }
 
     public MutableLiveData<String> getStoreUrl() {
@@ -110,7 +130,15 @@ public class MoteHomeViewModel extends BaseViewModel {
     }
 
     public void initObserver(@NonNull LifecycleOwner viewLifecycleOwner) {
-
+        mFolderUuid.observe(viewLifecycleOwner, new Observer<String>() {
+            @Override
+            public void onChanged(String s) {
+                // 我们认为一定不是多选状态
+                if (Boolean.FALSE.equals(mMultiSelectedState.getValue())) {
+                    mListTitle.setObj(getFolderName());
+                }
+            }
+        });
     }
 
     public MutableLiveData<Boolean> getSelectedState() {

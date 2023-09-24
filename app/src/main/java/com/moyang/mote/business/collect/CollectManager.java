@@ -1,5 +1,7 @@
 package com.moyang.mote.business.collect;
 
+import static com.moyang.mote.commons.FolderConstants.FOLDER_MINE_UUID;
+
 import android.util.Log;
 
 import com.moyang.mote.MoteApplication;
@@ -47,7 +49,7 @@ public class CollectManager {
         // 新建笔记
         note.createNewNote();
         note.uuid = MoUtils.getMoteUuid();
-        note.foldId = 0;
+        note.foldUuid = FOLDER_MINE_UUID;
         note.foldName = "全部笔记";
         note.noteType = "";
         note.title = parseResult.getTitle();

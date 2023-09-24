@@ -27,12 +27,22 @@ public class NoteRepository {
 
     /**
      * 查询文件夹下所有文件
-     * @param folderId 文件夹ID
+     * @param folderUuid 文件夹UUID
      * @return 笔记列表展示信息
      */
-    public LiveData<List<NoteBean>> getNoteListByFolderId(long folderId) {
+    public LiveData<List<NoteBean>> getNoteListByFolderUuid(String folderUuid) {
         LiveData<List<EntityNote>> entityNoteList = AppDataBase.getInstance()
-                .noteDao().loadAllNotes(folderId);
+                .noteDao().loadAllNotes(folderUuid);
+        return Transformations.map(entityNoteList, this::entityNoteList2Bean);
+    }
+
+    /**
+     * 查询文件夹下所有文件
+     * @return 笔记列表展示信息
+     */
+    public LiveData<List<NoteBean>> getAllNote() {
+        LiveData<List<EntityNote>> entityNoteList = AppDataBase.getInstance()
+                .noteDao().loadAllNotes();
         return Transformations.map(entityNoteList, this::entityNoteList2Bean);
     }
 

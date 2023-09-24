@@ -29,7 +29,7 @@ public class NoteBean extends EntityNote {
             this.htmlContent = entityNote.htmlContent;
             this.plainText = entityNote.plainText;
             this.jsonContent = entityNote.jsonContent;
-            this.foldId = entityNote.foldId;
+            this.foldUuid = entityNote.foldUuid;
             this.foldName = entityNote.foldName;
             this.noteType = entityNote.noteType;
             this.sortIndex = entityNote.sortIndex;

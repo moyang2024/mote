@@ -1,9 +1,12 @@
 package com.moyang.mote.edit;
 
 import static com.moyang.commons.constant.Constants.IntentKey.EDIT_STATUS;
+import static com.moyang.commons.constant.Constants.IntentKey.FOLDER_NAME;
+import static com.moyang.commons.constant.Constants.IntentKey.FOLDER_UUID;
 import static com.moyang.commons.constant.Constants.IntentKey.NOTE_UUID;
 import static com.moyang.commons.constant.Constants.NoteEditStatus.EDIT;
 import static com.moyang.commons.constant.Constants.NoteEditStatus.SHOW_DETAIL;
+import static com.moyang.mote.commons.FolderConstants.FOLDER_ALL_UUID;
 import static com.moyang.mote.edit.image.ImageHelper.TAKE_PHOTO_TMP_FILENAME;
 import static com.moyang.mote.utils.MoUtils.MOTE_AUTHORITY;
 
@@ -11,6 +14,7 @@ import android.app.Activity;
 import android.content.ClipData;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
@@ -89,6 +93,15 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
         String noteUuid = activityIntent.getStringExtra(NOTE_UUID);
         mViewModel.setNoteUuid(noteUuid);
         mCurrentEditMode = activityIntent.getIntExtra(EDIT_STATUS, SHOW_DETAIL);
+    }
+
+    @Override
+    protected void handleArguments(Bundle args) {
+        super.handleArguments(args);
+        // 获取文件夹Uuid和文件夹名
+        String folderUuid = args.getString(FOLDER_UUID, FOLDER_ALL_UUID);
+        String folderName = args.getString(FOLDER_NAME, MoUtils.getString(R.string.default_folder_all));
+        mViewModel.setFolderInfo(folderUuid, folderName);
     }
 
     @Override

@@ -47,11 +47,18 @@ public interface NoteDao {
 
     /**
      * 查询所有笔记信息
-     * @param folderId 文件夹ID
+     * @param folderUuid 文件夹UUID
      * @return 笔记信息列表
      */
-    @Query("SELECT * FROM note where fold_id = :folderId and deleted = 0 order by update_time desc")
-    LiveData<List<EntityNote>> loadAllNotes(long folderId);
+    @Query("SELECT * FROM note where fold_uuid = :folderUuid and deleted = 0 order by update_time desc")
+    LiveData<List<EntityNote>> loadAllNotes(String folderUuid);
+
+    /**
+     * 查询所有笔记信息
+     * @return 笔记信息列表
+     */
+    @Query("SELECT * FROM note where deleted = 0 order by update_time desc")
+    LiveData<List<EntityNote>> loadAllNotes();
 
     /**
      * 根据ID查询一条笔记信息

@@ -15,6 +15,9 @@ public class EntityFolder {
     @PrimaryKey(autoGenerate = true)
     public long id;
 
+    @ColumnInfo(name = "uuid")
+    public String uuid;
+
     @ColumnInfo(name = "name")
     public String name;
 

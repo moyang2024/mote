@@ -64,8 +64,6 @@ public class MoteApplication extends Application {
     private void initDefaultFolder() {
         Log.i(TAG, "initDefaultFolder");
         ThreadManager.getInstance().execute(() -> {
-            final FolderBean folderAll = FolderBean.buildDefaultFolderAll();
-            AppDataBase.getInstance().folderDao().insertFolder(folderAll);
             final FolderBean folderMine = FolderBean.buildDefaultFolderMine();
             AppDataBase.getInstance().folderDao().insertFolder(folderMine);
         });

@@ -31,7 +31,7 @@ public abstract class AppDataBase extends RoomDatabase {
     /**
      * 更新为新的版本号
      */
-    public static final int DATABASE_VERSION = 4;
+    public static final int DATABASE_VERSION = 5;
 
     private static final String TAG = "AppDataBase";
 
@@ -56,6 +56,7 @@ public abstract class AppDataBase extends RoomDatabase {
     private static AppDataBase buildDataBase(Context context) {
         return Room.databaseBuilder(context, AppDataBase.class, DATABASE_NAME)
                 .addMigrations(MoMigration.MIGRATION_3_4)
+                .addMigrations(MoMigration.MIGRATION_4_5)
                 .addCallback(new Callback() {
                     @Override
                     public void onCreate(@NonNull SupportSQLiteDatabase db) {

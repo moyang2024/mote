@@ -15,8 +15,11 @@ public class FolderItem extends FolderBean {
     public void buildFromFolder(FolderBean bean) {
         if (bean != null) {
             this.id = bean.id;
+            this.uuid = bean.uuid;
             this.name = bean.name;
             this.noteCount = bean.noteCount;
+            this.type = bean.type;
+            this.sortIndex = bean.sortIndex;
             this.color = bean.color;
             this.createTime = bean.createTime;
             this.updateTime = bean.updateTime;
@@ -33,13 +36,13 @@ public class FolderItem extends FolderBean {
             return false;
         }
         EntityFolder folder = (EntityFolder) o;
-        return new EqualsBuilder().append(id, folder.id)
+        return new EqualsBuilder().append(uuid, folder.uuid)
                 .isEquals();
     }
 
     @Override
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
-                .append(id).toHashCode();
+                .append(uuid).toHashCode();
     }
 }
