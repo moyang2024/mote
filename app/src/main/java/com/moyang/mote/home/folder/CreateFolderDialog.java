@@ -2,9 +2,13 @@ package com.moyang.mote.home.folder;
 
 import android.content.Context;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.util.Log;
 import android.view.View;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.FrameLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 
@@ -21,23 +25,22 @@ import com.moyang.mote.ui.MoDialogUseCase;
  * @date: 2023/9/24 16:03
  */
 public class CreateFolderDialog extends BottomSheetDialog {
-
+    private static final String TAG = "CreateFolderDialog";
     private static final int FOLDER_PEEK_HEIGHT = 800;
+    private static final int TIME_DELAY = 200;
+
+    private TextView mBtnCancel;
+
+    private TextView mBtnDone;
 
     private MoClearEditText mEditText;
 
     private String mFolderName;
 
-    public CreateFolderDialog(@NonNull Context context) {
-        super(context);
-    }
+    private DialogClickListener mClickListener;
 
     public CreateFolderDialog(@NonNull Context context, int theme) {
         super(context, theme);
-    }
-
-    protected CreateFolderDialog(@NonNull Context context, boolean cancelable, OnCancelListener cancelListener) {
-        super(context, cancelable, cancelListener);
     }
 
     @Override
@@ -47,20 +50,63 @@ public class CreateFolderDialog extends BottomSheetDialog {
         // 基础设置
         MoDialogUseCase.settingDialogWindow(this.getWindow());
         mEditText = findViewById(R.id.folder_edit);
+        mBtnCancel = findViewById(R.id.btn_cancel);
+        mBtnDone = findViewById(R.id.btn_done);
         final BottomSheetBehavior<FrameLayout> behavior = getBehavior();
         initByBehavior(behavior);
-        initData();
+        init();
     }
 
-    private void initData() {
+    private void init() {
         if (mEditText != null) {
-            mEditText.setText(mFolderName);
+            mEditText.addTextChangedListener(new TextWatcher() {
+                @Override
+                public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                }
+
+                @Override
+                public void onTextChanged(CharSequence s, int start, int before, int count) {
+                }
+
+                @Override
+                public void afterTextChanged(Editable s) {
+                    mFolderName = s.toString();
+                }
+            });
+        }
+        if (mBtnCancel != null) {
+            mBtnCancel.setOnClickListener(v -> {
+                if (mClickListener != null) {
+                    mClickListener.onCancel();
+                }
+                this.dismiss();
+            });
+        }
+        if (mBtnDone != null) {
+            mBtnDone.setOnClickListener(v -> {
+                if (mClickListener != null) {
+                    mClickListener.onOk(mFolderName);
+                }
+                this.dismiss();
+            });
         }
     }
 
     @Override
-    protected void onStart() {
-        super.onStart();
+    public void show() {
+        super.show();
+        if (mEditText != null) {
+            mEditText.setText(mFolderName);
+            mEditText.requestFocus();
+            mEditText.selectAll();
+            mEditText.postDelayed(() -> {
+                if (getContext() != null) {
+                    InputMethodManager imm =
+                            (InputMethodManager) getContext().getSystemService(Context.INPUT_METHOD_SERVICE);
+                    imm.showSoftInput(mEditText, InputMethodManager.SHOW_IMPLICIT);
+                }
+            }, TIME_DELAY);
+        }
     }
 
     private void initByBehavior(@NonNull BottomSheetBehavior<FrameLayout> behavior) {
@@ -71,6 +117,7 @@ public class CreateFolderDialog extends BottomSheetDialog {
         behavior.addBottomSheetCallback(new BottomSheetBehavior.BottomSheetCallback() {
             @Override
             public void onStateChanged(@NonNull View bottomSheet, int newState) {
+                Log.i(TAG, "onStateChanged");
             }
 
             @Override
@@ -80,6 +127,7 @@ public class CreateFolderDialog extends BottomSheetDialog {
     }
 
     public void setClickListener(DialogClickListener dialogClickListener, String defaultName) {
+        this.mClickListener  = dialogClickListener;
         mFolderName = defaultName;
     }
 }

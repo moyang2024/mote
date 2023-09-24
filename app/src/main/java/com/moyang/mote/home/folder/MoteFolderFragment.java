@@ -82,13 +82,9 @@ public class MoteFolderFragment extends BaseFragment<FragmentMoteFolderBinding, 
                 String defaultNewFolderName = getNextDefaultFolder();
                 MoDialogUseCase.showCreateFolderDialog(getContext(), new DialogClickListener() {
                     @Override
-                    public void onOk() {
-                        DialogClickListener.super.onOk();
-                    }
-
-                    @Override
-                    public void onCancel() {
-                        DialogClickListener.super.onCancel();
+                    public void onOk(String result) {
+                        FolderBean folderBean = FolderBean.getNewFolder(result);
+                        mViewModel.createNewFolder(folderBean);
                     }
                 }, defaultNewFolderName);
             }

@@ -5,6 +5,7 @@ import static com.moyang.commons.constant.DbConstant.YES;
 import static com.moyang.mote.commons.FolderConstants.FOLDER_ALL_UUID;
 import static com.moyang.mote.commons.FolderConstants.FOLDER_MINE_UUID;
 import static com.moyang.mote.commons.FolderConstants.FolderType.TYPE_DEFAULT;
+import static com.moyang.mote.commons.FolderConstants.FolderType.TYPE_USER;
 
 import com.moyang.mote.R;
 import com.moyang.mote.db.modao.entity.EntityFolder;
@@ -16,6 +17,18 @@ import com.moyang.mote.utils.MoUtils;
  * @date: 2023/9/22 23:45
  */
 public class FolderBean extends EntityFolder {
+
+    public static FolderBean getNewFolder(String result) {
+        FolderBean folder = new FolderBean();
+        folder.uuid = MoUtils.getFolderUuid();
+        folder.name = result;
+        folder.noteCount = 0;
+        folder.color = 0;
+        folder.type = TYPE_USER;
+        folder.sortIndex = 0;
+        folder.createNewFolder();
+        return folder;
+    }
 
     public void markDeleteFolder() {
         this.updateTime = System.currentTimeMillis();

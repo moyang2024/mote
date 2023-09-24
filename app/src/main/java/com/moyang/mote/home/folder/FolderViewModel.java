@@ -3,6 +3,8 @@ package com.moyang.mote.home.folder;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
+import com.moyang.commons.async.MoAsyncTask;
+import com.moyang.commons.async.ThreadManager;
 import com.moyang.mote.base.BaseViewModel;
 import com.moyang.mote.db.modao.bean.FolderBean;
 import com.moyang.mote.db.modao.bean.FolderItem;
@@ -37,6 +39,15 @@ public class FolderViewModel extends BaseViewModel {
 
     public void loadData() {
         mFolderList = (MutableLiveData<List<FolderBean>>) mFolderRepository.getAllFolder();
+    }
+
+    public void createNewFolder(FolderBean folderBean) {
+        ThreadManager.getInstance().enqueue(new MoAsyncTask<FolderBean, Long>(folderBean) {
+            @Override
+            protected Long doInBackground(FolderBean folderBean) {
+               return mFolderRepository.insertOrReplaceFolder(folderBean);
+            }
+        });
     }
 
     public List<FolderItem> sortFolderList(List<FolderItem> folderItemList) {

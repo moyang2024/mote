@@ -24,7 +24,6 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clickable="true"
-            android:minHeight="@dimen/dimen_56"
             android:orientation="horizontal"
             android:paddingHorizontal="@dimen/dimen_8"
             android:paddingVertical="@dimen/dimen_10">

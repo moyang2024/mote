@@ -4,6 +4,7 @@ import static com.moyang.mote.commons.CommonConstants.GroupType.GROUP_TYPE_BOTTO
 import static com.moyang.mote.commons.CommonConstants.GroupType.GROUP_TYPE_MIDDLE;
 import static com.moyang.mote.commons.CommonConstants.GroupType.GROUP_TYPE_ONE;
 import static com.moyang.mote.commons.CommonConstants.GroupType.GROUP_TYPE_TOP;
+import static com.moyang.mote.commons.FolderConstants.FolderType.TYPE_USER;
 import static com.moyang.mote.commons.ItemConstants.ITEM_TYPE_INVALID;
 
 import android.content.Context;
@@ -15,7 +16,6 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
@@ -30,6 +30,7 @@ import com.moyang.mote.db.modao.bean.FolderBean;
 import com.moyang.mote.db.modao.bean.FolderItem;
 import com.moyang.mote.home.notelist.MoItemTouchCallBack;
 import com.moyang.mote.utils.MoDataUtils;
+import com.moyang.moui.widgets.SwipeInterface;
 import com.moyang.moui.widgets.SwipeItemLayout;
 
 import org.apache.commons.collections4.CollectionUtils;
@@ -43,7 +44,13 @@ import java.util.stream.Collectors;
  * @author: moyang
  * @date: 2023/9/23 0:11
  */
-public class FolderListAdapter<N extends FolderBean> extends CommonAdapter<FolderItem> implements MoItemTouchCallBack.OnItemTouchListener {
+public class FolderListAdapter<N extends FolderBean> extends CommonAdapter<FolderItem>
+        implements MoItemTouchCallBack.OnItemTouchListener, SwipeInterface {
+
+    private static final String TAG = "FolderListAdapter";
+
+    private SwipeItemLayout mSwipedItem;
+
     private Map<Integer, List<FolderItem>> mGroupMap;
 
     public FolderListAdapter(int defaultLayout, int brId) {
@@ -76,35 +83,42 @@ public class FolderListAdapter<N extends FolderBean> extends CommonAdapter<Folde
         super.onBindViewHolder(commonViewHolder, position);
         if (commonViewHolder instanceof MoFolderViewHolder) {
             final FolderItemView folderItemView = (FolderItemView) commonViewHolder.getBindItemView();
-            setGroupBackground(folderItemView.getFolderItem(), position);
+            setGroupBackground(folderItemView, position);
+            SwipeItemLayout swipeLayout = folderItemView.getSwipeItemLayout();
+            if (swipeLayout != null) {
+                swipeLayout.setEnableSwipe(getItemViewType(position) == TYPE_USER);
+                swipeLayout.setSwipeListener(this);
+            }
         }
     }
 
-    private void setGroupBackground(LinearLayout itemView, int position) {
+    private void setGroupBackground(final FolderItemView itemView, int position) {
+        LinearLayout folderItemView = itemView.getFolderItem();
+        final View root = itemView.getRoot();
         final int groupType = getGroupType(position);
-        itemView.setTag(groupType);
+        folderItemView.setTag(groupType);
         switch (groupType) {
             case GROUP_TYPE_TOP:
-                final FrameLayout.LayoutParams params1 = (FrameLayout.LayoutParams) itemView.getLayoutParams();
-                params1.topMargin = itemView.getContext().getResources().getDimensionPixelSize(R.dimen.dimen_6);
-                itemView.setLayoutParams(params1);
-                itemView.setBackgroundResource(R.drawable.selector_group_item_top);
+                final RecyclerView.LayoutParams params1 = (RecyclerView.LayoutParams) root.getLayoutParams();
+                params1.topMargin = root.getContext().getResources().getDimensionPixelSize(R.dimen.dimen_6);
+                root.setLayoutParams(params1);
+                folderItemView.setBackgroundResource(R.drawable.selector_group_item_top);
                 break;
             case GROUP_TYPE_MIDDLE:
-                itemView.setBackgroundResource(R.drawable.selector_group_item_middle);
+                folderItemView.setBackgroundResource(R.drawable.selector_group_item_middle);
                 break;
             case GROUP_TYPE_BOTTOM:
-                final FrameLayout.LayoutParams params2 = (FrameLayout.LayoutParams) itemView.getLayoutParams();
-                params2.bottomMargin = itemView.getContext().getResources().getDimensionPixelSize(R.dimen.dimen_6);
-                itemView.setLayoutParams(params2);
-                itemView.setBackgroundResource(R.drawable.selector_group_item_bottom);
+                final RecyclerView.LayoutParams params2 = (RecyclerView.LayoutParams) root.getLayoutParams();
+                params2.bottomMargin = root.getContext().getResources().getDimensionPixelSize(R.dimen.dimen_6);
+                root.setLayoutParams(params2);
+                folderItemView.setBackgroundResource(R.drawable.selector_group_item_bottom);
                 break;
             default:
-                final FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) itemView.getLayoutParams();
-                params.bottomMargin = itemView.getContext().getResources().getDimensionPixelSize(R.dimen.dimen_6);
-                params.topMargin = itemView.getContext().getResources().getDimensionPixelSize(R.dimen.dimen_6);
-                itemView.setLayoutParams(params);
-                itemView.setBackgroundResource(R.drawable.selector_group_item_one);
+                final RecyclerView.LayoutParams params = (RecyclerView.LayoutParams) root.getLayoutParams();
+                params.bottomMargin = root.getContext().getResources().getDimensionPixelSize(R.dimen.dimen_6);
+                params.topMargin = root.getContext().getResources().getDimensionPixelSize(R.dimen.dimen_6);
+                root.setLayoutParams(params);
+                folderItemView.setBackgroundResource(R.drawable.selector_group_item_one);
                 break;
 
         }
@@ -140,8 +154,8 @@ public class FolderListAdapter<N extends FolderBean> extends CommonAdapter<Folde
 
     @Override
     public void onItemDataChanged(List<FolderItem> newItemData) {
-        super.onItemDataChanged(newItemData);
         buildGroup(newItemData);
+        super.onItemDataChanged(newItemData);
     }
 
     private void buildGroup(@NonNull List<FolderItem> newItemData) {
@@ -149,6 +163,34 @@ public class FolderListAdapter<N extends FolderBean> extends CommonAdapter<Folde
             return;
         }
         mGroupMap = newItemData.stream().collect(Collectors.groupingBy(item -> item.type));
+    }
+
+    @Override
+    public void swipeToOpen(SwipeItemLayout swipeItemLayout, boolean isLeft) {
+        Log.i(TAG, "swipeToOpen " + isLeft);
+        if (mSwipedItem != null) {
+            mSwipedItem.smoothCloseMenu();
+        }
+        mSwipedItem = swipeItemLayout;
+    }
+
+    @Override
+    public void swipeToClose(SwipeItemLayout swipeItemLayout) {
+        if (mSwipedItem == swipeItemLayout) {
+            mSwipedItem = null;
+        }
+    }
+
+    @Override
+    public boolean hasSwipedItem() {
+        return mSwipedItem != null;
+    }
+
+    @Override
+    public void closeSwipedItem() {
+        if (mSwipedItem != null) {
+            mSwipedItem.smoothCloseMenu();
+        }
     }
 
     public static class MoFolderViewHolder extends CommonViewHolder{

@@ -16,4 +16,10 @@ public interface DialogClickListener {
      * cancel
      */
     default void onCancel() {}
+
+    /**
+     * OK
+     * @param result 结果
+     */
+    default void onOk(String result) {}
 }

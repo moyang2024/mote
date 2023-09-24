@@ -104,7 +104,7 @@ public class MoUtils {
                 Log.e(TAG, "showSoftInput focusView is null.");
                 return;
             }
-            imm.showSoftInput(focusView, InputMethodManager.SHOW_FORCED);
+            imm.showSoftInput(focusView, InputMethodManager.SHOW_IMPLICIT);
         }
 
     }

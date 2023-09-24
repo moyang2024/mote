@@ -59,8 +59,6 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:focusable="true"
-            android:focusedByDefault="true"
-            android:focusableInTouchMode="true"
             android:imeOptions="actionDone"
             android:inputType="text"
             android:paddingStart="@dimen/mo_card_padding"
