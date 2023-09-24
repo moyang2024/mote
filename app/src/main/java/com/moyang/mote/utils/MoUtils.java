@@ -2,6 +2,7 @@ package com.moyang.mote.utils;
 
 import android.app.Activity;
 import android.content.Context;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.text.TextUtils;
 import android.text.format.DateUtils;
@@ -12,7 +13,9 @@ import android.view.inputmethod.InputMethodManager;
 import android.webkit.URLUtil;
 import android.widget.Toast;
 
+import androidx.annotation.DrawableRes;
 import androidx.annotation.StringRes;
+import androidx.appcompat.content.res.AppCompatResources;
 
 import com.moyang.mote.MoteApplication;
 import com.moyang.mote.R;
@@ -40,6 +43,8 @@ public class MoUtils {
     private static final String TAG = "MoUtils";
 
     private static final String SEPARATOR = "-";
+
+    private static final String FOLDER_NAME_PRE = "folder";
 
     private static final String NOTE_NAME_PRE = "mote";
 
@@ -109,6 +114,13 @@ public class MoUtils {
         String[] uuids = fullUuid.toString().split(SEPARATOR);
         // 笔记的uuid格式为 mote-[时间戳]-[8位uuid]
         return NOTE_NAME_PRE + SEPARATOR + System.currentTimeMillis() + SEPARATOR + uuids[0];
+    }
+
+    public static String getFolderUuid() {
+        UUID fullUuid = UUID.randomUUID();
+        String[] uuids = fullUuid.toString().split(SEPARATOR);
+        // 笔记的uuid格式为 mote-[时间戳]-[8位uuid]
+        return FOLDER_NAME_PRE + SEPARATOR + System.currentTimeMillis() + SEPARATOR + uuids[0];
     }
 
     public static String getOneImageName() {
@@ -191,5 +203,9 @@ public class MoUtils {
 
     public static String getString(@StringRes int strId) {
         return MoteApplication.getContext().getString(strId);
+    }
+
+    public static Drawable getDrawable(@DrawableRes int resId) {
+        return AppCompatResources.getDrawable(MoteApplication.getContext(), resId);
     }
 }

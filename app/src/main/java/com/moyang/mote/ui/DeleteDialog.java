@@ -4,8 +4,6 @@ import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.os.Bundle;
-import android.view.Window;
-import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.TextView;
 
@@ -35,14 +33,7 @@ public class DeleteDialog extends AlertDialog {
         this.btnCancel = findViewById(R.id.dialog_cancel);
         this.tipText = findViewById(R.id.delete_item_tips);
         initView();
-        Window window = this.getWindow();
-        if (window != null) {
-            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-            //设置dialog在界面中的属性
-            window.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT);
-            //背景全透明
-            window.setDimAmount(0f);
-        }
+        MoDialogUseCase.settingDialogWindow(this.getWindow());
     }
 
     public void setClickListener(DialogClickListener clickListener, int size) {

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/bottom_sheet_height_min"
+    android:orientation="vertical"
+    android:background="@drawable/shape_sheet_dialog_bg">
+
+    <ImageView
+        android:id="@+id/bottom_sheet_icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/ic_dropup_flat"
+        android:rotation="180"
+        android:contentDescription="@string/drop" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_48"
+        android:layout_marginHorizontal="@dimen/dimen_12"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btn_cancel"
+            android:layout_width="@dimen/dimen_54"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:clickable="true"
+            android:textColor="@color/text_color_selector"
+            android:text="@string/cancel">
+        </TextView>
+        <TextView
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="match_parent"
+            android:text="@string/add_new_folder"
+            android:textColor="@color/color_black"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:textSize="@dimen/dimen_16sp">
+        </TextView>
+        <TextView
+            android:id="@+id/btn_done"
+            android:layout_width="@dimen/dimen_54"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:clickable="true"
+            android:textColor="@color/text_color_selector"
+            android:text="@string/done">
+        </TextView>
+    </LinearLayout>
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dimen_48"
+        android:layout_marginHorizontal="@dimen/dimen_12">
+        <com.moyang.mote.ui.MoClearEditText
+            android:id="@+id/folder_edit"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:focusable="true"
+            android:focusedByDefault="true"
+            android:focusableInTouchMode="true"
+            android:imeOptions="actionDone"
+            android:inputType="text"
+            android:paddingStart="@dimen/mo_card_padding"
+            android:paddingEnd="@dimen/mo_card_padding"
+            android:singleLine="true"
+            android:textSize="14sp"
+            android:background="@drawable/edit_text_radius">
+        </com.moyang.mote.ui.MoClearEditText>
+    </FrameLayout>
+
+</LinearLayout>

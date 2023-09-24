@@ -9,8 +9,6 @@ import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.View;
-import android.view.Window;
-import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -34,6 +32,7 @@ import com.moyang.mote.send.option.MoShareOption;
 import com.moyang.mote.send.option.MoShareOptionAdapter;
 import com.moyang.mote.send.type.MoSpinner;
 import com.moyang.mote.ui.DialogClickListener;
+import com.moyang.mote.ui.MoDialogUseCase;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -69,15 +68,9 @@ public class MoBottomSheetDialog extends BottomSheetDialog {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-       setContentView(R.layout.dialog_bottom_sheet_share);
-        Window window = this.getWindow();
-        if (window != null) {
-            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-            //设置dialog在界面中的属性
-            window.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT);
-            //背景全透明
-            window.setDimAmount(0f);
-        }
+        setContentView(R.layout.dialog_bottom_sheet_share);
+        // 基础设置
+        MoDialogUseCase.settingDialogWindow(this.getWindow());
         mIcon = findViewById(R.id.share_icon);
         mSpinner = findViewById(R.id.share_type_spinner);
         mNoteTitleView = findViewById(R.id.share_mote_title);

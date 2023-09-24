@@ -16,6 +16,9 @@ import com.moyang.mote.databinding.FragmentMoteFolderBinding;
 import com.moyang.mote.db.modao.bean.FolderBean;
 import com.moyang.mote.db.modao.bean.FolderItem;
 import com.moyang.mote.home.MoteHomeActivity;
+import com.moyang.mote.ui.DialogClickListener;
+import com.moyang.mote.ui.MoDialogUseCase;
+import com.moyang.mote.utils.MoUtils;
 import com.moyang.mote.utils.ScreenUtils;
 
 import java.util.ArrayList;
@@ -69,6 +72,31 @@ public class MoteFolderFragment extends BaseFragment<FragmentMoteFolderBinding, 
         });
         mViewModel.loadData();
         initRecyclerView();
+        initClickEvent();
+    }
+
+    private void initClickEvent() {
+        mDataBinding.newFolder.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String defaultNewFolderName = getNextDefaultFolder();
+                MoDialogUseCase.showCreateFolderDialog(getContext(), new DialogClickListener() {
+                    @Override
+                    public void onOk() {
+                        DialogClickListener.super.onOk();
+                    }
+
+                    @Override
+                    public void onCancel() {
+                        DialogClickListener.super.onCancel();
+                    }
+                }, defaultNewFolderName);
+            }
+        });
+    }
+
+    private String getNextDefaultFolder() {
+        return MoUtils.getString(R.string.add_new_folder);
     }
 
     private void initRecyclerView() {
@@ -78,6 +106,7 @@ public class MoteFolderFragment extends BaseFragment<FragmentMoteFolderBinding, 
             public void addListener(View root, FolderItem itemData, int position) {
                 final LinearLayout linearLayout = root.findViewById(R.id.folder_item);
                 linearLayout.setOnClickListener(v -> onFolderItemClick(this, itemData, position));
+                linearLayout.setOnLongClickListener(v -> true);
             }
         };
         mDataBinding.recyclerNoteList.setAdapter(folderListAdapter);

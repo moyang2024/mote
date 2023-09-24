@@ -37,9 +37,9 @@ import com.moyang.mote.edit.MoteEditActivity;
 import com.moyang.mote.home.folder.MoteFolderActivity;
 import com.moyang.mote.home.notelist.MoteListAdapter;
 import com.moyang.mote.home.notelist.MoteListRxManager;
-import com.moyang.mote.home.notelist.NoteOptionUseCase;
 import com.moyang.mote.home.notelist.select.MoBottomMenuBar;
 import com.moyang.mote.ui.DialogClickListener;
+import com.moyang.mote.ui.MoDialogUseCase;
 import com.moyang.mote.ui.main.MoCoordinatorToolBar;
 import com.moyang.mote.utils.ClipBoardUtils;
 import com.moyang.mote.utils.MoUtils;
@@ -250,7 +250,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
     private void onNoteItemSwipeMenuClick(SwipeItemLayout listItemContainer,@NonNull NoteListItem itemData) {
         ImageView delete = listItemContainer.findViewById(R.id.delete_note_item);
         delete.setOnClickListener(listener -> {
-            NoteOptionUseCase.showDeleteDialog(getContext(), new DialogClickListener() {
+            MoDialogUseCase.showDeleteDialog(getContext(), new DialogClickListener() {
                 @Override
                 public void onOk() {
                     listItemContainer.smoothCloseMenu();
@@ -266,7 +266,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
         });
         ImageView share = listItemContainer.findViewById(R.id.share_note_item);
         share.setOnClickListener(listener -> {
-            NoteOptionUseCase.showShareDialog(getContext(), itemData, new DialogClickListener() {
+            MoDialogUseCase.showShareDialog(getContext(), itemData, new DialogClickListener() {
                 @Override
                 public void onOk() {
                     listItemContainer.smoothCloseMenu();
@@ -425,7 +425,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
             noteListItemList = mViewModel.sortNoteList(noteListItemList);
             moteListAdapter.onItemDataChanged(noteListItemList);
             MutableLiveData<NoteBean> selectedItem = mViewModel.getSelectedItem();
-            if (selectedItem.getValue() == null) {
+            if (selectedItem.getValue() == null && CollectionUtils.isNotEmpty(list)) {
                 selectedItem.setValue(CollectionUtils.isEmpty(list) ? null : list.get(0));
             }
             // addSwipeListener(commonAdapter, list);

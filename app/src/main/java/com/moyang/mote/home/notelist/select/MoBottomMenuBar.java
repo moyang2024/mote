@@ -14,7 +14,7 @@ import com.moyang.mote.R;
 import com.moyang.mote.databinding.MoListBottomMenuBinding;
 import com.moyang.mote.db.modao.bean.NoteListItem;
 import com.moyang.mote.home.notelist.MoteListRxManager;
-import com.moyang.mote.home.notelist.NoteOptionUseCase;
+import com.moyang.mote.ui.MoDialogUseCase;
 import com.moyang.mote.ui.DialogClickListener;
 import com.moyang.mote.utils.MoDataUtils;
 
@@ -97,7 +97,7 @@ public class MoBottomMenuBar extends LinearLayout {
             Iterator<NoteListItem> it = selectedSet.iterator();
             if(it.hasNext()) {
                 final NoteListItem item = it.next();
-                NoteOptionUseCase.showShareDialog(getContext(), item, new DialogClickListener() {
+                MoDialogUseCase.showShareDialog(getContext(), item, new DialogClickListener() {
                     @Override
                     public void onOk() {
                         bottomMenuListener.quitSelect();
@@ -110,7 +110,7 @@ public class MoBottomMenuBar extends LinearLayout {
         } : null);
         mBinding.listMenuDelete.setOnClickListener(checkState ? v -> {
             final HashSet<NoteListItem> selectedSet = this.mSelectedSet;
-            NoteOptionUseCase.showDeleteDialog(getContext(), new DialogClickListener() {
+            MoDialogUseCase.showDeleteDialog(getContext(), new DialogClickListener() {
                 @Override
                 public void onOk() {
                     // 删除数据
