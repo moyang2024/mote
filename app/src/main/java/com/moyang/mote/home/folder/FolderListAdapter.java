@@ -51,6 +51,8 @@ public class FolderListAdapter<N extends FolderBean> extends CommonAdapter<Folde
 
     private SwipeItemLayout mSwipedItem;
 
+    private int mSwipedGroupType = GROUP_TYPE_ONE;
+
     private Map<Integer, List<FolderItem>> mGroupMap;
 
     public FolderListAdapter(int defaultLayout, int brId) {
@@ -105,6 +107,10 @@ public class FolderListAdapter<N extends FolderBean> extends CommonAdapter<Folde
                 folderItemView.setBackgroundResource(R.drawable.selector_group_item_top);
                 break;
             case GROUP_TYPE_MIDDLE:
+                final RecyclerView.LayoutParams params3 = (RecyclerView.LayoutParams) root.getLayoutParams();
+                params3.topMargin = 0;
+                params3.bottomMargin = 0;
+                root.setLayoutParams(params3);
                 folderItemView.setBackgroundResource(R.drawable.selector_group_item_middle);
                 break;
             case GROUP_TYPE_BOTTOM:
@@ -171,11 +177,32 @@ public class FolderListAdapter<N extends FolderBean> extends CommonAdapter<Folde
         if (mSwipedItem != null) {
             mSwipedItem.smoothCloseMenu();
         }
+        LinearLayout layout = swipeItemLayout.findViewById(R.id.folder_item);
+        layout.setBackgroundResource(R.drawable.shape_group_item_swiped);
+        final Object tag = layout.getTag();
+        if (tag instanceof Integer) {
+            mSwipedGroupType = (int)tag;
+        }
         mSwipedItem = swipeItemLayout;
     }
 
     @Override
     public void swipeToClose(SwipeItemLayout swipeItemLayout) {
+        LinearLayout layout = swipeItemLayout.findViewById(R.id.folder_item);
+        switch (mSwipedGroupType) {
+            case GROUP_TYPE_TOP:
+                layout.setBackgroundResource(R.drawable.shape_group_item_top);
+                break;
+            case GROUP_TYPE_ONE:
+                layout.setBackgroundResource(R.drawable.shape_group_item_one);
+                break;
+            case GROUP_TYPE_BOTTOM:
+                layout.setBackgroundResource(R.drawable.shape_group_item_bottom);
+                break;
+            default:
+                layout.setBackgroundResource(R.drawable.shape_group_item_middle);
+                break;
+        }
         if (mSwipedItem == swipeItemLayout) {
             mSwipedItem = null;
         }

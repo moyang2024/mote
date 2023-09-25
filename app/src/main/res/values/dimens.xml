@@ -48,7 +48,7 @@
     <dimen name="radius_default">8dp</dimen>
     <dimen name="item_card_height">64dp</dimen>
     <dimen name="spinner_item_height">24dp</dimen>
-    <dimen name="dimen_folder_item_height">48dp</dimen>
+    <dimen name="dimen_folder_item_height">42dp</dimen>
     <dimen name="list_item_radius">10dp</dimen>
     <dimen name="bottom_sheet_height_min">540dp</dimen>
 </resources>

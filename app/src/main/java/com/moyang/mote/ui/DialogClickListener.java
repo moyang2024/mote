@@ -22,4 +22,11 @@ public interface DialogClickListener {
      * @param result 结果
      */
     default void onOk(String result) {}
+
+    /**
+     * 检查是否有重复名字
+     * @param newName newName
+     * @return 是否重复
+     */
+    default boolean checkDuplicate(String newName) { return false;}
 }

@@ -1,10 +1,12 @@
 package com.moyang.mote.home.folder;
 
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
+import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -23,6 +25,10 @@ import com.moyang.mote.utils.ScreenUtils;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /**
  * @Description:
@@ -86,13 +92,47 @@ public class MoteFolderFragment extends BaseFragment<FragmentMoteFolderBinding, 
                         FolderBean folderBean = FolderBean.getNewFolder(result);
                         mViewModel.createNewFolder(folderBean);
                     }
+
+                    @Override
+                    public boolean checkDuplicate(String newName) {
+                        final LiveData<List<FolderBean>> listLiveData = mViewModel.getFolderList();
+                        if (listLiveData == null || listLiveData.getValue() == null) {
+                            return false;
+                        }
+                        final List<FolderBean> list = listLiveData.getValue();
+                        return list.stream().filter(item -> TextUtils.equals(item.name, newName)).findAny().orElse(null) != null;
+                    }
                 }, defaultNewFolderName);
             }
         });
     }
 
     private String getNextDefaultFolder() {
-        return MoUtils.getString(R.string.add_new_folder);
+        final String defaultFolder = MoUtils.getString(R.string.add_new_folder);
+        final LiveData<List<FolderBean>> listLiveData = mViewModel.getFolderList();
+        if (listLiveData == null || listLiveData.getValue() == null) {
+            return defaultFolder;
+        }
+        final List<FolderBean> list = listLiveData.getValue();
+        String regex = "(?<="+ defaultFolder +")\\d";
+        Pattern pat = Pattern.compile(regex);
+        final Set<Integer> integerSet = list.stream().map(item -> {
+            final Matcher matcher = pat.matcher(item.name);
+            if (matcher.find()) {
+                final String group = matcher.group();
+                return Integer.parseInt(group);
+            } else if (TextUtils.equals(defaultFolder, item.name)) {
+                return 0;
+            } else {
+                return -1;
+            }
+        }).collect(Collectors.toSet());
+        String folderName;
+        int index = 0;
+        do {
+            folderName = defaultFolder + index;
+        } while (integerSet.contains(index++));
+        return folderName;
     }
 
     private void initRecyclerView() {

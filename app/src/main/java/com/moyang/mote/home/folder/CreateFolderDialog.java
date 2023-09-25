@@ -9,6 +9,7 @@ import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.FrameLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 
@@ -84,6 +85,10 @@ public class CreateFolderDialog extends BottomSheetDialog {
         }
         if (mBtnDone != null) {
             mBtnDone.setOnClickListener(v -> {
+                if (mClickListener != null && mClickListener.checkDuplicate(mFolderName)) {
+                    Toast.makeText(getContext(), R.string.duplicate_name_tips, Toast.LENGTH_LONG).show();
+                    return;
+                }
                 if (mClickListener != null) {
                     mClickListener.onOk(mFolderName);
                 }
