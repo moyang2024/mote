@@ -127,10 +127,12 @@ public class MoteFolderFragment extends BaseFragment<FragmentMoteFolderBinding, 
                 return -1;
             }
         }).collect(Collectors.toSet());
-        String folderName;
+        String folderName = defaultFolder;
         int index = 0;
         do {
-            folderName = defaultFolder + index;
+            if (index != 0) {
+                folderName = defaultFolder + index;
+            }
         } while (integerSet.contains(index++));
         return folderName;
     }
