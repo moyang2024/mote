@@ -34,6 +34,13 @@ public interface FolderDao {
     public LiveData<List<EntityFolder>> loadAllActiveFolder();
 
     /**
+     * 查询文件夹里最大sortIndex
+     * @return sortIndex
+     */
+    @Query("SELECT sort_index FROM folder order by sort_index desc limit 1 ")
+    public int loadLastSortIndexFolder();
+
+    /**
      * 插入文件夹信息
      * @param folder 文件夹信息
      * @return folderId 文件夹ID

@@ -27,10 +27,6 @@ public class FolderItem extends FolderBean {
         }
     }
 
-    public int getSortIndex() {
-        return this.sortIndex;
-    }
-
     @Override
     public boolean equals(Object o) {
         if (this == o) {

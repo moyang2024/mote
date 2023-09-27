@@ -13,6 +13,7 @@ import com.moyang.mote.db.modao.bean.FolderBean;
 import com.moyang.mote.db.modao.bean.FolderItem;
 import com.moyang.mote.db.modao.entity.EntityFolder;
 import com.moyang.mote.db.modao.entity.EntityNote;
+import com.moyang.mote.home.folder.FolderCompare;
 import com.moyang.mote.utils.MoDataUtils;
 
 import org.apache.commons.collections4.CollectionUtils;
@@ -78,8 +79,9 @@ public class CombineMediatorLiveData <T> extends MediatorLiveData<List<FolderBea
             folderBean.syncFolder(folder, noteCount);
             folderBeanList.add(folderBean);
         }
-        return folderBeanList;
+        return folderBeanList.stream().sorted(new FolderCompare(null)).collect(Collectors.toList());
     }
+
 
     private List<FolderBean> addConfigFolder(@NonNull List<FolderBean> beanList, Map<Integer, List<EntityNote>> listMap) {
         final List<EntityNote> deletedNotes = listMap == null ? null : listMap.get(YES);

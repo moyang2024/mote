@@ -22,6 +22,10 @@ public class FolderBean extends EntityFolder {
 
     public int noteCount;
 
+    public int getSortIndex() {
+        return this.sortIndex;
+    }
+
     public static FolderBean getNewFolder(String result) {
         FolderBean folder = new FolderBean();
         folder.uuid = MoUtils.getFolderUuid();

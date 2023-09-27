@@ -173,7 +173,6 @@ public class MoteFolderFragment extends BaseFragment<FragmentMoteFolderBinding, 
                 folderItem.buildFromFolder(listItem);
                 folderItemList.add(folderItem);
             }
-            folderItemList = mViewModel.sortFolderList(folderItemList);
             folderListAdapter.onItemDataChanged(folderItemList);
         });
     }

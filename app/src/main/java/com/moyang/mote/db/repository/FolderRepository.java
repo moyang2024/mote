@@ -40,6 +40,8 @@ public class FolderRepository {
      */
     public long insertOrReplaceFolder(FolderBean folderBean) {
         final FolderDao folderDao = AppDataBase.getInstance().folderDao();
+        final int sortIndex = folderDao.loadLastSortIndexFolder();
+        folderBean.sortIndex = sortIndex + 1;
         return folderDao.insertFolder(folderBean);
     }
 }

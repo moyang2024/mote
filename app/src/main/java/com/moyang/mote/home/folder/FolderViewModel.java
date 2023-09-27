@@ -7,7 +7,6 @@ import com.moyang.commons.async.ThreadManager;
 import com.moyang.mote.base.BaseViewModel;
 import com.moyang.mote.db.modao.CombineMediatorLiveData;
 import com.moyang.mote.db.modao.bean.FolderBean;
-import com.moyang.mote.db.modao.bean.FolderItem;
 import com.moyang.mote.db.repository.FolderRepository;
 
 import java.util.List;
@@ -50,8 +49,4 @@ public class FolderViewModel extends BaseViewModel {
         });
     }
 
-    public List<FolderItem> sortFolderList(List<FolderItem> folderItemList) {
-        // return folderItemList.stream().sorted(new FolderCompare(null)).collect(Collectors.toList());
-        return folderItemList;
-    }
 }
