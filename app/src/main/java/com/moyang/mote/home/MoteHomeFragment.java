@@ -5,7 +5,7 @@ import static com.moyang.commons.constant.Constants.IntentKey.FOLDER_UUID;
 import static com.moyang.mote.commons.FolderConstants.FOLDER_ALL_UUID;
 import static com.moyang.mote.commons.ItemConstants.ITEM_TYPE_STORE;
 
-import android.content.Context;
+import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -38,7 +38,7 @@ import com.moyang.mote.home.folder.MoteFolderActivity;
 import com.moyang.mote.home.notelist.MoteListAdapter;
 import com.moyang.mote.home.notelist.MoteListRxManager;
 import com.moyang.mote.home.notelist.select.MoBottomMenuBar;
-import com.moyang.mote.ui.DialogClickListener;
+import com.moyang.mote.ui.DialogDataListener;
 import com.moyang.mote.ui.MoDialogUseCase;
 import com.moyang.mote.ui.main.MoCoordinatorToolBar;
 import com.moyang.mote.utils.ClipBoardUtils;
@@ -48,6 +48,7 @@ import com.moyang.moui.widgets.SwipeItemLayout;
 
 import org.apache.commons.collections4.CollectionUtils;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -81,7 +82,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
     @Override
     protected void initViewModel() {
         mViewModel = new ViewModelProvider(this).get(MoteHomeViewModel.class);
-        mProxyClick = new ProxyClick(getContext());
+        mProxyClick = new ProxyClick(requireActivity());
     }
 
     @Override
@@ -250,7 +251,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
     private void onNoteItemSwipeMenuClick(SwipeItemLayout listItemContainer,@NonNull NoteListItem itemData) {
         ImageView delete = listItemContainer.findViewById(R.id.delete_note_item);
         delete.setOnClickListener(listener -> {
-            MoDialogUseCase.showDeleteDialog(getContext(), new DialogClickListener() {
+            MoDialogUseCase.showConfirmDialog(getContext(), new DialogDataListener() {
                 @Override
                 public void onOk() {
                     listItemContainer.smoothCloseMenu();
@@ -262,11 +263,16 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
                 public void onCancel() {
                     listItemContainer.smoothCloseMenu();
                 }
-            }, 1);
+
+                @Override
+                public String getDialogTitle() {
+                    return MoUtils.getString(R.string.delete_note_tip);
+                }
+            });
         });
         ImageView share = listItemContainer.findViewById(R.id.share_note_item);
         share.setOnClickListener(listener -> {
-            MoDialogUseCase.showShareDialog(getContext(), itemData, new DialogClickListener() {
+            MoDialogUseCase.showShareDialog(getContext(), itemData, new DialogDataListener() {
                 @Override
                 public void onOk() {
                     listItemContainer.smoothCloseMenu();
@@ -447,25 +453,30 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
 
     public static class ProxyClick {
 
-        private final Context mContext;
+        @NonNull
+        private final WeakReference<Activity> mActivityRef;
 
-        public ProxyClick(Context context) {
-            mContext = context;
+        public ProxyClick(Activity activity) {
+            mActivityRef = new WeakReference<>(activity);
         }
 
         public void addNewNote(String folderUuid, String folderName) {
             Log.i(TAG, "addNewNote");
-            MoteEditActivity.start(mContext, folderUuid, folderName);
+            MoteEditActivity.start(mActivityRef.get(), folderUuid, folderName);
         }
 
         public void showNote(NoteBean itemData, String folderUuid, String folderName) {
             Log.i(TAG, "showNote");
-            MoteEditActivity.start(mContext, itemData.uuid, folderUuid, folderName);
+            MoteEditActivity.start(mActivityRef.get(), itemData.uuid, folderUuid, folderName);
         }
 
         public void backToFolderListActivity() {
             Log.i(TAG, "backToFolderActivity");
-            MoteFolderActivity.start(mContext);
+            final Activity activity = mActivityRef.get();
+            MoteFolderActivity.start(activity);
+            if (activity != null) {
+                activity.finish();
+            }
         }
 
     }

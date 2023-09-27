@@ -16,7 +16,7 @@ import androidx.annotation.NonNull;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.moyang.mote.R;
-import com.moyang.mote.ui.DialogClickListener;
+import com.moyang.mote.ui.DialogDataListener;
 import com.moyang.mote.ui.MoClearEditText;
 import com.moyang.mote.ui.MoDialogUseCase;
 
@@ -38,7 +38,7 @@ public class CreateFolderDialog extends BottomSheetDialog {
 
     private String mFolderName;
 
-    private DialogClickListener mClickListener;
+    private DialogDataListener mClickListener;
 
     public CreateFolderDialog(@NonNull Context context, int theme) {
         super(context, theme);
@@ -131,7 +131,7 @@ public class CreateFolderDialog extends BottomSheetDialog {
         });
     }
 
-    public void setClickListener(DialogClickListener dialogClickListener, String defaultName) {
+    public void setClickListener(DialogDataListener dialogClickListener, String defaultName) {
         this.mClickListener  = dialogClickListener;
         mFolderName = defaultName;
     }

@@ -3,6 +3,7 @@ package com.moyang.mote.home.folder;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
@@ -18,10 +19,11 @@ import com.moyang.mote.databinding.FragmentMoteFolderBinding;
 import com.moyang.mote.db.modao.bean.FolderBean;
 import com.moyang.mote.db.modao.bean.FolderItem;
 import com.moyang.mote.home.MoteHomeActivity;
-import com.moyang.mote.ui.DialogClickListener;
+import com.moyang.mote.ui.DialogDataListener;
 import com.moyang.mote.ui.MoDialogUseCase;
 import com.moyang.mote.utils.MoUtils;
 import com.moyang.mote.utils.ScreenUtils;
+import com.moyang.moui.widgets.SwipeItemLayout;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -86,7 +88,7 @@ public class MoteFolderFragment extends BaseFragment<FragmentMoteFolderBinding, 
             @Override
             public void onClick(View v) {
                 String defaultNewFolderName = getNextDefaultFolder();
-                MoDialogUseCase.showCreateFolderDialog(getContext(), new DialogClickListener() {
+                MoDialogUseCase.showCreateFolderDialog(getContext(), new DialogDataListener() {
                     @Override
                     public void onOk(String result) {
                         FolderBean folderBean = FolderBean.getNewFolder(result);
@@ -143,9 +145,11 @@ public class MoteFolderFragment extends BaseFragment<FragmentMoteFolderBinding, 
 
             @Override
             public void addListener(View root, FolderItem itemData, int position) {
+                SwipeItemLayout listItemContainer = root.findViewById(R.id.folder_item_container);
                 final LinearLayout linearLayout = root.findViewById(R.id.folder_item);
                 linearLayout.setOnClickListener(v -> onFolderItemClick(this, itemData, position));
                 linearLayout.setOnLongClickListener(v -> true);
+                onFolderItemSwipeMenuClick(listItemContainer, itemData);
             }
         };
         mDataBinding.recyclerNoteList.setAdapter(folderListAdapter);
@@ -154,7 +158,6 @@ public class MoteFolderFragment extends BaseFragment<FragmentMoteFolderBinding, 
                 FolderListAdapter.FolderItemDecoration(requireActivity(), DividerItemDecoration.VERTICAL));
         // 1. 监听文件夹列表数据库变化
         addFolderListObserver(folderListAdapter);
-
     }
 
     private void onFolderItemClick(FolderListAdapter<FolderItem> folderListAdapter, FolderItem itemData, int position) {
@@ -174,6 +177,40 @@ public class MoteFolderFragment extends BaseFragment<FragmentMoteFolderBinding, 
                 folderItemList.add(folderItem);
             }
             folderListAdapter.onItemDataChanged(folderItemList);
+        });
+    }
+
+    private void onFolderItemSwipeMenuClick(SwipeItemLayout listItemContainer, @NonNull FolderItem itemData) {
+        ImageView delete = listItemContainer.findViewById(R.id.delete_folder_item);
+        delete.setOnClickListener(listener -> {
+            if (itemData.noteCount == 0) {
+                listItemContainer.smoothCloseMenu();
+                mViewModel.deleteFolderByUuid(itemData.uuid);
+            } else {
+                MoDialogUseCase.showConfirmDialog(getContext(), new DialogDataListener() {
+                    @Override
+                    public void onOk() {
+                        // ok
+                        listItemContainer.smoothCloseMenu();
+                        mViewModel.deleteFolderByUuid(itemData.uuid);
+                    }
+
+                    @Override
+                    public void onCancel() {
+                        listItemContainer.smoothCloseMenu();
+                    }
+
+                    @Override
+                    public String getDialogTitle() {
+                        return MoUtils.getString(R.string.delete_folder_tips);
+                    }
+                });
+            }
+        });
+
+        ImageView rename = listItemContainer.findViewById(R.id.rename_item);
+        rename.setOnClickListener(listener -> {
+
         });
     }
 }

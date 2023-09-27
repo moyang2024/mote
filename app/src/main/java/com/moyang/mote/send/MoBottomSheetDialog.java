@@ -31,7 +31,7 @@ import com.moyang.mote.send.option.MoGroupListView;
 import com.moyang.mote.send.option.MoShareOption;
 import com.moyang.mote.send.option.MoShareOptionAdapter;
 import com.moyang.mote.send.type.MoSpinner;
-import com.moyang.mote.ui.DialogClickListener;
+import com.moyang.mote.ui.DialogDataListener;
 import com.moyang.mote.ui.MoDialogUseCase;
 
 import java.util.ArrayList;
@@ -59,7 +59,7 @@ public class MoBottomSheetDialog extends BottomSheetDialog {
     @NonNull
     private NoteBean mNoteData;
 
-    private DialogClickListener mClickListener;
+    private DialogDataListener mClickListener;
 
     public MoBottomSheetDialog(@NonNull Context context,  int theme) {
         super(context, theme);
@@ -176,7 +176,7 @@ public class MoBottomSheetDialog extends BottomSheetDialog {
         super.onStart();
     }
 
-    public void setClickListener(DialogClickListener dialogClickListener,@NonNull NoteListItem noteData) {
+    public void setClickListener(DialogDataListener dialogClickListener, @NonNull NoteListItem noteData) {
         this.mNoteData = noteData;
         this.mClickListener = dialogClickListener;
         this.setOnCancelListener(dialog -> {

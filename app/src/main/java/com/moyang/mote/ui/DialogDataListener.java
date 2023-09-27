@@ -5,7 +5,13 @@ package com.moyang.mote.ui;
  * @author: moyang
  * @date: 2023/9/21 0:11
  */
-public interface DialogClickListener {
+public interface DialogDataListener {
+
+    /**
+     * 获取dialog标题
+     * @return 标题
+     */
+    default String getDialogTitle(){return null;}
 
     /**
      * OK

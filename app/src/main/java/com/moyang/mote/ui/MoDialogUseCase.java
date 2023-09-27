@@ -18,19 +18,19 @@ import com.moyang.mote.send.MoBottomSheetDialog;
  */
 public class MoDialogUseCase {
 
-    public static void showDeleteDialog(Context context, DialogClickListener dialogClickListener, int size) {
-        DeleteDialog dialog = new DeleteDialog(context, R.style.Dialog_style);
-        dialog.setClickListener(dialogClickListener, size);
+    public static void showConfirmDialog(Context context, DialogDataListener dialogDataListener) {
+        ConfirmDialog dialog = new ConfirmDialog(context, R.style.Dialog_style);
+        dialog.setDataListener(dialogDataListener);
         dialog.show();
     }
 
-    public static void showShareDialog(Context context,@NonNull NoteListItem item, DialogClickListener dialogClickListener) {
+    public static void showShareDialog(Context context,@NonNull NoteListItem item, DialogDataListener dialogClickListener) {
         MoBottomSheetDialog dialog = new MoBottomSheetDialog(context, R.style.BottomSheetDialog);
         dialog.setClickListener(dialogClickListener, item);
         dialog.show();
     }
 
-    public static void showCreateFolderDialog(Context context, DialogClickListener dialogClickListener, String defaultName) {
+    public static void showCreateFolderDialog(Context context, DialogDataListener dialogClickListener, String defaultName) {
         CreateFolderDialog dialog = new CreateFolderDialog(context, R.style.BottomSheetDialog);
         dialog.setClickListener(dialogClickListener, defaultName);
         dialog.show();

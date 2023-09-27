@@ -49,4 +49,13 @@ public class FolderViewModel extends BaseViewModel {
         });
     }
 
+    public void deleteFolderByUuid(String uuid) {
+        ThreadManager.getInstance().enqueue(new MoAsyncTask<String, Void>(uuid) {
+            @Override
+            protected Void doInBackground(String folderUuid) {
+                 mFolderRepository.deleteFolderByUuid(folderUuid);
+                 return null;
+            }
+        });
+    }
 }

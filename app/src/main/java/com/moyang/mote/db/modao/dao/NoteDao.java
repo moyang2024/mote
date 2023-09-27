@@ -93,6 +93,13 @@ public interface NoteDao {
     @Query("update note set deleted = :deleted, update_time = :now  where uuid in (:noteUuids)  ")
     void updateNoteDeletedOrNotByUuId(int deleted, long now, Set<String> noteUuids);
 
+    /**
+     * 根据Folder uuid删除笔记信息
+     * @param now 更新时间
+     * @param folderUuid 笔记文件夹uuid
+     */
+    @Query("update note set deleted = 1, update_time = :now  where fold_uuid = :folderUuid and deleted = 0")
+    void updateNoteDeletedByFolderUuId(long now, String folderUuid);
 
     /**
      * 根据ID更新笔记排序

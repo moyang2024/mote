@@ -205,6 +205,10 @@ public class MoUtils {
         return MoteApplication.getContext().getString(strId);
     }
 
+    public static String getString(@StringRes int strId, Object... format) {
+        return MoteApplication.getContext().getString(strId, format);
+    }
+
     public static Drawable getDrawable(@DrawableRes int resId) {
         return AppCompatResources.getDrawable(MoteApplication.getContext(), resId);
     }

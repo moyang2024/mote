@@ -14,9 +14,10 @@ import com.moyang.mote.R;
 import com.moyang.mote.databinding.MoListBottomMenuBinding;
 import com.moyang.mote.db.modao.bean.NoteListItem;
 import com.moyang.mote.home.notelist.MoteListRxManager;
+import com.moyang.mote.ui.DialogDataListener;
 import com.moyang.mote.ui.MoDialogUseCase;
-import com.moyang.mote.ui.DialogClickListener;
 import com.moyang.mote.utils.MoDataUtils;
+import com.moyang.mote.utils.MoUtils;
 
 import org.apache.commons.collections4.CollectionUtils;
 
@@ -97,7 +98,7 @@ public class MoBottomMenuBar extends LinearLayout {
             Iterator<NoteListItem> it = selectedSet.iterator();
             if(it.hasNext()) {
                 final NoteListItem item = it.next();
-                MoDialogUseCase.showShareDialog(getContext(), item, new DialogClickListener() {
+                MoDialogUseCase.showShareDialog(getContext(), item, new DialogDataListener() {
                     @Override
                     public void onOk() {
                         bottomMenuListener.quitSelect();
@@ -110,7 +111,7 @@ public class MoBottomMenuBar extends LinearLayout {
         } : null);
         mBinding.listMenuDelete.setOnClickListener(checkState ? v -> {
             final HashSet<NoteListItem> selectedSet = this.mSelectedSet;
-            MoDialogUseCase.showDeleteDialog(getContext(), new DialogClickListener() {
+            MoDialogUseCase.showConfirmDialog(getContext(), new DialogDataListener() {
                 @Override
                 public void onOk() {
                     // 删除数据
@@ -122,7 +123,15 @@ public class MoBottomMenuBar extends LinearLayout {
                         }
                     });
                 }
-            }, MoDataUtils.getSetSize(selectedSet));
+
+                @Override
+                public String getDialogTitle() {
+                    int size = MoDataUtils.getSetSize(selectedSet);
+                    return size != 1 ?
+                            MoUtils.getString(R.string.delete_notes_tip, size)
+                            : MoUtils.getString(R.string.delete_note_tip);
+                }
+            });
         } : null);
         mBinding.listMenuSelectAll.setOnClickListener(checkState ? v -> {
             final boolean selectAll = mViewModel.isSelectAll();

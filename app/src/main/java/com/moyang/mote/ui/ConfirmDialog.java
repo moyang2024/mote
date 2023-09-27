@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.widget.Button;
 import android.widget.TextView;
 
@@ -14,14 +15,13 @@ import com.moyang.mote.R;
  * @author: moyang
  * @date: 2023/9/9 20:02
  */
-public class DeleteDialog extends AlertDialog {
-    private DialogClickListener mClickListener;
-    private int size;
+public class ConfirmDialog extends AlertDialog {
+    private DialogDataListener mDataListener;
     private Button btnOk;
     private Button btnCancel;
     private TextView tipText;
 
-    public DeleteDialog(Context context, int themeResId) {
+    public ConfirmDialog(Context context, int themeResId) {
         super(context, themeResId);
     }
 
@@ -36,31 +36,32 @@ public class DeleteDialog extends AlertDialog {
         MoDialogUseCase.settingDialogWindow(this.getWindow());
     }
 
-    public void setClickListener(DialogClickListener clickListener, int size) {
-        this.mClickListener = clickListener;
-        this.size = size;
+    public void setDataListener(DialogDataListener dataListener) {
+        this.mDataListener = dataListener;
     }
 
     @SuppressLint("StringFormatInvalid")
     private void initView() {
-        if (tipText != null && size > 0) {
-            String deleteTipStr = size != 1 ?
-                    getContext().getString(R.string.delete_notes_tip, size)
-                    : getContext().getString(R.string.delete_note_tip);
-            tipText.setText(deleteTipStr);
+        if (tipText != null) {
+            String title = mDataListener == null ? null : mDataListener.getDialogTitle();
+            if (!TextUtils.isEmpty(title)) {
+                tipText.setText(title);
+            } else {
+                tipText.setText("");
+            }
         }
         if (btnOk != null) {
             btnOk.setOnClickListener(v -> {
-                if (mClickListener != null) {
-                    mClickListener.onOk();
+                if (mDataListener != null) {
+                    mDataListener.onOk();
                 }
                 this.dismiss();
             });
         }
         if (btnCancel != null) {
             btnCancel.setOnClickListener(v -> {
-                if (mClickListener != null) {
-                    mClickListener.onCancel();
+                if (mDataListener != null) {
+                    mDataListener.onCancel();
                 }
                 this.dismiss();
             });

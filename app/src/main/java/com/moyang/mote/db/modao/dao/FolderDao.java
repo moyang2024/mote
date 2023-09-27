@@ -58,4 +58,12 @@ public interface FolderDao {
             "group by n.fold_uuid")
     public LiveData<List<FolderBean>> getFolderAllInfo();
 
+    /**
+     * 根据uuid删除文件夹信息
+     * @param deleted 是否删除
+     * @param now 更新时间
+     * @param folderUuid 文件夹uuid
+     */
+    @Query("update folder set deleted = :deleted, update_time = :now  where uuid = :folderUuid")
+    void updateFolderDeletedOrNotByUuId(int deleted, long now, String folderUuid);
 }

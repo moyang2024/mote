@@ -85,24 +85,25 @@
             android:visibility="visible">
             <ImageView
                 android:id="@+id/share_folder_item"
-                android:layout_width="@dimen/dimen_folder_item_height"
+                android:layout_width="@dimen/dimen_note_item_height"
                 android:layout_height="match_parent"
                 android:background="@color/color_purple"
                 android:contentDescription="@string/share_note"
                 android:scaleType="center"
+                android:visibility="gone"
                 android:src="@drawable/ic_moui_share">
             </ImageView>
             <ImageView
-                android:id="@+id/fold_note_item"
+                android:id="@+id/rename_item"
                 android:layout_width="@dimen/dimen_note_item_height"
                 android:layout_height="match_parent"
                 android:background="@color/color_blue"
                 android:contentDescription="@string/move_to_folder"
                 android:scaleType="center"
-                android:src="@drawable/ic_moui_move_folder">
+                android:src="@drawable/ic_rename">
             </ImageView>
             <ImageView
-                android:id="@+id/delete_note_item"
+                android:id="@+id/delete_folder_item"
                 android:layout_width="@dimen/dimen_note_item_height"
                 android:layout_height="match_parent"
                 android:background="@drawable/note_menu_right_radius"

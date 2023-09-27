@@ -1,6 +1,9 @@
 package com.moyang.mote.db.repository;
 
+import static com.moyang.commons.constant.DbConstant.YES;
+
 import androidx.lifecycle.LiveData;
+import androidx.room.Transaction;
 
 import com.moyang.mote.db.modao.AppDataBase;
 import com.moyang.mote.db.modao.CombineMediatorLiveData;
@@ -38,10 +41,19 @@ public class FolderRepository {
      * @param folderBean 文件及数据
      * @return 文件夹id
      */
+    @Transaction
     public long insertOrReplaceFolder(FolderBean folderBean) {
         final FolderDao folderDao = AppDataBase.getInstance().folderDao();
         final int sortIndex = folderDao.loadLastSortIndexFolder();
         folderBean.sortIndex = sortIndex + 1;
         return folderDao.insertFolder(folderBean);
+    }
+
+    @Transaction
+    public void deleteFolderByUuid(String folderUuid) {
+        final long now = System.currentTimeMillis();
+        final FolderDao folderDao = AppDataBase.getInstance().folderDao();
+        folderDao.updateFolderDeletedOrNotByUuId(YES, now, folderUuid);
+        AppDataBase.getInstance().noteDao().updateNoteDeletedByFolderUuId(now, folderUuid);
     }
 }
