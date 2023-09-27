@@ -6,6 +6,7 @@ import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 
+import com.moyang.mote.db.modao.bean.FolderBean;
 import com.moyang.mote.db.modao.entity.EntityFolder;
 
 import java.util.List;
@@ -26,10 +27,28 @@ public interface FolderDao {
     public LiveData<List<EntityFolder>> loadAllFolders();
 
     /**
+     * 查询所有未被删除的文件夹信息
+     * @return 文件夹列表
+     */
+    @Query("SELECT * FROM folder where deleted = 0")
+    public LiveData<List<EntityFolder>> loadAllActiveFolder();
+
+    /**
      * 插入文件夹信息
      * @param folder 文件夹信息
      * @return folderId 文件夹ID
      */
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     long insertFolder(EntityFolder folder);
+
+    /**
+     * 查询所有文件夹信息
+     * @return 文件夹列表
+     */
+    @Query("SELECT f.id,f.name,f.sort_index,f.color,f.type,f.uuid,f.deleted," +
+            "f.create_time,f.update_time,count(n.uuid) as noteCount FROM folder as f " +
+            "left outer join note as n on n.fold_uuid = f.uuid and n.deleted = 0 " +
+            "group by n.fold_uuid")
+    public LiveData<List<FolderBean>> getFolderAllInfo();
+
 }

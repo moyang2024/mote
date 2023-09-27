@@ -17,6 +17,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.databinding.DataBindingUtil;
@@ -103,6 +104,7 @@ public class FolderListAdapter<N extends FolderBean> extends CommonAdapter<Folde
             case GROUP_TYPE_TOP:
                 final RecyclerView.LayoutParams params1 = (RecyclerView.LayoutParams) root.getLayoutParams();
                 params1.topMargin = root.getContext().getResources().getDimensionPixelSize(R.dimen.dimen_6);
+                params1.bottomMargin = 0;
                 root.setLayoutParams(params1);
                 folderItemView.setBackgroundResource(R.drawable.selector_group_item_top);
                 break;
@@ -115,6 +117,7 @@ public class FolderListAdapter<N extends FolderBean> extends CommonAdapter<Folde
                 break;
             case GROUP_TYPE_BOTTOM:
                 final RecyclerView.LayoutParams params2 = (RecyclerView.LayoutParams) root.getLayoutParams();
+                params2.topMargin = 0;
                 params2.bottomMargin = root.getContext().getResources().getDimensionPixelSize(R.dimen.dimen_6);
                 root.setLayoutParams(params2);
                 folderItemView.setBackgroundResource(R.drawable.selector_group_item_bottom);
@@ -239,6 +242,11 @@ public class FolderListAdapter<N extends FolderBean> extends CommonAdapter<Folde
                 public LinearLayout getFolderItem() {
                     return binding.folderItem;
                 }
+
+                @Override
+                public TextView getNoteCount() {
+                    return binding.folderNoteCount;
+                }
             };
         }
 
@@ -252,6 +260,7 @@ public class FolderListAdapter<N extends FolderBean> extends CommonAdapter<Folde
         View getRoot();
         SwipeItemLayout getSwipeItemLayout();
         LinearLayout getFolderItem();
+        TextView getNoteCount();
     }
 
     public static class FolderItemDecoration extends RecyclerView.ItemDecoration {

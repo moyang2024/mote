@@ -1,16 +1,14 @@
 package com.moyang.mote.db.repository;
 
 import androidx.lifecycle.LiveData;
-import androidx.lifecycle.Transformations;
 
 import com.moyang.mote.db.modao.AppDataBase;
+import com.moyang.mote.db.modao.CombineMediatorLiveData;
 import com.moyang.mote.db.modao.bean.FolderBean;
 import com.moyang.mote.db.modao.dao.FolderDao;
 import com.moyang.mote.db.modao.entity.EntityFolder;
+import com.moyang.mote.db.modao.entity.EntityNote;
 
-import org.apache.commons.collections4.CollectionUtils;
-
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -26,21 +24,13 @@ public class FolderRepository {
      */
     public LiveData<List<FolderBean>> getAllFolder() {
         LiveData<List<EntityFolder>> entityFolderList = AppDataBase.getInstance()
-                .folderDao().loadAllFolders();
-        return Transformations.map(entityFolderList, this::entityFolderList2Bean);
-    }
+                .folderDao().loadAllActiveFolder();
+        LiveData<List<EntityNote>> entityNoteList = AppDataBase.getInstance()
+                .noteDao().loadAllNotes();
+        CombineMediatorLiveData<List<FolderBean>> mediatorLiveData = new CombineMediatorLiveData<>();
+        mediatorLiveData.addSources(entityFolderList, entityNoteList);
 
-    private List<FolderBean> entityFolderList2Bean(List<EntityFolder> entityFolderList) {
-        List<FolderBean> folderBeanList = new ArrayList<>();
-        if (CollectionUtils.isEmpty(entityFolderList)) {
-            return folderBeanList;
-        }
-        for (EntityFolder folder : entityFolderList) {
-            FolderBean folderBean = new FolderBean();
-            folderBean.syncFolder(folder);
-            folderBeanList.add(folderBean);
-        }
-        return folderBeanList;
+        return mediatorLiveData;
     }
 
     /**

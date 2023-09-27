@@ -63,6 +63,9 @@ public class EntityNote {
     @ColumnInfo(name = "update_time")
     public long updateTime;
 
+    /**
+     * 0 未删除
+     */
     @ColumnInfo(name = "deleted")
     public int deleted;
 }

@@ -54,6 +54,15 @@
 
             </LinearLayout>
 
+            <TextView
+                android:id="@+id/folder_note_count"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="@{String.valueOf(folderItem.noteCount)}"
+                android:layout_gravity="end|center_vertical"
+                android:clickable="false">
+            </TextView>
+
             <ImageView
                 android:id="@+id/folder_expand_icon"
                 android:layout_width="wrap_content"

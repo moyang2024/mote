@@ -21,15 +21,16 @@ public class EntityFolder {
     @ColumnInfo(name = "name")
     public String name;
 
-    @ColumnInfo(name = "note_count")
-    public int noteCount;
-
     @ColumnInfo(name = "color")
     public int color;
 
     @ColumnInfo(name = "type")
     public int type;
 
+    /**
+     * 取值范围 -1, 0, 1, 2, ....
+     * 越小排序越靠前
+     */
     @ColumnInfo(name = "sort_index")
     public int sortIndex;
 

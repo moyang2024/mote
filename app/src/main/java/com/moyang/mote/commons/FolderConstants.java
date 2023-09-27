@@ -23,6 +23,8 @@ public class FolderConstants {
 
     public static final String FOLDER_MINE_UUID = "FOLDER_11111111";
 
+    public static final String FOLDER_DELETED_UUID = "FOLDER_99999999";
+
     @IntDef({TYPE_DEFAULT, TYPE_USER, TYPE_SMART, TYPE_RECENT_DELETE})
     //表示注解所存活的时间,在运行时,而不会存在. class 文件.
     @Retention(RetentionPolicy.SOURCE)

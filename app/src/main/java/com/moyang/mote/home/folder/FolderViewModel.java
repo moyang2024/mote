@@ -1,11 +1,11 @@
 package com.moyang.mote.home.folder;
 
 import androidx.lifecycle.LiveData;
-import androidx.lifecycle.MutableLiveData;
 
 import com.moyang.commons.async.MoAsyncTask;
 import com.moyang.commons.async.ThreadManager;
 import com.moyang.mote.base.BaseViewModel;
+import com.moyang.mote.db.modao.CombineMediatorLiveData;
 import com.moyang.mote.db.modao.bean.FolderBean;
 import com.moyang.mote.db.modao.bean.FolderItem;
 import com.moyang.mote.db.repository.FolderRepository;
@@ -20,12 +20,12 @@ import java.util.List;
 public class FolderViewModel extends BaseViewModel {
 
     private static final String TAG = "FolderViewModel";
-    private MutableLiveData<List<FolderBean>> mFolderList;
+    private CombineMediatorLiveData<List<FolderBean>> mFolderList;
 
     private final FolderRepository mFolderRepository;
 
     public FolderViewModel() {
-        mFolderList = new MutableLiveData<>();
+        mFolderList = new CombineMediatorLiveData<>();
         mFolderRepository = new FolderRepository();
     }
 
@@ -38,7 +38,7 @@ public class FolderViewModel extends BaseViewModel {
     }
 
     public void loadData() {
-        mFolderList = (MutableLiveData<List<FolderBean>>) mFolderRepository.getAllFolder();
+        mFolderList = (CombineMediatorLiveData<List<FolderBean>>) mFolderRepository.getAllFolder();
     }
 
     public void createNewFolder(FolderBean folderBean) {
@@ -51,6 +51,7 @@ public class FolderViewModel extends BaseViewModel {
     }
 
     public List<FolderItem> sortFolderList(List<FolderItem> folderItemList) {
+        // return folderItemList.stream().sorted(new FolderCompare(null)).collect(Collectors.toList());
         return folderItemList;
     }
 }

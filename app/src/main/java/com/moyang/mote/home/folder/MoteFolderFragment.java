@@ -114,13 +114,14 @@ public class MoteFolderFragment extends BaseFragment<FragmentMoteFolderBinding, 
             return defaultFolder;
         }
         final List<FolderBean> list = listLiveData.getValue();
-        String regex = "(?<="+ defaultFolder +")\\d";
+        String regex = "(?<="+ defaultFolder +")\\d+";
         Pattern pat = Pattern.compile(regex);
         final Set<Integer> integerSet = list.stream().map(item -> {
             final Matcher matcher = pat.matcher(item.name);
             if (matcher.find()) {
                 final String group = matcher.group();
-                return Integer.parseInt(group);
+                final int anInt = Integer.parseInt(group);
+                return anInt == 0 ? -1 : anInt;
             } else if (TextUtils.equals(defaultFolder, item.name)) {
                 return 0;
             } else {
@@ -173,11 +174,6 @@ public class MoteFolderFragment extends BaseFragment<FragmentMoteFolderBinding, 
                 folderItemList.add(folderItem);
             }
             folderItemList = mViewModel.sortFolderList(folderItemList);
-            // 添加全部笔记
-            final FolderBean folderAll = FolderBean.buildDefaultFolderAll();
-            FolderItem folderItem = new FolderItem();
-            folderItem.syncFolder(folderAll);
-            folderItemList.add(0, folderItem);
             folderListAdapter.onItemDataChanged(folderItemList);
         });
     }

@@ -32,7 +32,7 @@ public class NoteRepository {
      */
     public LiveData<List<NoteBean>> getNoteListByFolderUuid(String folderUuid) {
         LiveData<List<EntityNote>> entityNoteList = AppDataBase.getInstance()
-                .noteDao().loadAllNotes(folderUuid);
+                .noteDao().loadAllActiveNotesByFolder(folderUuid);
         return Transformations.map(entityNoteList, this::entityNoteList2Bean);
     }
 
@@ -42,7 +42,7 @@ public class NoteRepository {
      */
     public LiveData<List<NoteBean>> getAllNote() {
         LiveData<List<EntityNote>> entityNoteList = AppDataBase.getInstance()
-                .noteDao().loadAllNotes();
+                .noteDao().loadAllActiveNotes();
         return Transformations.map(entityNoteList, this::entityNoteList2Bean);
     }
 
