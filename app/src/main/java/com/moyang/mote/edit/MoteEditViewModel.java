@@ -11,6 +11,7 @@ import com.moyang.commons.async.ThreadManager;
 import com.moyang.mote.R;
 import com.moyang.mote.base.BaseViewModel;
 import com.moyang.mote.commons.manager.MoActivityManager;
+import com.moyang.mote.db.modao.bean.FolderBean;
 import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.db.repository.NoteRepository;
 import com.moyang.mote.edit.text.TextEditorViewModel;
@@ -33,9 +34,7 @@ public class MoteEditViewModel extends BaseViewModel {
 
     private String mNoteUuid = "";
 
-    private String mFolderUuid;
-
-    private String mFolderName;
+    private FolderBean mFolder;
 
     private boolean mIsAddNote = false;
 
@@ -71,9 +70,8 @@ public class MoteEditViewModel extends BaseViewModel {
         this.mNoteUuid = MoUtils.getMoteUuid();
     }
 
-    public void setFolderInfo(String folderUuid, String folderName) {
-        mFolderUuid = folderUuid;
-        mFolderName = folderName;
+    public void setFolderInfo(FolderBean folderBean) {
+        mFolder = folderBean;
     }
 
     public void loadNoteByUuid(String noteUuid) {
@@ -188,16 +186,16 @@ public class MoteEditViewModel extends BaseViewModel {
     }
 
     public String getFolderUuid() {
-        if (TextUtils.isEmpty(mFolderUuid) || TextUtils.equals(mFolderUuid, FOLDER_ALL_UUID)) {
+        if (mFolder == null || TextUtils.isEmpty(mFolder.uuid) || TextUtils.equals(mFolder.uuid, FOLDER_ALL_UUID)) {
             return FOLDER_MINE_UUID;
         }
-        return mFolderUuid;
+        return mFolder.uuid;
     }
 
     public String getFolderName() {
-        if (TextUtils.isEmpty(mFolderUuid) || TextUtils.equals(mFolderUuid, FOLDER_ALL_UUID)) {
+        if (mFolder == null || TextUtils.isEmpty(mFolder.uuid) || TextUtils.equals(mFolder.uuid, FOLDER_ALL_UUID)) {
             return MoUtils.getString(R.string.default_folder_mine);
         }
-        return mFolderName;
+        return mFolder.name;
     }
 }

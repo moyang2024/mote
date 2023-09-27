@@ -18,6 +18,7 @@ import com.moyang.mote.base.BaseFragment;
 import com.moyang.mote.databinding.FragmentMoteFolderBinding;
 import com.moyang.mote.db.modao.bean.FolderBean;
 import com.moyang.mote.db.modao.bean.FolderItem;
+import com.moyang.mote.edit.MoteEditActivity;
 import com.moyang.mote.home.MoteHomeActivity;
 import com.moyang.mote.ui.DialogDataListener;
 import com.moyang.mote.ui.MoDialogUseCase;
@@ -84,27 +85,30 @@ public class MoteFolderFragment extends BaseFragment<FragmentMoteFolderBinding, 
     }
 
     private void initClickEvent() {
-        mDataBinding.newFolder.setOnClickListener(new View.OnClickListener() {
+        mDataBinding.newFolder.setOnClickListener(v -> {
+            String defaultNewFolderName = getNextDefaultFolder();
+            MoDialogUseCase.showCreateFolderDialog(getContext(), new DialogDataListener() {
+                @Override
+                public void onOk(String result) {
+                    FolderBean folderBean = FolderBean.getNewFolder(result);
+                    mViewModel.createNewFolder(folderBean);
+                }
+
+                @Override
+                public boolean checkDuplicate(String newName) {
+                    final LiveData<List<FolderBean>> listLiveData = mViewModel.getFolderList();
+                    if (listLiveData == null || listLiveData.getValue() == null) {
+                        return false;
+                    }
+                    final List<FolderBean> list = listLiveData.getValue();
+                    return list.stream().filter(item -> TextUtils.equals(item.name, newName)).findAny().orElse(null) != null;
+                }
+            }, defaultNewFolderName);
+        });
+        mDataBinding.newMote.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String defaultNewFolderName = getNextDefaultFolder();
-                MoDialogUseCase.showCreateFolderDialog(getContext(), new DialogDataListener() {
-                    @Override
-                    public void onOk(String result) {
-                        FolderBean folderBean = FolderBean.getNewFolder(result);
-                        mViewModel.createNewFolder(folderBean);
-                    }
-
-                    @Override
-                    public boolean checkDuplicate(String newName) {
-                        final LiveData<List<FolderBean>> listLiveData = mViewModel.getFolderList();
-                        if (listLiveData == null || listLiveData.getValue() == null) {
-                            return false;
-                        }
-                        final List<FolderBean> list = listLiveData.getValue();
-                        return list.stream().filter(item -> TextUtils.equals(item.name, newName)).findAny().orElse(null) != null;
-                    }
-                }, defaultNewFolderName);
+                MoteEditActivity.start(requireActivity(), mViewModel.getDefaultFolderMine());
             }
         });
     }
@@ -162,7 +166,7 @@ public class MoteFolderFragment extends BaseFragment<FragmentMoteFolderBinding, 
 
     private void onFolderItemClick(FolderListAdapter<FolderItem> folderListAdapter, FolderItem itemData, int position) {
         if (!ScreenUtils.isPad(requireActivity())) {
-            MoteHomeActivity.start(requireActivity(), itemData.uuid, itemData.name);
+            MoteHomeActivity.start(requireActivity(), itemData);
         }
     }
 

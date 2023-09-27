@@ -15,6 +15,7 @@ import com.moyang.mote.R;
 import com.moyang.mote.base.BaseViewModel;
 import com.moyang.mote.commons.bean.ObservableData;
 import com.moyang.mote.commons.manager.MoActivityManager;
+import com.moyang.mote.db.modao.bean.FolderBean;
 import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.db.modao.bean.NoteListItem;
 import com.moyang.mote.db.repository.NoteRepository;
@@ -34,9 +35,7 @@ public class MoteHomeViewModel extends BaseViewModel {
 
     private MutableLiveData<String> mSearchText;
 
-    private MutableLiveData<String> mFolderUuid;
-
-    private MutableLiveData<String> mFolderName;
+    private final MutableLiveData<FolderBean> mFolder;
 
     private final MutableLiveData<NoteBean> mSelectedItem;
 
@@ -53,8 +52,7 @@ public class MoteHomeViewModel extends BaseViewModel {
     public MoteHomeViewModel() {
         mHomeNoteList = new MutableLiveData<>();
         mNoteRepository = new NoteRepository();
-        mFolderUuid = new MutableLiveData<>(FOLDER_ALL_UUID);
-        mFolderName = new MutableLiveData<>(MoUtils.getString(R.string.default_folder_all));
+        mFolder = new MutableLiveData<>();
         mStoreUrl = new MutableLiveData<>();
         mSelectedItem = new MutableLiveData<>();
         mMultiSelectedState = new MutableLiveData<>(false);
@@ -110,16 +108,21 @@ public class MoteHomeViewModel extends BaseViewModel {
     }
 
     public String getFolderName() {
-        return mFolderName.getValue();
+        final FolderBean folderValue = mFolder.getValue();
+        return folderValue == null ? MoUtils.getString(R.string.default_folder_all) : folderValue.name;
     }
 
     public String getFolderUuid() {
-        return mFolderUuid.getValue();
+        final FolderBean folderValue = mFolder.getValue();
+        return folderValue == null ? FOLDER_ALL_UUID : folderValue.uuid;
     }
 
-    public void setFolderInfo(String folderUuid, String folderName) {
-        mFolderUuid.setValue(folderUuid);
-        mFolderName.setValue(folderName);
+    public FolderBean getCurrentFolder() {
+        return mFolder.getValue();
+    }
+
+    public void setFolderInfo(FolderBean folderBean) {
+        mFolder.setValue(folderBean);
         if (Boolean.FALSE.equals(mMultiSelectedState.getValue())) {
             mListTitle.setObj(getFolderName());
         }
@@ -130,9 +133,9 @@ public class MoteHomeViewModel extends BaseViewModel {
     }
 
     public void initObserver(@NonNull LifecycleOwner viewLifecycleOwner) {
-        mFolderUuid.observe(viewLifecycleOwner, new Observer<String>() {
+        mFolder.observe(viewLifecycleOwner, new Observer<>() {
             @Override
-            public void onChanged(String s) {
+            public void onChanged(FolderBean folderBean) {
                 // 我们认为一定不是多选状态
                 if (Boolean.FALSE.equals(mMultiSelectedState.getValue())) {
                     mListTitle.setObj(getFolderName());

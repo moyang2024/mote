@@ -1,8 +1,6 @@
 package com.moyang.mote.home;
 
-import static com.moyang.commons.constant.Constants.IntentKey.FOLDER_NAME;
-import static com.moyang.commons.constant.Constants.IntentKey.FOLDER_UUID;
-import static com.moyang.mote.commons.FolderConstants.FOLDER_ALL_UUID;
+import static com.moyang.commons.constant.Constants.IntentKey.FOLDER_INFO;
 import static com.moyang.mote.commons.ItemConstants.ITEM_TYPE_STORE;
 
 import android.app.Activity;
@@ -31,6 +29,7 @@ import com.moyang.mote.R;
 import com.moyang.mote.base.BaseFragment;
 import com.moyang.mote.business.collect.CollectManager;
 import com.moyang.mote.databinding.FragmentMoteHomeBinding;
+import com.moyang.mote.db.modao.bean.FolderBean;
 import com.moyang.mote.db.modao.bean.NoteBean;
 import com.moyang.mote.db.modao.bean.NoteListItem;
 import com.moyang.mote.edit.MoteEditActivity;
@@ -100,9 +99,8 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
     protected void handleArguments(Bundle args) {
         super.handleArguments(args);
         // 获取文件夹Uuid和文件夹名
-        String folderUuid = args.getString(FOLDER_UUID, FOLDER_ALL_UUID);
-        String folderName = args.getString(FOLDER_NAME, MoUtils.getString(R.string.default_folder_all));
-        mViewModel.setFolderInfo(folderUuid, folderName);
+        FolderBean folderBean = args.getParcelable(FOLDER_INFO);
+        mViewModel.setFolderInfo(folderBean);
     }
 
     @Override
@@ -369,7 +367,7 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
                     mViewModel.getSelectedItem().setValue(itemData);
                     return;
                 }
-                mProxyClick.showNote(itemData, mViewModel.getFolderUuid(), mViewModel.getFolderName());
+                mProxyClick.showNote(itemData, mViewModel.getCurrentFolder());
             }
         });
     }
@@ -460,14 +458,14 @@ public class MoteHomeFragment extends BaseFragment<FragmentMoteHomeBinding, Mote
             mActivityRef = new WeakReference<>(activity);
         }
 
-        public void addNewNote(String folderUuid, String folderName) {
+        public void addNewNote(FolderBean folderBean) {
             Log.i(TAG, "addNewNote");
-            MoteEditActivity.start(mActivityRef.get(), folderUuid, folderName);
+            MoteEditActivity.start(mActivityRef.get(), folderBean);
         }
 
-        public void showNote(NoteBean itemData, String folderUuid, String folderName) {
+        public void showNote(NoteBean itemData, FolderBean folderBean) {
             Log.i(TAG, "showNote");
-            MoteEditActivity.start(mActivityRef.get(), itemData.uuid, folderUuid, folderName);
+            MoteEditActivity.start(mActivityRef.get(), itemData.uuid, folderBean);
         }
 
         public void backToFolderListActivity() {

@@ -9,6 +9,9 @@ import static com.moyang.mote.commons.FolderConstants.FolderType.TYPE_DEFAULT;
 import static com.moyang.mote.commons.FolderConstants.FolderType.TYPE_RECENT_DELETE;
 import static com.moyang.mote.commons.FolderConstants.FolderType.TYPE_USER;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
 import com.moyang.mote.R;
 import com.moyang.mote.db.modao.entity.EntityFolder;
 import com.moyang.mote.utils.MoUtils;
@@ -18,9 +21,37 @@ import com.moyang.mote.utils.MoUtils;
  * @author: moyang
  * @date: 2023/9/22 23:45
  */
-public class FolderBean extends EntityFolder {
+public class FolderBean extends EntityFolder implements Parcelable {
 
     public int noteCount;
+
+    public FolderBean() {
+    }
+
+    protected FolderBean(Parcel in) {
+        this.id = in.readLong();
+        this.uuid = in.readString();
+        this.name = in.readString();
+        this.noteCount = in.readInt();
+        this.color = in.readInt();
+        this.type = in.readInt();
+        this.sortIndex = in.readInt();
+        this.createTime = in.readLong();
+        this.updateTime = in.readLong();
+        this.deleted = in.readInt();
+    }
+
+    public static final Creator<FolderBean> CREATOR = new Creator<>() {
+        @Override
+        public FolderBean createFromParcel(Parcel in) {
+            return new FolderBean(in);
+        }
+
+        @Override
+        public FolderBean[] newArray(int size) {
+            return new FolderBean[size];
+        }
+    };
 
     public int getSortIndex() {
         return this.sortIndex;
@@ -109,4 +140,22 @@ public class FolderBean extends EntityFolder {
         return allFolder;
     }
 
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeLong(id);
+        dest.writeString(uuid);
+        dest.writeString(name);
+        dest.writeInt(noteCount);
+        dest.writeInt(color);
+        dest.writeInt(type);
+        dest.writeInt(sortIndex);
+        dest.writeLong(createTime);
+        dest.writeLong(updateTime);
+        dest.writeInt(deleted);
+    }
 }

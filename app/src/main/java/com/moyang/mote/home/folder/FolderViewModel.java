@@ -1,5 +1,9 @@
 package com.moyang.mote.home.folder;
 
+import static com.moyang.mote.commons.FolderConstants.FOLDER_MINE_UUID;
+
+import android.text.TextUtils;
+
 import androidx.lifecycle.LiveData;
 
 import com.moyang.commons.async.MoAsyncTask;
@@ -57,5 +61,14 @@ public class FolderViewModel extends BaseViewModel {
                  return null;
             }
         });
+    }
+
+    public FolderBean getDefaultFolderMine() {
+        final List<FolderBean> value = mFolderList.getValue();
+        if (value == null) {
+            return FolderBean.buildDefaultFolderMine();
+        }
+        return value.stream().filter(item -> item != null && TextUtils.equals(item.uuid, FOLDER_MINE_UUID))
+                .findFirst().orElse(FolderBean.buildDefaultFolderMine());
     }
 }

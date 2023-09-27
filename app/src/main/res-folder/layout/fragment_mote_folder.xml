@@ -8,7 +8,7 @@
             type="com.moyang.mote.home.folder.FolderViewModel" />
     </data>
 
-    <LinearLayout
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fitsSystemWindows="true"
@@ -20,13 +20,16 @@
             layout="@layout/folder_toolbar"
             android:layout_width="match_parent"
             android:layout_height="@dimen/toolbar_min_height"
+            android:layout_alignParentTop="true"
             android:layout_marginTop="@dimen/toolbar_bar_top"
             android:layout_marginBottom="@dimen/toolbar_bar_top" />
 
         <com.moyang.mote.ui.main.MoCoordinatorLayout
+            android:id="@+id/folder_coordinator_layout"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
+            android:layout_height="match_parent"
+            android:layout_below="@+id/folder_toolbar_layout"
+            android:layout_above="@+id/folder_bottom_menu"
             android:background="@color/color_transparent">
 
             <com.google.android.material.appbar.AppBarLayout
@@ -98,6 +101,7 @@
         <RelativeLayout
             android:id="@+id/folder_bottom_menu"
             android:layout_width="match_parent"
+            android:layout_alignParentBottom="true"
             android:layout_height="@dimen/dimen_48"
             android:layout_marginHorizontal="@dimen/dimen_24"
             android:layout_marginBottom="@dimen/dimen_12"
@@ -126,5 +130,5 @@
                 android:contentDescription="@string/add_new_note">
             </ImageView>
         </RelativeLayout>
-    </LinearLayout>
+    </RelativeLayout>
 </layout>

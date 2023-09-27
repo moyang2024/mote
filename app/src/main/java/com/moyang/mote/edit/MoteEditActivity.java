@@ -4,8 +4,7 @@ import static android.content.pm.PackageManager.PERMISSION_GRANTED;
 import static com.moyang.commons.constant.Constants.ActivityResult.CODE_SELECT_PICTURE;
 import static com.moyang.commons.constant.Constants.ActivityResult.CODE_TAKE_PHOTO;
 import static com.moyang.commons.constant.Constants.IntentKey.EDIT_STATUS;
-import static com.moyang.commons.constant.Constants.IntentKey.FOLDER_NAME;
-import static com.moyang.commons.constant.Constants.IntentKey.FOLDER_UUID;
+import static com.moyang.commons.constant.Constants.IntentKey.FOLDER_INFO;
 import static com.moyang.commons.constant.Constants.IntentKey.NEW_NOTE;
 import static com.moyang.commons.constant.Constants.IntentKey.NOTE_UUID;
 import static com.moyang.commons.constant.Constants.NoteEditStatus.EDIT;
@@ -25,6 +24,7 @@ import androidx.fragment.app.FragmentTransaction;
 
 import com.moyang.mote.R;
 import com.moyang.mote.base.BaseActivity;
+import com.moyang.mote.db.modao.bean.FolderBean;
 import com.moyang.mote.edit.image.ImageHelper;
 
 /**
@@ -47,7 +47,7 @@ public class MoteEditActivity extends BaseActivity {
         context.startActivity(intent);
     }
 
-    public static void start(Context context, String folderUuid, String folderName) {
+    public static void start(Context context, @NonNull FolderBean folderBean) {
         if (context == null) {
             Log.d(TAG, "start: context is null");
             return;
@@ -55,12 +55,11 @@ public class MoteEditActivity extends BaseActivity {
         Intent intent = new Intent(context, MoteEditActivity.class);
         intent.putExtra(EDIT_STATUS, EDIT);
         intent.putExtra(NEW_NOTE, true);
-        intent.putExtra(FOLDER_UUID, folderUuid);
-        intent.putExtra(FOLDER_NAME, folderName);
+        intent.putExtra(FOLDER_INFO, folderBean);
         context.startActivity(intent);
     }
 
-    public static void start(Context context, String uuid, String folderUuid, String folderName) {
+    public static void start(Context context, String uuid, @NonNull FolderBean folderBean) {
         if (context == null) {
             Log.d(TAG, "start: context is null");
             return;
@@ -68,8 +67,7 @@ public class MoteEditActivity extends BaseActivity {
         Intent intent = new Intent(context, MoteEditActivity.class);
         intent.putExtra(NOTE_UUID, uuid);
         intent.putExtra(EDIT_STATUS, SHOW_DETAIL);
-        intent.putExtra(FOLDER_UUID, folderUuid);
-        intent.putExtra(FOLDER_NAME, folderName);
+        intent.putExtra(FOLDER_INFO, folderBean);
         context.startActivity(intent);
     }
 

@@ -1,7 +1,6 @@
 package com.moyang.mote.home;
 
-import static com.moyang.commons.constant.Constants.IntentKey.FOLDER_NAME;
-import static com.moyang.commons.constant.Constants.IntentKey.FOLDER_UUID;
+import static com.moyang.commons.constant.Constants.IntentKey.FOLDER_INFO;
 
 import android.content.Context;
 import android.content.Intent;
@@ -15,6 +14,7 @@ import androidx.fragment.app.FragmentTransaction;
 
 import com.moyang.mote.R;
 import com.moyang.mote.base.BaseActivity;
+import com.moyang.mote.db.modao.bean.FolderBean;
 import com.moyang.mote.edit.MoteEditFragment;
 import com.moyang.mote.home.room.PerBrandFragment;
 import com.moyang.mote.ui.main.MoBottomNavigationView;
@@ -34,14 +34,13 @@ public class MoteHomeActivity extends BaseActivity {
 
     MoBottomNavigationView mNavView;
 
-    public static void start(Context context, String folderUuid, String name) {
+    public static void start(Context context, FolderBean folderBean) {
         if (context == null) {
             Log.d(TAG, "start: context is null");
             return;
         }
         Intent intent = new Intent(context, MoteHomeActivity.class);
-        intent.putExtra(FOLDER_UUID, folderUuid);
-        intent.putExtra(FOLDER_NAME, name);
+        intent.putExtra(FOLDER_INFO, folderBean);
         context.startActivity(intent);
     }
 

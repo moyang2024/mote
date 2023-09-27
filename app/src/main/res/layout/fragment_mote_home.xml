@@ -116,7 +116,7 @@
                 android:background="@drawable/shape_circle"
                 android:backgroundTint="@color/color_white"
                 android:contentDescription="@string/add_new_note"
-                android:onClick="@{() -> click.addNewNote(viewModel.folderUuid, viewModel.folderName)}"
+                android:onClick="@{() -> click.addNewNote(viewModel.currentFolder)}"
                 android:src="@drawable/ic_new_mote"
                 android:fitsSystemWindows="false">
             </com.google.android.material.floatingactionbutton.FloatingActionButton>
