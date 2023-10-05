@@ -1,6 +1,7 @@
 package com.moyang.mote.home;
 
 import static com.moyang.mote.commons.FolderConstants.FOLDER_ALL_UUID;
+import static com.moyang.mote.commons.FolderConstants.FOLDER_DELETED_UUID;
 
 import android.annotation.SuppressLint;
 import android.text.TextUtils;
@@ -86,6 +87,10 @@ public class MoteHomeViewModel extends BaseViewModel {
         final String folderUuidValue = getFolderUuid();
         if (TextUtils.equals(folderUuidValue, FOLDER_ALL_UUID)) {
             mHomeNoteList = (MutableLiveData<List<NoteBean>>) mNoteRepository.getAllNote();
+            return;
+        }
+        if (TextUtils.equals(folderUuidValue, FOLDER_DELETED_UUID)) {
+            mHomeNoteList = (MutableLiveData<List<NoteBean>>) mNoteRepository.getRecentDeletedNote();
             return;
         }
         mHomeNoteList = (MutableLiveData<List<NoteBean>>) mNoteRepository.getNoteListByFolderUuid(folderUuidValue);

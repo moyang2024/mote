@@ -24,15 +24,21 @@ public class MoDialogUseCase {
         dialog.show();
     }
 
-    public static void showShareDialog(Context context,@NonNull NoteListItem item, DialogDataListener dialogClickListener) {
+    public static void showShareDialog(Context context,@NonNull NoteListItem item, DialogDataListener dialogDataListener) {
         MoBottomSheetDialog dialog = new MoBottomSheetDialog(context, R.style.BottomSheetDialog);
-        dialog.setClickListener(dialogClickListener, item);
+        dialog.setClickListener(dialogDataListener, item);
         dialog.show();
     }
 
-    public static void showCreateFolderDialog(Context context, DialogDataListener dialogClickListener, String defaultName) {
+    public static void showCreateFolderDialog(Context context, DialogDataListener dialogDataListener, String defaultName) {
         CreateFolderDialog dialog = new CreateFolderDialog(context, R.style.BottomSheetDialog);
-        dialog.setClickListener(dialogClickListener, defaultName);
+        dialog.setClickListener(dialogDataListener, defaultName);
+        dialog.show();
+    }
+
+    public static void showRenameFolderDialog(Context context, DialogDataListener dialogDataListener, String defaultName) {
+        RenameDialog dialog = new RenameDialog(context, R.style.BottomSheetDialog);
+        dialog.setClickListener(dialogDataListener, defaultName);
         dialog.show();
     }
 

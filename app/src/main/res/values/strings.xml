@@ -88,4 +88,6 @@
     <string name="duplicate_name_tips">名称已被使用，请选取一个不同的名称</string>
     <string name="default_folder_deleted">最近删除</string>
     <string name="delete_folder_tips">当前文件下所有笔记都将删除</string>
+    <string name="save">保存</string>
+    <string name="rename_folder_title">重命名文件夹</string>
 </resources>

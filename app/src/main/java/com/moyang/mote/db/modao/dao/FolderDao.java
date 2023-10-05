@@ -5,6 +5,7 @@ import androidx.room.Dao;
 import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
+import androidx.room.Update;
 
 import com.moyang.mote.db.modao.bean.FolderBean;
 import com.moyang.mote.db.modao.entity.EntityFolder;
@@ -66,4 +67,11 @@ public interface FolderDao {
      */
     @Query("update folder set deleted = :deleted, update_time = :now  where uuid = :folderUuid")
     void updateFolderDeletedOrNotByUuId(int deleted, long now, String folderUuid);
+
+    /**
+     * 更新文件夹信息
+     * @param folder 文件夹信息
+     */
+    @Update
+    void updateFolder(EntityFolder folder);
 }

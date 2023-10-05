@@ -44,6 +44,16 @@ public class FolderViewModel extends BaseViewModel {
         mFolderList = (CombineMediatorLiveData<List<FolderBean>>) mFolderRepository.getAllFolder();
     }
 
+    public void renameFolder(FolderBean folderBean) {
+        ThreadManager.getInstance().enqueue(new MoAsyncTask<FolderBean, Void>(folderBean) {
+            @Override
+            protected Void doInBackground(FolderBean folderBean) {
+                mFolderRepository.renameFolder(folderBean);
+                return null;
+            }
+        });
+    }
+
     public void createNewFolder(FolderBean folderBean) {
         ThreadManager.getInstance().enqueue(new MoAsyncTask<FolderBean, Long>(folderBean) {
             @Override

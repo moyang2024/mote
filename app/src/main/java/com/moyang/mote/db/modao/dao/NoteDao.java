@@ -61,6 +61,14 @@ public interface NoteDao {
     LiveData<List<EntityNote>> loadAllActiveNotes();
 
     /**
+     * 查询所有未删除笔记信息
+     * @param day30 三十天前
+     * @return 笔记信息列表
+     */
+    @Query("SELECT * FROM note where deleted = 1 and update_time >= :day30 order by update_time desc")
+    LiveData<List<EntityNote>> loadRecentDeletedNotes(long day30);
+
+    /**
      * 查询所有笔记信息
      * @return 笔记信息列表
      */

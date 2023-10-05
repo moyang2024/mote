@@ -56,4 +56,12 @@ public class FolderRepository {
         folderDao.updateFolderDeletedOrNotByUuId(YES, now, folderUuid);
         AppDataBase.getInstance().noteDao().updateNoteDeletedByFolderUuId(now, folderUuid);
     }
+
+    @Transaction
+    public void renameFolder(FolderBean folderBean) {
+        final long now = System.currentTimeMillis();
+        final FolderDao folderDao = AppDataBase.getInstance().folderDao();
+        folderBean.updateTime = now;
+        folderDao.updateFolder(folderBean);
+    }
 }

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+    </data>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginHorizontal="@dimen/dimen_12"
+        android:layout_marginVertical="@dimen/dimen_24">
+
+        <com.moyang.moui.widgets.MoShadowViewCard
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            app:shadowBottomHeight="@dimen/dimen_8"
+            app:shadowLeftHeight="@dimen/dimen_8"
+            app:shadowRightHeight="@dimen/dimen_8"
+            app:shadowRound="@dimen/dimen_12"
+            app:shadowTopHeight="@dimen/dimen_8"
+            app:shadowCardColor="@color/moui_bg_color">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="@dimen/dimen_16">
+
+                <TextView
+                    android:id="@+id/delete_item_tips"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/rename_folder_title"
+                    android:textColor="@color/color_black"
+                    android:textSize="@dimen/dimen_14sp" />
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dimen_36"
+                    android:layout_margin="@dimen/dimen_12">
+                    <com.moyang.mote.ui.MoClearEditText
+                        android:id="@+id/folder_rename"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:focusable="true"
+                        android:imeOptions="actionDone"
+                        android:inputType="text"
+                        android:paddingStart="@dimen/mo_card_padding"
+                        android:paddingEnd="@dimen/mo_card_padding"
+                        android:singleLine="true"
+                        android:textSize="14sp"
+                        android:background="@drawable/edit_text_radius">
+                    </com.moyang.mote.ui.MoClearEditText>
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/dialog_cancel"
+                        style="?android:attr/buttonBarButtonStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/shape_press"
+                        android:clickable="true"
+                        android:paddingVertical="@dimen/dimen_12"
+                        android:text="@string/cancel"
+                        android:textColor="@color/color_black"
+                        android:textFontWeight="@integer/weight_h3" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/divider"
+                        android:textColor="@color/color_grey_light_1"
+                        android:textSize="@dimen/dimen_16sp" />
+
+                    <Button
+                        android:id="@+id/dialog_ok"
+                        style="?android:attr/buttonBarButtonStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/shape_press"
+                        android:clickable="true"
+                        android:paddingVertical="@dimen/dimen_12"
+                        android:text="@string/save"
+                        android:textColor="@color/colorAccent"
+                        android:textFontWeight="@integer/weight_h3" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.moyang.moui.widgets.MoShadowViewCard>
+
+
+    </FrameLayout>
+</layout>

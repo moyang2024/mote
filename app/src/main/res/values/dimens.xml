@@ -51,4 +51,5 @@
     <dimen name="dimen_folder_item_height">42dp</dimen>
     <dimen name="list_item_radius">10dp</dimen>
     <dimen name="bottom_sheet_height_min">540dp</dimen>
+    <dimen name="dimen_36">36dp</dimen>
 </resources>

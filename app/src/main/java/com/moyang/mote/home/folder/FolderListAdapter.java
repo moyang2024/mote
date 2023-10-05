@@ -4,6 +4,7 @@ import static com.moyang.mote.commons.CommonConstants.GroupType.GROUP_TYPE_BOTTO
 import static com.moyang.mote.commons.CommonConstants.GroupType.GROUP_TYPE_MIDDLE;
 import static com.moyang.mote.commons.CommonConstants.GroupType.GROUP_TYPE_ONE;
 import static com.moyang.mote.commons.CommonConstants.GroupType.GROUP_TYPE_TOP;
+import static com.moyang.mote.commons.FolderConstants.FolderType.TYPE_RECENT_DELETE;
 import static com.moyang.mote.commons.FolderConstants.FolderType.TYPE_USER;
 import static com.moyang.mote.commons.ItemConstants.ITEM_TYPE_INVALID;
 
@@ -16,6 +17,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -87,6 +89,10 @@ public class FolderListAdapter<N extends FolderBean> extends CommonAdapter<Folde
         if (commonViewHolder instanceof MoFolderViewHolder) {
             final FolderItemView folderItemView = (FolderItemView) commonViewHolder.getBindItemView();
             setGroupBackground(folderItemView, position);
+            if (getItemViewType(position) == TYPE_RECENT_DELETE) {
+                final ImageView itemIcon = folderItemView.getItemIcon();
+                itemIcon.setImageResource(R.drawable.ic_recent_delete);
+            }
             SwipeItemLayout swipeLayout = folderItemView.getSwipeItemLayout();
             if (swipeLayout != null) {
                 swipeLayout.setEnableSwipe(getItemViewType(position) == TYPE_USER);
@@ -247,6 +253,11 @@ public class FolderListAdapter<N extends FolderBean> extends CommonAdapter<Folde
                 public TextView getNoteCount() {
                     return binding.folderNoteCount;
                 }
+
+                @Override
+                public ImageView getItemIcon() {
+                    return binding.folderItemIcon;
+                }
             };
         }
 
@@ -261,6 +272,7 @@ public class FolderListAdapter<N extends FolderBean> extends CommonAdapter<Folde
         SwipeItemLayout getSwipeItemLayout();
         LinearLayout getFolderItem();
         TextView getNoteCount();
+        ImageView getItemIcon();
     }
 
     public static class FolderItemDecoration extends RecyclerView.ItemDecoration {

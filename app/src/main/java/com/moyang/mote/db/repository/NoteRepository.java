@@ -2,6 +2,8 @@ package com.moyang.mote.db.repository;
 
 import static com.moyang.commons.constant.DbConstant.YES;
 
+import android.text.format.DateUtils;
+
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.Transformations;
 
@@ -46,14 +48,15 @@ public class NoteRepository {
         return Transformations.map(entityNoteList, this::entityNoteList2Bean);
     }
 
-    public LiveData<NoteBean> getNoteLiveDataByUuid(String noteUuid) {
-        LiveData<EntityNote> entityNote = AppDataBase.getInstance()
-                .noteDao().loadNoteByUuid(noteUuid);
-        return Transformations.map(entityNote, note -> {
-            NoteBean noteBean = new NoteBean();
-            noteBean.syncNote(note);
-            return noteBean;
-        });
+    /**
+     * 查询文件夹下所有文件
+     * @return 笔记列表展示信息
+     */
+    public LiveData<List<NoteBean>> getRecentDeletedNote() {
+        long day30 = System.currentTimeMillis() - 30 * DateUtils.DAY_IN_MILLIS;
+        LiveData<List<EntityNote>> entityNoteList = AppDataBase.getInstance()
+                .noteDao().loadRecentDeletedNotes(day30);
+        return Transformations.map(entityNoteList, this::entityNoteList2Bean);
     }
 
     public NoteBean getNoteByUuid(String noteUuid) {

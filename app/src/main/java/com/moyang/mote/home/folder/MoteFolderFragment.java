@@ -165,7 +165,10 @@ public class MoteFolderFragment extends BaseFragment<FragmentMoteFolderBinding, 
     }
 
     private void onFolderItemClick(FolderListAdapter<FolderItem> folderListAdapter, FolderItem itemData, int position) {
-        if (!ScreenUtils.isPad(requireActivity())) {
+        // 如果有侧滑的item,则关闭侧滑的item
+        if (folderListAdapter.hasSwipedItem()) {
+            folderListAdapter.closeSwipedItem();
+        } else if (!ScreenUtils.isPad(requireActivity())) {
             MoteHomeActivity.start(requireActivity(), itemData);
         }
     }
@@ -214,7 +217,34 @@ public class MoteFolderFragment extends BaseFragment<FragmentMoteFolderBinding, 
 
         ImageView rename = listItemContainer.findViewById(R.id.rename_item);
         rename.setOnClickListener(listener -> {
+            MoDialogUseCase.showRenameFolderDialog(getContext(), new DialogDataListener() {
+                @Override
+                public String getDialogTitle() {
+                    return MoUtils.getString(R.string.rename_folder_title);
+                }
 
+                @Override
+                public void onCancel() {
+                    listItemContainer.smoothCloseMenu();
+                }
+
+                @Override
+                public void onOk(String result) {
+                    listItemContainer.smoothCloseMenu();
+                    itemData.name = result;
+                    mViewModel.renameFolder(itemData);
+                }
+
+                @Override
+                public boolean checkDuplicate(String newName) {
+                    final LiveData<List<FolderBean>> listLiveData = mViewModel.getFolderList();
+                    if (listLiveData == null || listLiveData.getValue() == null) {
+                        return false;
+                    }
+                    final List<FolderBean> list = listLiveData.getValue();
+                    return list.stream().filter(item -> TextUtils.equals(item.name, newName)).findAny().orElse(null) != null;
+                }
+            }, itemData.name);
         });
     }
 }
