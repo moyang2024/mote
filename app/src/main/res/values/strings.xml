@@ -90,4 +90,7 @@
     <string name="delete_folder_tips">当前文件下所有笔记都将删除</string>
     <string name="save">保存</string>
     <string name="rename_folder_title">重命名文件夹</string>
+    <string name="back_description">返回</string>
+    <string name="title">标题</string>
+    <string name="store_mote">收藏笔记</string>
 </resources>

@@ -15,22 +15,22 @@ import com.moyang.mote.home.notelist.select.SelectViewHelper;
  * @author: moyang
  * @date: 2022/7/21 23:51
  */
-public class MoSearchEditText extends androidx.appcompat.widget.AppCompatEditText {
+public class MoListSearchView extends androidx.appcompat.widget.AppCompatEditText {
     private static final String TAG = "MoSearchEditText";
 
     private boolean mEnable = true;
 
-    public MoSearchEditText(Context context) {
+    public MoListSearchView(Context context) {
         super(context);
         init();
     }
 
-    public MoSearchEditText(Context context, AttributeSet attrs) {
+    public MoListSearchView(Context context, AttributeSet attrs) {
         super(context, attrs);
         init();
     }
 
-    public MoSearchEditText(Context context, AttributeSet attrs, int defStyleAttr) {
+    public MoListSearchView(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
         init();
     }

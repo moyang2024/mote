@@ -4,11 +4,13 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
+import android.widget.ImageView;
 
 import androidx.annotation.Nullable;
 
 import com.moyang.mote.R;
 import com.moyang.mote.base.BaseActivity;
+import com.moyang.mote.utils.MoInputUtils;
 
 /**
  * @Description: 笔记搜索活动
@@ -18,6 +20,8 @@ import com.moyang.mote.base.BaseActivity;
 public class MoteSearchActivity extends BaseActivity {
 
     private static final String TAG = "MoteSearchActivity";
+
+    private MoSearchView mSearchView;
 
     public static void start(Context context) {
         if (context == null) {
@@ -31,6 +35,20 @@ public class MoteSearchActivity extends BaseActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mote_search);
+        initView();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        mSearchView.requestFocus();
+        MoInputUtils.showSoftInputDelay(mSearchView);
+    }
+
+    private void initView() {
+        final ImageView backView = findViewById(R.id.search_back);
+        backView.setOnClickListener(v -> finish());
+        mSearchView = findViewById(R.id.search_view);
     }
 
     @Override

@@ -64,7 +64,7 @@
                     android:layout_height="@dimen/dimen_48"
                     android:orientation="vertical">
 
-                    <com.moyang.mote.home.search.MoSearchEditText
+                    <com.moyang.mote.home.search.MoListSearchView
                         android:id="@+id/mo_search_edittext"
                         android:layout_width="match_parent"
                         android:layout_height="32dp"

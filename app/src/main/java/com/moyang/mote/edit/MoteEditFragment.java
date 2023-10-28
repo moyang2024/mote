@@ -34,6 +34,7 @@ import com.moyang.mote.edit.text.TextStyle;
 import com.moyang.mote.edit.webview.IWebViewInterface;
 import com.moyang.mote.edit.webview.WebViewBright;
 import com.moyang.mote.utils.FileUtils;
+import com.moyang.mote.utils.MoInputUtils;
 import com.moyang.mote.utils.MoUtils;
 import com.moyang.mote.utils.MsonUtils;
 
@@ -124,7 +125,7 @@ public class MoteEditFragment extends BaseFragment<FragmentMoteEditBinding,MoteE
             mDataBinding.moEditorMenu.setVisibility(View.VISIBLE);
             mWebViewBright.setEditStatus(true);
         } else {
-            MoUtils.hideSoftInputAndClearFocus();
+            MoInputUtils.hideSoftInputAndClearFocus();
             mDataBinding.moEditorMenu.setVisibility(View.GONE);
             mWebViewBright.setEditStatus(false);
         }

@@ -6,7 +6,6 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
 import android.view.View;
-import android.view.inputmethod.InputMethodManager;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -19,6 +18,7 @@ import com.moyang.mote.R;
 import com.moyang.mote.ui.DialogDataListener;
 import com.moyang.mote.ui.MoClearEditText;
 import com.moyang.mote.ui.MoDialogUseCase;
+import com.moyang.mote.utils.MoInputUtils;
 
 /**
  * @Description:
@@ -28,7 +28,6 @@ import com.moyang.mote.ui.MoDialogUseCase;
 public class CreateFolderDialog extends BottomSheetDialog {
     private static final String TAG = "CreateFolderDialog";
     private static final int FOLDER_PEEK_HEIGHT = 800;
-    private static final int TIME_DELAY = 200;
 
     private TextView mBtnCancel;
 
@@ -104,13 +103,7 @@ public class CreateFolderDialog extends BottomSheetDialog {
             mEditText.setText(mFolderName);
             mEditText.requestFocus();
             mEditText.selectAll();
-            mEditText.postDelayed(() -> {
-                if (getContext() != null) {
-                    InputMethodManager imm =
-                            (InputMethodManager) getContext().getSystemService(Context.INPUT_METHOD_SERVICE);
-                    imm.showSoftInput(mEditText, InputMethodManager.SHOW_IMPLICIT);
-                }
-            }, TIME_DELAY);
+            MoInputUtils.showSoftInputDelay(mEditText);
         }
     }
 

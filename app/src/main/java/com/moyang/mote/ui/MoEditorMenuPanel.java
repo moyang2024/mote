@@ -23,7 +23,7 @@ import static com.moyang.commons.constant.TextStyleConstants.TEXT_RED;
 import static com.moyang.commons.constant.TextStyleConstants.TEXT_YELLOW;
 import static com.moyang.mote.permission.PermissionHelper.REQUEST_CODE_CAMERA;
 import static com.moyang.mote.permission.PermissionHelper.REQUEST_CODE_PHOTO;
-import static com.moyang.mote.utils.MoUtils.SOFT_INPUT_TIME;
+import static com.moyang.mote.utils.MoInputUtils.SOFT_INPUT_TIME;
 
 import android.Manifest;
 import android.app.Activity;
@@ -55,7 +55,7 @@ import com.moyang.mote.edit.text.OnEditorTextClick;
 import com.moyang.mote.edit.text.TextEditorViewModel;
 import com.moyang.mote.edit.text.TextStyle;
 import com.moyang.mote.edit.webview.IWebViewInterface;
-import com.moyang.mote.utils.MoUtils;
+import com.moyang.mote.utils.MoInputUtils;
 
 import java.util.Arrays;
 import java.util.List;
@@ -226,7 +226,7 @@ public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick,
                 break;
             default:
                 setVisibility(GONE);
-                MoUtils.showSoftInput();
+                MoInputUtils.showSoftInput();
                 mCurrentOpenIndex = index;
                 break;
         }
@@ -237,9 +237,9 @@ public class MoEditorMenuPanel extends FrameLayout implements OnEditorTextClick,
         if (mCurrentOpenIndex == index && visibility == VISIBLE) {
             setVisibility(GONE);
             mCurrentOpenIndex = Constants.NoteEditMenuIndex.DEFAULT;
-            MoUtils.showSoftInput();
+            MoInputUtils.showSoftInput();
         } else {
-            MoUtils.hideSoftInput();
+            MoInputUtils.hideSoftInput();
             ThreadManager.getInstance().runOnMainDelay(() -> setVisibility(VISIBLE), SOFT_INPUT_TIME);
             mCurrentOpenIndex = index;
         }

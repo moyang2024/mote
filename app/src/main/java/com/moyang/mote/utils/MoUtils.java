@@ -1,15 +1,12 @@
 package com.moyang.mote.utils;
 
-import android.app.Activity;
 import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.text.TextUtils;
 import android.text.format.DateUtils;
-import android.util.Log;
 import android.util.Patterns;
 import android.view.View;
-import android.view.inputmethod.InputMethodManager;
 import android.webkit.URLUtil;
 import android.widget.Toast;
 
@@ -19,7 +16,6 @@ import androidx.appcompat.content.res.AppCompatResources;
 
 import com.moyang.mote.MoteApplication;
 import com.moyang.mote.R;
-import com.moyang.mote.commons.manager.MoActivityManager;
 
 import java.io.File;
 import java.util.UUID;
@@ -30,17 +26,11 @@ import java.util.UUID;
  * @date: 2022/7/21 0:29
  */
 public class MoUtils {
+    private static final String TAG = "MoUtils";
 
     private static long lastToastTime = -1;
 
-    /**
-     * 软键盘拉起与退去时间
-     */
-    public static final int SOFT_INPUT_TIME = 200;
-
     public static final String MOTE_AUTHORITY = "com.moyang.mote.fileProvider";
-
-    private static final String TAG = "MoUtils";
 
     private static final String SEPARATOR = "-";
 
@@ -51,63 +41,6 @@ public class MoUtils {
     private static final String IMG_NAME_PRE = "img";
 
     private static final String IMG_TYPE_JPG = ".jpg";
-
-
-    /**
-     * 隐藏键盘
-     */
-    public static void hideSoftInput() {
-        Log.i(TAG, "hideSoftInput");
-        Activity activity = MoActivityManager.getInstance().getCurrentActivity();
-        if (activity != null) {
-            InputMethodManager imm =
-                    (InputMethodManager)activity.getSystemService(Context.INPUT_METHOD_SERVICE);
-            View focusView = activity.getCurrentFocus();
-            if (focusView == null) {
-                Log.e(TAG, "hideSoftInput focusView is null.");
-                return;
-            }
-            imm.hideSoftInputFromWindow(focusView.getWindowToken(), 0);
-        }
-    }
-
-    /**
-     * 隐藏键盘&&清理焦点
-     */
-    public static void hideSoftInputAndClearFocus() {
-        Log.i(TAG, "hideSoftInputAndClearFocus");
-        Activity activity = MoActivityManager.getInstance().getCurrentActivity();
-        if (activity != null) {
-            InputMethodManager imm =
-                    (InputMethodManager)activity.getSystemService(Context.INPUT_METHOD_SERVICE);
-            View focusView = activity.getCurrentFocus();
-            if (focusView == null) {
-                Log.e(TAG, "hideSoftInputAndClearFocus focusView is null.");
-                return;
-            }
-            focusView.clearFocus();
-            imm.hideSoftInputFromWindow(focusView.getWindowToken(), 0);
-        }
-    }
-
-    /**
-     * 拉起键盘(立即)
-     */
-    public static void showSoftInput() {
-        Log.i(TAG, "showSoftInput");
-        Activity activity = MoActivityManager.getInstance().getCurrentActivity();
-        if (activity != null) {
-            InputMethodManager imm =
-                    (InputMethodManager) activity.getSystemService(Context.INPUT_METHOD_SERVICE);
-            View focusView = activity.getCurrentFocus();
-            if (focusView == null) {
-                Log.e(TAG, "showSoftInput focusView is null.");
-                return;
-            }
-            imm.showSoftInput(focusView, InputMethodManager.SHOW_IMPLICIT);
-        }
-
-    }
 
     public static String getMoteUuid() {
         UUID fullUuid = UUID.randomUUID();
