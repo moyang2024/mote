@@ -3,7 +3,14 @@ plugins {
 }
 
 android {
+    namespace 'com.moyang.mote'
     compileSdk Integer.parseInt(COMPLIE_SDK_VERSION)
+
+    // 关键：启用Data Binding
+    buildFeatures {
+        dataBinding true // 必须添加这行，启用Data Binding
+        // viewBinding true // 如果用了View Binding，也可以一起启用
+    }
 
     signingConfigs {
         config {
@@ -18,8 +25,8 @@ android {
         applicationId "com.moyang.mote"
         minSdk Integer.parseInt(MIN_SDK_VERSION)
         targetSdk Integer.parseInt(TARGET_SDK_VERSION)
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "2.0"
 
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
     }

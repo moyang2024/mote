@@ -3,6 +3,7 @@ plugins {
 }
 
 android {
+    namespace 'com.moyang.commons'
     compileSdk Integer.parseInt(COMPLIE_SDK_VERSION)
 
     defaultConfig {
