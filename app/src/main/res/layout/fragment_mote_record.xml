@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <variable
+            name="ViewModel"
+            type="com.moyang.mote.record.MoteRecordViewModel" />
+    </data>
+
+    <LinearLayout
+        android:id="@+id/root"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="@color/color_bg"
+        android:fitsSystemWindows="true"
+        tools:context=".edit.MoteEditFragment">
+
+        <com.moyang.mote.ui.MoToolBar
+            android:id="@+id/mo_toolbar"
+            android:paddingStart="@dimen/dimen_0"
+            android:paddingEnd="@dimen/dimen_6"
+            android:layout_marginTop="@dimen/toolbar_bar_top"
+            android:layout_height="@dimen/toolbar_min_height"
+            android:layout_width="match_parent"/>
+
+    </LinearLayout>
+</layout>

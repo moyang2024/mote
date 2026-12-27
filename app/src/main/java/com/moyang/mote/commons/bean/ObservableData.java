@@ -5,6 +5,7 @@ import androidx.databinding.Bindable;
 
 import com.moyang.mote.BR;
 
+
 /**
  * @Description:
  * @author: moyang
